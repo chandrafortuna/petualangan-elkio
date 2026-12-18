@@ -1,0 +1,113 @@
+// Musik latar & efek suara sintetis (Web Audio) + narasi suara (speechSynthesis)
+let ctx = null, master = null, musicGain = null, sfxGain = null;
+let musicOn = true, voiceOn = true;
+let seqTimer = null, song = null, step = 0, nextTime = 0;
+
+export function initAudio() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+    musicGain = ctx.createGain(); musicGain.gain.value = musicOn ? 0.22 : 0; musicGain.connect(master);
+    sfxGain = ctx.createGain(); sfxGain.gain.value = 0.5; sfxGain.connect(master);
+  } catch (e) { ctx = null; }
+}
+
+function tone(freq, t, dur, type = 'triangle', vol = 0.3, dest = sfxGain, slide = 0) {
+  if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(t, dur, vol = 0.2, dest = sfxGain, hp = 4000) {
+  if (!ctx) return;
+  const len = Math.floor(ctx.sampleRate * dur), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const s = ctx.createBufferSource(); s.buffer = b;
+  const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp;
+  const g = ctx.createGain(); g.gain.value = vol;
+  s.connect(f); f.connect(g); g.connect(dest); s.start(t);
+}
+
+export function sfx(name) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  switch (name) {
+    case 'jump': tone(300, t, 0.18, 'square', 0.12, sfxGain, 400); break;
+    case 'coin': tone(988, t, 0.08, 'square', 0.12); tone(1319, t + 0.07, 0.22, 'square', 0.12); break;
+    case 'ok': tone(523, t, 0.12, 'triangle', 0.3); tone(659, t + 0.1, 0.12, 'triangle', 0.3); tone(784, t + 0.2, 0.25, 'triangle', 0.3); break;
+    case 'bad': tone(220, t, 0.18, 'sawtooth', 0.15); tone(185, t + 0.16, 0.3, 'sawtooth', 0.15); break;
+    case 'click': tone(660, t, 0.05, 'triangle', 0.2); break;
+    case 'star': [784, 988, 1175, 1568].forEach((f, i) => tone(f, t + i * 0.09, 0.25, 'triangle', 0.25)); break;
+    case 'win': [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, t + i * 0.12, i === 5 ? 0.6 : 0.15, 'square', 0.12)); break;
+    case 'step': noise(t, 0.05, 0.05, sfxGain, 1500); break;
+    case 'splash': noise(t, 0.4, 0.25, sfxGain, 800); break;
+    case 'bite': noise(t, 0.08, 0.35, sfxGain, 2500); tone(180, t, 0.08, 'square', 0.1); break;
+    case 'hop': tone(200, t, 0.15, 'sine', 0.3, sfxGain, 300); break;
+    case 'talk': tone(520 + Math.random() * 120, t, 0.06, 'sine', 0.12); break;
+  }
+}
+
+// --- musik ---
+const N = n => 440 * Math.pow(2, (n - 69) / 12);
+const SONGS = {
+  menu: { bpm: 112, mel: [72, 74, 76, 79, 76, 74, 72, -1, 74, 76, 79, 81, 79, 76, 74, -1, 72, 74, 76, 79, 81, 79, 76, 74, 72, 76, 74, 72, 67, -1, 72, -1], bass: [48, 48, 55, 55, 53, 53, 55, 55], wave: 'triangle' },
+  desa: { bpm: 104, mel: [67, 69, 72, 74, 72, 69, 67, -1, 64, 67, 69, 72, 69, 67, 64, -1, 67, 69, 72, 76, 74, 72, 69, 72, 74, 72, 69, 67, 64, 67, 67, -1], bass: [48, 52, 55, 52, 45, 48, 52, 48], wave: 'triangle' },
+  hutan: { bpm: 92, mel: [69, -1, 72, 74, 76, -1, 74, 72, 69, -1, 67, 69, 72, -1, -1, -1, 76, -1, 79, 76, 74, -1, 72, 74, 69, -1, 72, 69, 67, -1, 69, -1], bass: [45, 45, 52, 52, 43, 43, 50, 50], wave: 'sine' },
+  pantai: { bpm: 120, mel: [76, 74, 72, 74, 76, 76, 76, -1, 74, 74, 74, -1, 76, 79, 79, -1, 76, 74, 72, 74, 76, 76, 76, 76, 74, 74, 76, 74, 72, -1, -1, -1], bass: [48, 55, 48, 55, 43, 50, 48, 55], wave: 'square' },
+  merdeka: { bpm: 126, mel: [67, 72, 72, 74, 76, 76, 74, 72, 74, 76, 77, 79, 79, -1, 76, -1, 77, 76, 74, 72, 74, 72, 71, 67, 69, 71, 72, 74, 72, -1, 72, -1], bass: [48, 48, 43, 43, 41, 43, 48, 48], wave: 'square' },
+};
+
+export function playMusic(name) {
+  initAudio(); if (!ctx) return;
+  if (song === SONGS[name]) return;
+  song = SONGS[name]; step = 0; nextTime = ctx.currentTime + 0.1;
+  if (!seqTimer) seqTimer = setInterval(schedule, 50);
+}
+function schedule() {
+  if (!ctx || !song) return;
+  const sp = 60 / song.bpm / 2;
+  while (nextTime < ctx.currentTime + 0.2) {
+    const m = song.mel[step % song.mel.length];
+    if (m > 0) tone(N(m), nextTime, sp * 1.6, song.wave, song.wave === 'square' ? 0.12 : 0.28, musicGain);
+    if (step % 4 === 0) { const b = song.bass[(step / 4) % song.bass.length]; tone(N(b), nextTime, sp * 3.5, 'sine', 0.45, musicGain); }
+    if (step % 2 === 0) noise(nextTime, 0.04, step % 8 === 4 ? 0.12 : 0.05, musicGain, step % 8 === 4 ? 1800 : 7000);
+    if (step % 8 === 0) tone(90, nextTime, 0.18, 'sine', 0.6, musicGain, -40);
+    nextTime += sp; step++;
+  }
+}
+export function setMusic(on) { musicOn = on; if (musicGain) musicGain.gain.value = on ? 0.22 : 0; }
+export function isMusic() { return musicOn; }
+
+// --- narasi ---
+let idVoice = null;
+function pickVoice() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    idVoice = vs.find(v => /^id/i.test(v.lang) && /female|wanita|gadis|damayanti/i.test(v.name)) || vs.find(v => /^id/i.test(v.lang)) || null;
+  } catch (e) { }
+}
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { }
+
+export function speak(text, rate = 0.95) {
+  if (!voiceOn) return;
+  try {
+    speechSynthesis.cancel();
+    const t = text
+      .replace(/m²/g, ' meter persegi').replace(/(\d+)\s*m\b/g, '$1 meter')
+      .replace(/(\d+)\/(\d+)/g, '$1 per $2')
+      .replace(/=\s*…/g, ' sama dengan berapa').replace(/=/g, ' sama dengan ')
+      .replace(/\+/g, ' tambah ').replace(/×/g, ' kali ').replace(/÷/g, ' dibagi ').replace(/−/g, ' kurang ')
+      .replace(/…/g, ' ').replace(/[_]+/g, ' ');
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'id-ID'; if (idVoice) u.voice = idVoice; u.rate = rate; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+export function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) { } }
+export function setVoice(on) { voiceOn = on; if (!on) stopSpeak(); }
+export function isVoice() { return voiceOn; }
