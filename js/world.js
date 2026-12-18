@@ -1,7 +1,7 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612181648';
-import * as P from './props.js?v=202612181648';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612181654';
+import * as P from './props.js?v=202612181654';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -345,11 +345,18 @@ export function buildWorld(level, opts = {}) {
   if (theme === 'hutan') {
     // sungai
     const RZ0 = 4, RZ1 = 9;
-    const waterMat = new THREE.MeshStandardMaterial({ color: '#3fa7d6', roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.88 });
-    const river = new THREE.Mesh(new THREE.PlaneGeometry(130, RZ1 - RZ0, 60, 4), waterMat); river.rotation.x = -Math.PI / 2; river.position.set(0, -0.15, (RZ0 + RZ1) / 2); root.add(river);
-    root.add(mesh(new THREE.BoxGeometry(130, 0.6, RZ1 - RZ0 + 0.6), mat('#6b5a3f'), 0, -0.45, (RZ0 + RZ1) / 2, false));
+    // air sungai di atas permukaan tanah, dengan tekstur arus yang bergerak
+    const flowTex = canvasTex(256, 64, (g, w, h) => {
+      g.fillStyle = '#2f93cf'; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(255,255,255,${0.12 + Math.random() * 0.25})`; g.fillRect(Math.random() * w, Math.random() * h, 12 + Math.random() * 40, 1.5); }
+      for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(20,90,140,.25)'; g.fillRect(Math.random() * w, Math.random() * h, 30 + Math.random() * 50, 3); }
+    }, [14, 1]);
+    const waterMat = new THREE.MeshStandardMaterial({ map: flowTex, color: '#ffffff', roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.93, polygonOffset: true, polygonOffsetFactor: -4 });
+    const river = new THREE.Mesh(new THREE.PlaneGeometry(130, RZ1 - RZ0, 60, 4), waterMat); river.rotation.x = -Math.PI / 2; river.position.set(0, 0.1, (RZ0 + RZ1) / 2); river.receiveShadow = true; root.add(river);
+    const bankMat = new THREE.MeshStandardMaterial({ color: '#7a6244', roughness: 1, polygonOffset: true, polygonOffsetFactor: -3 });
+    for (const z of [RZ0 - 0.35, RZ1 + 0.35]) { const bk = new THREE.Mesh(new THREE.PlaneGeometry(130, 1.1), bankMat); bk.rotation.x = -Math.PI / 2; bk.position.set(0, 0.05, z); bk.receiveShadow = true; root.add(bk); }
     const rp = river.geometry.attributes.position;
-    updaters.push((dt, t) => { for (let i = 0; i < rp.count; i++) rp.setZ(i, Math.sin(rp.getX(i) * 0.6 + t * 3) * 0.05); rp.needsUpdate = true; });
+    updaters.push((dt, t) => { flowTex.offset.x -= dt * 0.12; for (let i = 0; i < rp.count; i++) rp.setZ(i, Math.sin(rp.getX(i) * 0.6 + t * 3) * 0.03); rp.needsUpdate = true; });
     rect(-70, -2.2, RZ0 - 0.3, RZ1 + 0.3); rect(2.2, 70, RZ0 - 0.3, RZ1 + 0.3);
     for (let x = -56; x < 56; x += 2.5) { if (Math.abs(x) > 4) { addRock(x + rand(), RZ0 - 0.4, 0.4 + rand() * 0.3, '#7d7a70'); addRock(x + rand(), RZ1 + 0.4, 0.4 + rand() * 0.3, '#7d7a70'); } }
     // jembatan kayu
