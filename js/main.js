@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612181654';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181654';
-import { buildWorld } from './world.js?v=202612181654';
-import { LEVELS } from './levels.js?v=202612181654';
-import { runMission, Ctx } from './missions.js?v=202612181654';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181654';
+import { buildCharacter, HEROES } from './character.js?v=202612181658';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181658';
+import { buildWorld } from './world.js?v=202612181658';
+import { LEVELS } from './levels.js?v=202612181658';
+import { runMission, Ctx } from './missions.js?v=202612181658';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181658';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -220,7 +220,9 @@ function updatePlay(dt) {
   player.pos.x += Math.sin(player.yaw) * player.speed * dt;
   player.pos.z += Math.cos(player.yaw) * player.speed * dt;
   player.vy -= 18 * dt; player.pos.y += player.vy * dt;
-  if (player.pos.y <= 0) { player.pos.y = 0; player.vy = 0; player.ground = true; }
+  const gy = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
+  if (player.pos.y <= gy + 0.001 || (player.ground && player.pos.y - gy < 0.25)) { player.pos.y = gy; player.vy = Math.max(0, player.vy); player.ground = player.vy === 0; }
+  else player.ground = false;
   collide(player.pos, 0.4);
   hero.root.position.copy(player.pos); hero.root.rotation.y = player.yaw;
   hero.update(dt, player.speed, !player.ground);
@@ -239,6 +241,7 @@ function updatePlay(dt) {
   collide(bud.pos, 0.35);
   // hindari tumpang tindih dengan pemain
   const ox = bud.pos.x - player.pos.x, oz = bud.pos.z - player.pos.z, od = Math.hypot(ox, oz); if (od < 0.8 && od > 0) { bud.pos.x = player.pos.x + ox / od * 0.8; bud.pos.z = player.pos.z + oz / od * 0.8; }
+  bud.pos.y = world.groundAt ? world.groundAt(bud.pos.x, bud.pos.z) : 0;
   buddy.root.position.copy(bud.pos); buddy.root.rotation.y = bud.yaw; buddy.update(dt, bud.speed);
 
   // koin

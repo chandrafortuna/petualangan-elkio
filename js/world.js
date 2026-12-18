@@ -1,7 +1,7 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612181654';
-import * as P from './props.js?v=202612181654';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612181658';
+import * as P from './props.js?v=202612181658';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -72,6 +72,7 @@ export function buildWorld(level, opts = {}) {
   const isFree = (x, z, r = 1) => segs.every(sg => segDist(x, z, sg) > r + 1.5) && keep.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + r) && colliders.every(c => c.t === 'c' ? Math.hypot(x - c.x, z - c.z) > c.r + r : !(x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r));
   const circle = (x, z, r) => colliders.push({ t: 'c', x, z, r });
   const rect = (x0, x1, z0, z1) => colliders.push({ t: 'r', x0, x1, z0, z1 });
+  const groundFns = []; // tempat yang lebih tinggi dari tanah (jembatan)
 
   // ---------- langit ----------
   const skyCols = { desa: ['#3d9be0', '#cdeeff'], hutan: ['#4aa3c8', '#d9f2e6'], pantai: ['#2f95e8', '#ffeec8'], merdeka: ['#3fa2ea', '#e8f6ff'] }[theme];
@@ -360,11 +361,20 @@ export function buildWorld(level, opts = {}) {
     rect(-70, -2.2, RZ0 - 0.3, RZ1 + 0.3); rect(2.2, 70, RZ0 - 0.3, RZ1 + 0.3);
     for (let x = -56; x < 56; x += 2.5) { if (Math.abs(x) > 4) { addRock(x + rand(), RZ0 - 0.4, 0.4 + rand() * 0.3, '#7d7a70'); addRock(x + rand(), RZ1 + 0.4, 0.4 + rand() * 0.3, '#7d7a70'); } }
     // jembatan kayu
-    const br = new THREE.Group(); br.position.set(0, 0, (RZ0 + RZ1) / 2); root.add(br);
-    for (let i = -4; i <= 4; i++) br.add(mesh(new THREE.BoxGeometry(4, 0.15, 0.55), mat(i % 2 ? '#a0703f' : '#8f6236'), 0, 0.25 + Math.cos(i / 4 * 1.2) * 0.25, i * 0.6));
-    for (const s of [-1, 1]) {
-      for (let i = -4; i <= 4; i += 2) br.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), mat('#6b4226'), s * 1.9, 0.9, i * 0.6));
-      br.add(mesh(new THREE.BoxGeometry(0.1, 0.1, 5.4), mat('#6b4226'), s * 1.9, 1.35, 0));
+    // lengkung jembatan: tinggi papan bh(dz), ujungnya menyentuh tanah di kedua tepi
+    const BZ = (RZ0 + RZ1) / 2, BS = 3.5, BW = 1.75;
+    const bh = dz => Math.abs(dz) >= BS ? 0 : 0.6 * Math.cos(dz / BS * Math.PI / 2);
+    groundFns.push((x, z) => (Math.abs(x) < BW + 0.3 && Math.abs(z - BZ) < BS) ? bh(z - BZ) + 0.04 : 0);
+    const br = new THREE.Group(); br.position.set(0, 0, BZ); root.add(br);
+    for (let i = -7; i <= 7; i++) {
+      const dz = i * 0.48, slope = (bh(dz + 0.05) - bh(dz - 0.05)) / 0.1;
+      const pl = mesh(new THREE.BoxGeometry(BW * 2 + 0.3, 0.12, 0.5), mat(i % 2 ? '#a0703f' : '#8f6236'), 0, bh(dz) - 0.04, dz); pl.rotation.x = -Math.atan(slope); br.add(pl);
+    }
+    for (const sx of [-1, 1]) {
+      const pts = [];
+      for (let i = -6; i <= 6; i += 2) { const dz = i * 0.5; br.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.95, 6), mat('#6b4226'), sx * (BW + 0.15), bh(dz) + 0.45, dz)); pts.push(new THREE.Vector3(sx * (BW + 0.15), bh(dz) + 0.92, dz)); }
+      br.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.05, 6), mat('#6b4226')));
+      rect(sx < 0 ? -BW - 0.6 : BW, sx < 0 ? -BW : BW + 0.6, BZ - BS + 0.6, BZ + BS - 0.6); // pagar = pembatas
     }
     // air terjun (barat)
     const cliff = mesh(new THREE.BoxGeometry(10, 9, 10), mat('#6f6a5e', { flatShading: true }), -62, 4, 6.5); root.add(cliff);
@@ -588,7 +598,8 @@ export function buildWorld(level, opts = {}) {
   placer.build(root);
   if (wires.length) { const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2b2b2b' }))); }
   batch.build(root);
-  return { root, colliders, posts, coins, update: (dt, t) => updaters.forEach(u => u(dt, t)), theme, bigFlag: root.userData.bigFlag };
+  const groundAt = (x, z) => groundFns.reduce((m, f) => Math.max(m, f(x, z)), 0);
+  return { root, colliders, posts, coins, groundAt, update: (dt, t) => updaters.forEach(u => u(dt, t)), theme, bigFlag: root.userData.bigFlag };
 }
 
 // ---------- benda kecil ----------
