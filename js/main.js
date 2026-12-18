@@ -209,7 +209,7 @@ function updatePlay(dt) {
   const run = keys.has('ShiftLeft') || keys.has('ShiftRight') || (joy.active && mag > 0.92);
   let targetSpeed = 0;
   if (mag > 0.08) {
-    const ang = Math.atan2(ix, iz); // relatif kamera
+    const ang = Math.atan2(-ix, iz); // relatif kamera (kanan layar = -ix pada yaw)
     const worldYaw = cam.yaw + ang;
     const dx = Math.sin(worldYaw), dz = Math.cos(worldYaw);
     targetSpeed = (run ? 7.2 : 4.3) * Math.min(1, mag * 1.2);
@@ -571,7 +571,7 @@ $('btn-map').onclick = () => { sfx('click'); openMap(); };
 $('btn-sound').onclick = () => { initAudio(); setMusic(!isMusic()); settings.music = isMusic(); persist(); updateHUD(); };
 $('btn-voice').onclick = () => { setVoice(!isVoice()); settings.voice = isVoice(); persist(); updateHUD(); if (isVoice()) speak('Narasi menyala'); };
 
-if (/debug/.test(location.search)) window.__g = { get world() { return world; }, player, startPost, startLevel, get save() { return save; }, finishLevel, finishPost, get mode() { return mode; }, openLemari, persist };
+if (/debug/.test(location.search)) window.__g = { get world() { return world; }, player, camera, startPost, startLevel, get save() { return save; }, finishLevel, finishPost, get mode() { return mode; }, openLemari, persist };
 // ---------------- mulai ----------------
 function boot() {
   makeHeroes();
