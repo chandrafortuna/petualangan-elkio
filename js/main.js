@@ -571,7 +571,7 @@ $('btn-map').onclick = () => { sfx('click'); openMap(); };
 $('btn-sound').onclick = () => { initAudio(); setMusic(!isMusic()); settings.music = isMusic(); persist(); updateHUD(); };
 $('btn-voice').onclick = () => { setVoice(!isVoice()); settings.voice = isVoice(); persist(); updateHUD(); if (isVoice()) speak('Narasi menyala'); };
 
-if (/debug/.test(location.search)) window.__g = { get world() { return world; }, player, camera, startPost, startLevel, get save() { return save; }, finishLevel, finishPost, get mode() { return mode; }, openLemari, persist };
+if (/debug/.test(location.search)) window.__g = { get world() { return world; }, player, camera, cam, startPost, startLevel, get save() { return save; }, finishLevel, finishPost, get mode() { return mode; }, openLemari, persist };
 // ---------------- mulai ----------------
 function boot() {
   makeHeroes();

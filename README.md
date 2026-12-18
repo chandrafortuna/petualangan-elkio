@@ -21,6 +21,7 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `js/missions.js`: 12 mini game
 - `js/audio.js`: musik dan efek suara sintetis, narasi suara (speechSynthesis)
 - `js/wardrobe.js`: barang Lemari Gaya (baju, topi, tas), harga, dan hitungan saldo koin. **Ubah harga atau tambah barang di sini.**
+- `js/props.js`: benda-benda latar (tiang listrik, pohon pisang, bambu, warung, motor, kerbau, jukung, dermaga, bazar, dll) dan gunung di kejauhan
 - `vendor/`: Three.js r187
 
 Mode debug: tambahkan `?debug` di URL untuk membuka `window.__g` di konsol.

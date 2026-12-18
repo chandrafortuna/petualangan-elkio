@@ -1,6 +1,7 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
 import { mat, buildCharacter, NPCS } from './character.js';
+import * as P from './props.js';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -64,9 +65,11 @@ export function buildWorld(level, opts = {}) {
   const rand = seeded(level.id * 977);
   const theme = level.theme;
   const keep = []; // titik yang harus kosong (pos, jalan)
+  const segs = []; // ruas jalan tanah
+  const segDist = (x, z, [ax, az, bx, bz]) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - ax - dx * t, z - az - dz * t); };
   level.posts.forEach(p => keep.push([p.pos[0], p.pos[2], 6]));
   keep.push([level.spawn[0], level.spawn[2], 6]);
-  const isFree = (x, z, r = 1) => keep.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + r) && colliders.every(c => c.t === 'c' ? Math.hypot(x - c.x, z - c.z) > c.r + r : !(x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r));
+  const isFree = (x, z, r = 1) => segs.every(sg => segDist(x, z, sg) > r + 1.5) && keep.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + r) && colliders.every(c => c.t === 'c' ? Math.hypot(x - c.x, z - c.z) > c.r + r : !(x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r));
   const circle = (x, z, r) => colliders.push({ t: 'c', x, z, r });
   const rect = (x0, x1, z0, z1) => colliders.push({ t: 'r', x0, x1, z0, z1 });
 
@@ -113,14 +116,25 @@ export function buildWorld(level, opts = {}) {
     cols.push(tmp.r, tmp.g, tmp.b);
   }
   gGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); gGeo.computeVertexNormals();
-  const ground = new THREE.Mesh(gGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  // tekstur halus (helai rumput / butir pasir) supaya tanah tidak polos
+  const gTex = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    const sand = theme === 'pantai';
+    for (let i = 0; i < 2600; i++) {
+      const x = Math.random() * w, y = Math.random() * h, v = sand ? 205 + Math.random() * 50 : 170 + Math.random() * 85;
+      g.fillStyle = `rgb(${v},${v},${v})`;
+      if (sand) g.fillRect(x, y, 1.5, 1.5); else { g.save(); g.translate(x, y); g.rotate((Math.random() - 0.5) * 0.8); g.fillRect(0, 0, 1.4, 4 + Math.random() * 5); g.restore(); }
+    }
+    for (let i = 0; i < (sand ? 0 : 40); i++) { g.fillStyle = `rgba(70,110,40,0.10)`; g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 8 + Math.random() * 18, 0, 6.3); g.fill(); }
+  }, [60, 60]);
+  const ground = new THREE.Mesh(gGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: gTex }));
   ground.receiveShadow = true; root.add(ground);
 
   // jalan tanah dari spawn ke tiap pos
   const pathMat = new THREE.MeshStandardMaterial({ color: theme === 'pantai' ? '#d9bf86' : '#c9a46a', roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
   const hub = theme === 'hutan' ? [0, 14] : [0, 6];
   const pathSeg = (a, b, w = 2.4) => {
-    const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz);
+    const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); segs.push([a[0], a[1], b[0], b[1]]);
     const pg = new THREE.PlaneGeometry(w, L + w * 0.6); pg.rotateX(-Math.PI / 2);
     const p = new THREE.Mesh(pg, pathMat); p.rotation.y = Math.atan2(dx, dz);
     p.position.set((a[0] + b[0]) / 2, 0.02, (a[1] + b[1]) / 2); p.receiveShadow = true; root.add(p);
@@ -229,6 +243,34 @@ export function buildWorld(level, opts = {}) {
     for (const p of [a, b]) root.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, h + 0.2, 6), mat('#8a5a32'), p[0], (h + 0.2) / 2, p[1]));
   };
 
+  // ---------- latar jauh: gunung & deretan pohon di bukit ----------
+  const hAt = (x, z) => { const r = Math.hypot(x, z), n = Math.sin(x * 0.11) * Math.cos(z * 0.13) + Math.sin(x * 0.05 + z * 0.07) * 0.8; return r > 58 ? Math.pow((r - 58) / 10, 1.6) * (1.6 + n * 0.6) + n * 1.2 : 0; };
+  P.addMountains(root, rand, theme === 'pantai' ? a => Math.sin(a) > 0.15 : () => true, { desa: '#6f9c7e', hutan: '#5c8c68', pantai: '#7ea38c', merdeka: '#6f9c7e' }[theme]);
+  for (let i = 0; i < 150; i++) {
+    const a = rand() * 6.28, d = 62 + rand() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (theme === 'pantai' && z < -10) continue;
+    const y = hAt(x, z) - 0.3, s = 1.3 + rand() * 1.2;
+    if (theme === 'hutan' || rand() < 0.3) { const c = new THREE.Color('#1f6b3a').offsetHSL(0, 0, (rand() - 0.5) * 0.08); batch.add('trunk', G.trunk, trunkMat, tm(x, y + 0.8 * s, z, s * 0.8)); for (let k = 0; k < 3; k++) batch.add('cone', G.cone, leafMat, tm(x, y + (1.8 + k * 0.9) * s, z, (1.5 - k * 0.38) * s, s, (1.5 - k * 0.38) * s, rand() * 3), c); }
+    else { batch.add('trunk', G.trunk, trunkMat, tm(x, y + s, z, s)); const c = new THREE.Color(theme === 'pantai' ? '#4f9a3e' : '#3b8f35').offsetHSL(0, 0, (rand() - 0.5) * 0.12); batch.add('blob', G.blob, leafMat, tm(x, y + 2.6 * s, z, 1.5 * s, 1.3 * s, 1.5 * s, rand() * 3), c); }
+  }
+  // ---------- benda-benda nyata ----------
+  const placer = new P.Placer();
+  const put = (prop, x, z, ry = 0, s = 1, col = 0, y = 0) => { placer.put(prop, x, z, ry, s, y); if (col) circle(x, z, col * s); };
+  const scatter = (prop, n, r0, r1, col, sMin = 0.9, sMax = 1.15, ok = () => true) => {
+    for (let i = 0, k = 0; i < n && k < n * 8; k++) { const a = rand() * 6.28, d = r0 + rand() * (r1 - r0), x = Math.cos(a) * d, z = Math.sin(a) * d; if (!ok(x, z) || !isFree(x, z, Math.max(col, 0.6))) continue; put(prop, x, z, rand() * 6.28, sMin + rand() * (sMax - sMin), col); i++; }
+  };
+  const wires = [];
+  const poleChain = pts => {
+    const placed = [];
+    pts.forEach((pt, i) => { const nx = pts[Math.min(i + 1, pts.length - 1)], pv = pts[Math.max(i - 1, 0)]; const ry = Math.atan2(nx[0] - pv[0], nx[1] - pv[1]); put(poleProp, pt[0], pt[1], ry, 1, 0.3); placed.push([pt[0], pt[1], ry]); });
+    for (let i = 0; i + 1 < placed.length; i++) for (const o of [-0.7, 0, 0.7]) {
+      const [ax, az, ar] = placed[i], [bx, bz, br] = placed[i + 1];
+      const A = new THREE.Vector3(ax + Math.cos(ar) * o, 6.99, az - Math.sin(ar) * o), B = new THREE.Vector3(bx + Math.cos(br) * o, 6.99, bz - Math.sin(br) * o);
+      for (let k = 0; k < 10; k++) { const t0 = k / 10, t1 = (k + 1) / 10; const p0 = A.clone().lerp(B, t0), p1 = A.clone().lerp(B, t1); p0.y -= Math.sin(t0 * Math.PI) * 0.55; p1.y -= Math.sin(t1 * Math.PI) * 0.55; wires.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z); }
+    }
+  };
+  const poleProp = theme === 'hutan' ? null : P.powerPole();
+
   // ======================= TEMA =======================
   if (theme === 'desa') {
     addGapura(0, 28, 'DESA SUKAMAJU', '#2f7d32', '#f2c14e');
@@ -278,6 +320,20 @@ export function buildWorld(level, opts = {}) {
     for (let i = 0; i < 25; i++) { const a = rand() * 6.28, d = 8 + rand() * 40, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 1)) addBush(x, z, 0.5 + rand() * 0.5); }
     addFlowers(4, 22, 3, 30); addFlowers(-10, -10, 3, 25); addFlowers(10, -18, 2.5, 20);
     addGrass(500);
+    // benda sehari-hari di desa
+    poleChain([[-5.5, 46], [-5.5, 36], [-5.5, 26], [-5.5, 17], [-4.6, 10]]); poleChain([[-4.6, 10], [-12, 10.4]]); poleChain([[-4.6, 10], [4.5, 1.2], [11, -2.6]]);
+    put(P.warung(P.signMat('WARUNG BU SITI', '#c62828')), 8.5, 13, -Math.PI / 2, 1, 2);
+    const motorR = P.motor('#c62828'), motorB = P.motor('#1f4e8c');
+    put(motorR, 6.2, 15.6, 0.4, 1, 0.6); put(motorB, -9, 34, 2.4, 1, 0.6); put(motorB, 11.5, 20.5, -0.8, 1, 0.6);
+    const bike = P.bicycle('#2e86c1'), bike2 = P.bicycle('#e6a400');
+    put(bike, 20.8, -8.4, 0, 1, 0.4); put(bike2, 20.8, -10.4, 0, 1, 0.4); put(bike, -8.6, -16, 1.2, 1, 0.4);
+    const jem = P.jemuran(); put(jem, -14.5, -12.2, 0.3, 1, 0.3); put(jem, 21, 26.5, -0.4, 1, 0.3);
+    const kb = P.kerbau(); put(kb, -40, 3, 0.8, 1, 0, 0.15); put(kb, -46, 13, -2.2, 0.95, 0, 0.15); put(kb, -29, 20, 2.6, 1, 1.2);
+    const gt = P.gentong(); put(gt, -10.5, -14.6, 0.2, 1, 0.7); put(gt, 11.2, 21.8, 2, 1, 0.7); put(gt, 39, 11.5, 1, 1, 0.7);
+    put(P.kayuBakar(), 2.6, -29.5, 0.4, 1, 0.8); put(P.kayuBakar(), -17.5, 28, 1.2, 1, 0.8);
+    scatter(P.banana(), 16, 10, 48, 0.4, 0.85, 1.2);
+    scatter(P.bamboo(), 6, 26, 52, 0.9, 0.9, 1.2, (x, z) => !(x < -27 && x > -53 && z > -17 && z < 21));
+
     // ayam berkeliaran
     for (let i = 0; i < 4; i++) {
       const ch = makeChicken(); ch.position.set(-6 + i * 3, 0, 10 + rand() * 4); root.add(ch);
@@ -320,6 +376,16 @@ export function buildWorld(level, opts = {}) {
     const sg = textPlane('JAGA KEBERSIHAN\nHUTAN KITA', { w: 3, h: 1.4, bg: '#2e6b2a', border: '#f2c14e', font: 'bold 48px "Baloo 2", sans-serif' }); sg.position.set(3, 1.6, -15); root.add(sg); root.add(mesh(new THREE.BoxGeometry(0.15, 1.6, 0.15), mat('#6b4226'), 3, 0.8, -15.1)); circle(3, -15, 0.4);
     addFlowers(10, 20, 3, 20, ['#ffffff', '#ffd23f', '#c77dff']); addFlowers(-8, -10, 3, 20);
     addGrass(700);
+    // tumbuhan hutan tropis
+    const offRiver = (x, z) => z < RZ0 - 2.5 || z > RZ1 + 2.5;
+    scatter(P.bigTree(), 7, 16, 48, 1.3, 0.85, 1.15, offRiver);
+    scatter(P.fern(), 55, 5, 52, 0, 0.8, 1.4, offRiver);
+    scatter(P.stump(), 7, 8, 45, 0.6, 0.9, 1.2, offRiver);
+    scatter(P.mossRock(), 9, 8, 50, 1.1, 0.7, 1.2, offRiver);
+    put(P.rafflesia(), 11, -4, 0.3, 1.1, 0.8);
+    { const sg = textPlane('BUNGA RAFFLESIA\nbunga terbesar di dunia', { w: 2.6, h: 1.1, bg: '#7a3a24', border: '#f2c14e', font: 'bold 44px "Baloo 2", sans-serif' }); sg.position.set(12.6, 1.3, -3.2); sg.rotation.y = -0.5; root.add(sg); root.add(mesh(new THREE.BoxGeometry(0.12, 1.3, 0.12), mat('#6b4226'), 12.6, 0.65, -3.25)); }
+    { const sg = textPlane('◀ AIR TERJUN', { w: 2.2, h: 0.6, bg: '#6b4226', border: '#f2c14e', font: 'bold 52px "Baloo 2", sans-serif' }); sg.position.set(-4, 1.7, 12); root.add(sg); root.add(mesh(new THREE.BoxGeometry(0.12, 1.7, 0.12), mat('#6b4226'), -4, 0.85, 11.95)); circle(-4, 12, 0.3); }
+
     // kupu-kupu
     for (let i = 0; i < 6; i++) {
       const bf = makeButterfly(['#ff9f1c', '#c77dff', '#4cc9f0', '#ffd23f'][i % 4]); root.add(bf);
@@ -338,7 +404,16 @@ export function buildWorld(level, opts = {}) {
     const foam = new THREE.Mesh(new THREE.PlaneGeometry(300, 1.2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }));
     foam.rotation.x = -Math.PI / 2; foam.position.set(0, -0.12, -20.5); root.add(foam);
     updaters.push((dt, t) => { foam.position.z = -20.5 + Math.sin(t * 0.8) * 0.8; foam.material.opacity = 0.5 + Math.sin(t * 0.8) * 0.25; });
-    rect(-200, 200, -200, -19.5);
+    // dermaga kayu (bisa dilewati)
+    const PX0 = -9.4, PX1 = -6.6, PZ = -36;
+    rect(-200, PX0, -200, -19.5); rect(PX1, 200, -200, -19.5); rect(PX0, PX1, -200, PZ);
+    { const plank = [mat('#a0703f'), mat('#8f6236')], post = mat('#6b4a2a'), rail = mat('#6b4226'), cx = (PX0 + PX1) / 2;
+      put(P.makeProp(add => {
+        for (let z = -16.5, i = 0; z > PZ - 0.2; z -= 0.5, i++) add(new THREE.BoxGeometry(PX1 - PX0 + 0.4, 0.1, 0.44), plank[i % 2], [cx, -0.02, z]);
+        for (let z = -17; z > PZ - 0.5; z -= 2.5) for (const x of [PX0 - 0.1, PX1 + 0.1]) { add(new THREE.CylinderGeometry(0.13, 0.13, 2.6, 7), post, [x, -0.9, z]); add(new THREE.BoxGeometry(0.08, 0.8, 0.08), rail, [x, 0.38, z]); }
+        for (const x of [PX0 - 0.1, PX1 + 0.1]) add(new THREE.BoxGeometry(0.08, 0.08, -PZ - 17), rail, [x, 0.75, (PZ - 17) / 2]);
+        add(new THREE.CylinderGeometry(0.16, 0.2, 0.5, 8), mat('#444'), [PX0 + 0.3, 0.25, PZ + 0.4]);
+      }), 0, 0); }
     // mercusuar
     const lh = new THREE.Group(); lh.position.set(34, 0, -15); root.add(lh);
     for (let k = 0; k < 6; k++) lh.add(mesh(new THREE.CylinderGeometry(1.3 - k * 0.12, 1.42 - k * 0.12, 1.6, 16), mat(k % 2 ? '#ffffff' : '#d63a2f'), 0, 0.8 + k * 1.6, 0));
@@ -371,6 +446,22 @@ export function buildWorld(level, opts = {}) {
     for (let i = 0; i < 20; i++) { const x = (rand() - 0.5) * 100, z = -20 - rand() * 4; addRock(x, z, 0.4 + rand() * 0.7, '#6f6a5e'); }
     for (let i = 0; i < 20; i++) { const a = rand() * 6.28, d = 20 + rand() * 30, x = Math.cos(a) * d, z = Math.abs(Math.sin(a) * d); if (isFree(x, z, 1)) addBush(x, z, 0.5 + rand() * 0.4, '#4f9a3e'); }
     addGapura(0, 30, 'PANTAI NUSA INDAH', '#2e86c1', '#ffffff');
+    // kehidupan nelayan
+    const jk = P.jukung('#2e86c1'), jk2 = P.jukung('#e63b2e'), jk3 = P.jukung('#2fa36a');
+    put(jk, -34, -13, 0.35, 1, 1.4); put(jk2, 13, -15.5, -0.25, 1, 1.4); put(jk3, 24, -16.5, 0.2, 1, 1.4);
+    put(jk2, 22, -32, 1.2, 1, 0, -0.35); put(jk, -24, -38, -0.6, 1, 0, -0.35); put(jk3, -4, -46, 0.4, 1, 0, -0.35);
+    const rk = P.rakIkan(); put(rk, -28, 2, 0.2, 1, 1.6); put(rk, -33, -3, -0.3, 1, 1.6);
+    put(P.kelapaStand(P.signMat('ES KELAPA MUDA', '#2fa36a')), -10, 12, 0, 1, 1.6);
+    put(P.pelampung(), -11.6, -15.5, 0.5, 1, 0.8);
+    scatter(P.driftwood(), 7, 14, 50, 0, 0.8, 1.2, (x, z) => z < -12 && z > -19);
+    // kepiting
+    for (let i = 0; i < 6; i++) {
+      const cr = new THREE.Group(); cr.add(mesh(new THREE.SphereGeometry(0.16, 10, 6), mat('#e0482a'), 0, 0.1, 0)); cr.children[0].scale.set(1.3, 0.55, 1);
+      for (const s of [-1, 1]) { cr.add(mesh(new THREE.SphereGeometry(0.07, 6, 5), mat('#e0482a'), s * 0.24, 0.12, 0.1)); for (let k = 0; k < 3; k++) { const l = mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.18, 4), mat('#c23a20'), s * 0.2, 0.05, -0.08 + k * 0.08); l.rotation.z = s * 1.1; cr.add(l); } }
+      for (const s of [-1, 1]) cr.add(mesh(new THREE.SphereGeometry(0.025, 5, 4), mat('#111'), s * 0.06, 0.2, 0.12));
+      const cx = (rand() - 0.5) * 70, cz = -16 - rand() * 3, ph = rand() * 6; root.add(cr);
+      updaters.push((dt, t) => { const w = Math.sin(t * 0.7 + ph); cr.position.set(cx + w * 2, 0, cz); cr.position.y = Math.abs(Math.sin(t * 9 + ph)) * 0.02; });
+    }
     // burung camar
     for (let i = 0; i < 5; i++) {
       const gull = makeGull(); root.add(gull); const ph = rand() * 6, R = 10 + rand() * 15;
@@ -424,6 +515,19 @@ export function buildWorld(level, opts = {}) {
     addBunting([-12, -10], [12, -10], 3.6);
     for (let i = 0; i < 40; i++) { const a = rand() * 6.28, d = 40 + rand() * 16, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) (rand() < 0.3 ? addPalm(x, z) : addRoundTree(x, z, 1 + rand() * 0.5)); }
     addGrass(300, 36, 56);
+    // bazar, gerobak jajanan, kursi penonton, pengeras suara
+    const bz = [P.bazar(['#f2b632', '#e63b2e', '#ffffff']), P.bazar(['#3cb44b', '#2e86c1', '#ff8a3d']), P.bazar(['#c77dff', '#f2b632', '#ffffff'])];
+    [-6, 2, 10].forEach((z, i) => { put(bz[i % 3], -38, z, Math.PI / 2, 1, 2.2); put(bz[(i + 1) % 3], 38, z, -Math.PI / 2, 1, 2.2); });
+    put(P.gerobak(P.signMat('BAKSO', '#c62828'), '#2e86c1'), -14.5, 15, 0.3, 1, 1);
+    put(P.gerobak(P.signMat('ES CENDOL', '#2fa36a'), '#f2b632'), 15, 14.5, -0.3, 1, 1);
+    const kR = P.kursi('#d63a2f'), kB = P.kursi('#2e6fc4');
+    for (const [z, pr] of [[-27.4, kR], [-26.2, kB], [-25, kR]]) for (let x = -6; x <= 6; x += 0.9) { if (Math.abs(x) < 1) continue; put(pr, x, z, Math.PI, 1); }
+    rect(-6.4, -0.8, -27.9, -24.6); rect(0.8, 6.4, -27.9, -24.6);
+    const spk = P.speaker(); put(spk, -6.2, -33.6, 0.15, 1, 0, 1); put(spk, 6.2, -33.6, -0.15, 1, 0, 1);
+    const sh = P.sepedaHias(); for (let i = 0; i < 5; i++) put(sh, -24, 18 - i * 1.1, Math.PI / 2, 1);
+    rect(-24.6, -23.4, 13, 18.6);
+    poleChain([[42, 30], [42, 16], [42, 2], [42, -12], [42, -26]]); poleChain([[-42, 30], [-42, 16], [-42, 2], [-42, -12], [-42, -26]]);
+
     // penonton
     const crowd = ['warga1', 'warga2', 'warga3', 'warga1', 'warga2'];
     const spots = [[-10, 16, 2.6], [-8, 17, 2.8], [10, 16, -2.6], [12, 15, -2.4], [-28, 0, 1.5], [28, 2, -1.5], [-4, -30, 0], [4, -30, 0]];
@@ -474,6 +578,8 @@ export function buildWorld(level, opts = {}) {
   }
   updaters.push((dt, t) => coins.forEach((c, i) => { if (!c.taken) { c.mesh.rotation.y = t * 2.5 + i; c.mesh.position.y = 0.8 + Math.sin(t * 3 + i) * 0.12; } }));
 
+  placer.build(root);
+  if (wires.length) { const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2b2b2b' }))); }
   batch.build(root);
   return { root, colliders, posts, coins, update: (dt, t) => updaters.forEach(u => u(dt, t)), theme, bigFlag: root.userData.bigFlag };
 }
