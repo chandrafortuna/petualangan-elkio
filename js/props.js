@@ -2,7 +2,7 @@
 // Setiap jenis benda digabung jadi satu geometri per material, lalu dipasang berulang dengan InstancedMesh
 // supaya tetap ringan di HP.
 import * as THREE from 'three';
-import { mat } from './character.js?v=202612181658';
+import { mat } from './character.js?v=202612181819';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const KEEP = ['position', 'normal', 'uv'];
@@ -66,7 +66,7 @@ function leafGeo(w, l, curve = 0.8, seg = 6) {
   }
   g.computeVertexNormals(); leafGeoCache.set(key, g); return g;
 }
-function canvasMat(w, h, draw, opts = {}) {
+export function canvasMat(w, h, draw, opts = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, ...opts });

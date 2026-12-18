@@ -228,3 +228,37 @@ body.touch #joy,body.touch .jump{display:block}
   .lm-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 }
 @media (max-height:480px){ .lm-info{display:none} .lm-head h2{font-size:20px} .lm-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))} .lm-item .sw{width:40px;height:40px} }
+
+/* ---------- mini game baru: pasang, urut, belanja, jam, tangkap ---------- */
+.pair-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:680px}
+.pair-col{display:flex;flex-direction:column;gap:8px}
+.pcard{background:#fff;border:3px solid #cfdbe5;border-radius:14px;padding:8px 10px;font-size:clamp(15px,2.8vw,19px);font-weight:700;min-height:52px;line-height:1.2;box-shadow:0 4px 0 #cfdbe5}
+.pcard.l{background:#fff8e1;border-color:#f2c14e;box-shadow:0 4px 0 #e0b040}
+.pcard.sel{background:#ffd23f;transform:translateY(-2px)}
+.pcard.sign{padding:3px;display:flex;align-items:center;justify-content:center}
+.pcard.sign svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.pcard.match{background:#d9f7dc;border-color:#3cb44b;box-shadow:none;opacity:.75}
+.pcard.bad{background:#ffe0dd;border-color:var(--red);animation:shake .35s}
+.urut-done{margin:0;padding:0 0 0 30px;max-width:560px;width:100%;font-size:clamp(16px,2.8vw,19px);font-weight:700}
+.urut-done li{background:#d9f7dc;border-radius:10px;padding:4px 10px;margin:4px 0}
+.urut-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:680px}
+.ucard{background:var(--sun);border-radius:14px;padding:10px 14px;font-size:clamp(15px,2.8vw,19px);font-weight:800;box-shadow:0 4px 0 #c98f00;max-width:300px}
+.shop{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:640px}
+.shop-item{background:#fff;border:3px solid #f2c14e;border-radius:18px;padding:10px 18px;font-size:clamp(20px,4vw,28px);font-weight:800;text-align:center;line-height:1.35}
+.shop-item.paid{border-color:#3cb44b;background:#d9f7dc}
+.shop-item .price{color:#c62828;font-size:clamp(24px,5vw,34px)}
+.tray{min-height:62px;width:100%;border:3px dashed #9fb3c4;border-radius:16px;display:flex;flex-wrap:wrap;gap:6px;padding:6px;justify-content:center;align-items:center;background:#f4f8fb}
+.total{font-size:20px;font-weight:700}
+.wallet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.money{font-weight:800;color:#17324d;box-shadow:0 3px 0 rgba(0,0,0,.25);font-size:16px}
+.money.coin{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#d9a520);border:3px solid #b8860b}
+.money.note{min-width:84px;height:46px;border-radius:8px;border:3px solid rgba(0,0,0,.2);padding:0 8px}
+.m1000.note{background:#c9e8c1}.m2000{background:#c9c9c9}.m5000{background:#d9b98a}.m10000{background:#c9a0d8}.m20000{background:#a8d8a0}.m50000{background:#8ec9ee}
+.clock{width:min(190px,42vw);height:auto;display:block;margin:0 auto}
+.tcv{width:min(360px,92vw);height:auto;touch-action:none}
+/* peta 10 level: papan lebih tinggi & bisa digulir */
+.map-board{min-height:640px;flex:1 0 auto}
+.node{width:110px}.node .disc{width:66px;height:66px;font-size:28px}
+.node .lbl{font-size:14px;white-space:nowrap}
+@media (max-width:600px){.node{width:92px}.node .disc{width:54px;height:54px;font-size:22px;border-width:4px}.node .lbl{font-size:12px;padding:1px 6px}.node .chip{font-size:12px}}
+@media (max-height:480px){.map-board{min-height:560px}}

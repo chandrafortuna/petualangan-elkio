@@ -1,0 +1,598 @@
+// Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
+// Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
+import * as THREE from 'three';
+import * as P from './props.js?v=202612181819';
+
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
+const sph = (r, ws = 12, hs = 9) => new THREE.SphereGeometry(r, ws, hs);
+
+// ---------- tekstur ----------
+const texCache = new Map();
+function tex(key, w, h, draw, rep) {
+  const k = key + rep;
+  if (!texCache.has(k)) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    texCache.set(k, t);
+  }
+  return texCache.get(k);
+}
+const tiles = (base, line, n = 4) => (g, w, h) => {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) { const v = Math.random() * 30 - 15; g.fillStyle = `rgba(${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${v > 0 ? 255 : 0},${Math.abs(v) / 300})`; g.fillRect(Math.random() * w, Math.random() * h, 6, 6); }
+  g.strokeStyle = line; g.lineWidth = 2; for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * w / n, 0); g.lineTo(i * w / n, h); g.stroke(); g.beginPath(); g.moveTo(0, i * h / n); g.lineTo(w, i * h / n); g.stroke(); }
+};
+const windowsTex = (wall, glass, cols = 4, rows = 4, shop) => (g, w, h) => {
+  g.fillStyle = wall; g.fillRect(0, 0, w, h);
+  const cw = w / cols, rh = h / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (shop && r === rows - 1) continue;
+    g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(c * cw + cw * 0.15, r * rh + rh * 0.18, cw * 0.7, rh * 0.62);
+    g.fillStyle = glass; g.fillRect(c * cw + cw * 0.18, r * rh + rh * 0.2, cw * 0.64, rh * 0.56);
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(c * cw + cw * 0.2, r * rh + rh * 0.22, cw * 0.15, rh * 0.5);
+  }
+  if (shop) { g.fillStyle = '#3a3a3a'; g.fillRect(0, h - rh, w, rh); for (let c = 0; c < cols; c++) { g.fillStyle = '#9fd3f0'; g.fillRect(c * cw + 6, h - rh + 10, cw - 12, rh - 14); } }
+};
+
+export function buildTheme(theme, K) {
+  const B = BUILD[theme]; if (B) B(K);
+}
+
+// ---------- helper bersama ----------
+function helpers(K) {
+  const { root, mesh, mat, rect, circle } = K;
+  const pave = (x0, x1, z0, z1, key, draw, tileSize = 4, y = 0.012) => {
+    const t = tex(key, 256, 256, draw, ''), t2 = t.clone(); t2.needsUpdate = true; t2.repeat.set((x1 - x0) / tileSize, (z1 - z0) / tileSize);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshStandardMaterial({ map: t2, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -1 }));
+    m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); m.receiveShadow = true; root.add(m); return m;
+  };
+  // gedung kotak dengan jendela; face = arah depan (0:+z, 1:+x, 2:-z, 3:-x)
+  const building = (x, z, w, d, h, wall, { glass = '#8ec9ee', roof = '#6b6f75', sign, signBg = '#1f5fa8', face = 0, shop = false, col = true } = {}) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = face * Math.PI / 2; root.add(g);
+    const floors = Math.max(1, Math.round(h / 3));
+    const mk = (cols) => { const t = tex(`win${wall}${glass}${cols}${floors}${shop}`, 256, 256, windowsTex(wall, glass, cols, floors, shop), ''); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 }); };
+    const mF = mk(Math.max(2, Math.round(w / 2.5))), mS = mk(Math.max(2, Math.round(d / 2.5)));
+    g.add(mesh(box(w, h, d), [mS, mS, mat(roof), mat(roof), mF, mF], 0, h / 2, 0));
+    g.add(mesh(box(w + 0.3, 0.35, d + 0.3), mat(roof), 0, h + 0.17, 0));
+    if (sign) { const s = K.textPlane(sign, { w: Math.min(w * 0.85, 9), h: 1.1, bg: signBg, border: '#ffffff', font: 'bold 50px "Baloo 2", sans-serif' }); s.position.set(0, Math.min(h - 0.8, 4.2), d / 2 + 0.06); g.add(s); }
+    if (col) { const hw = face % 2 ? d / 2 : w / 2, hd = face % 2 ? w / 2 : d / 2; rect(x - hw, x + hw, z - hd, z + hd); }
+    return g;
+  };
+  const lamp = (x, z, h = 4.6) => {
+    root.add(mesh(cyl(0.07, 0.1, h, 6), mat('#4a5058', { metalness: 0.5, roughness: 0.4 }), x, h / 2, z));
+    root.add(mesh(box(0.9, 0.08, 0.12), mat('#4a5058'), x + 0.4, h, z));
+    root.add(mesh(box(0.5, 0.14, 0.28), mat('#fff6c8', { emissive: '#ffe9a0', emissiveIntensity: 0.6 }), x + 0.8, h - 0.08, z));
+    circle(x, z, 0.25);
+  };
+  const bench = (x, z, ry = 0, c = '#a0703f') => K.put(benchProp(c), x, z, ry, 1, 0.7);
+  const sign = (x, z, text, ry = 0, bg = '#2e6b2a', w = 2.6, h = 1) => { const s = K.textPlane(text, { w, h, bg, border: '#f2c14e', font: 'bold 46px "Baloo 2", sans-serif' }); s.position.set(x, 1.7, z); s.rotation.y = ry; root.add(s); root.add(mesh(box(0.12, 1.7, 0.12), mat('#6b4226'), x, 0.85, z)); circle(x, z, 0.3); };
+  return { pave, building, lamp, bench, sign };
+}
+const propCache = new Map();
+const cached = (key, fn) => { if (!propCache.has(key)) propCache.set(key, fn()); return propCache.get(key); };
+const benchProp = c => cached('bench' + c, () => P.makeProp(add => {
+  const w = new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 }), iron = new THREE.MeshStandardMaterial({ color: '#33363b', roughness: 0.5, metalness: 0.4 });
+  for (const z of [-0.15, 0, 0.15]) add(box(1.8, 0.05, 0.12), w, [0, 0.45, z]);
+  for (const y of [0.65, 0.8]) add(box(1.8, 0.1, 0.04), w, [0, y, -0.25]);
+  for (const x of [-0.8, 0.8]) { add(box(0.06, 0.45, 0.4), iron, [x, 0.22, 0]); add(box(0.06, 0.5, 0.05), iron, [x, 0.65, -0.24]); }
+}));
+const carProp = c => cached('car' + c, () => P.makeProp(add => {
+  const body = new THREE.MeshStandardMaterial({ color: c, roughness: 0.35, metalness: 0.4 }), glass = new THREE.MeshStandardMaterial({ color: '#2a3d52', roughness: 0.1, metalness: 0.6 }), tire = new THREE.MeshStandardMaterial({ color: '#1d1d1f' }), light = new THREE.MeshStandardMaterial({ color: '#fff6c8', emissive: '#fff0a0', emissiveIntensity: 0.5 }), rear = new THREE.MeshStandardMaterial({ color: '#d63a2f', emissive: '#a01010', emissiveIntensity: 0.4 });
+  add(box(1.7, 0.6, 3.8), body, [0, 0.6, 0]);
+  add(box(1.5, 0.55, 2.0), glass, [0, 1.15, -0.2]);
+  add(box(1.52, 0.08, 2.0), body, [0, 1.45, -0.2]);
+  for (const [x, z] of [[-0.8, 1.2], [0.8, 1.2], [-0.8, -1.2], [0.8, -1.2]]) add(new THREE.CylinderGeometry(0.34, 0.34, 0.25, 14), tire, [x, 0.34, z], [0, 0, Math.PI / 2]);
+  for (const x of [-0.55, 0.55]) { add(box(0.35, 0.18, 0.05), light, [x, 0.7, 1.91]); add(box(0.35, 0.15, 0.05), rear, [x, 0.7, -1.91]); }
+}));
+const busProp = () => cached('bus', () => P.makeProp(add => {
+  const body = new THREE.MeshStandardMaterial({ color: '#2e86c1', roughness: 0.4, metalness: 0.3 }), stripe = new THREE.MeshStandardMaterial({ color: '#ffffff' }), glass = new THREE.MeshStandardMaterial({ color: '#2a3d52', roughness: 0.1, metalness: 0.6 }), tire = new THREE.MeshStandardMaterial({ color: '#1d1d1f' });
+  add(box(2.4, 2.6, 9), body, [0, 1.6, 0]);
+  add(box(2.42, 0.9, 8.2), glass, [0, 2.1, -0.2]);
+  add(box(2.42, 0.25, 9.02), stripe, [0, 1.2, 0]);
+  add(box(2.2, 1.0, 0.05), glass, [0, 2.0, 4.51]);
+  for (const [x, z] of [[-1.1, 3], [1.1, 3], [-1.1, -3], [1.1, -3]]) add(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 14), tire, [x, 0.5, z], [0, 0, Math.PI / 2]);
+}));
+const treePot = () => cached('treepot', () => P.makeProp(add => {
+  const pot = new THREE.MeshStandardMaterial({ color: '#b9b2a6', roughness: 0.9 }), trunk = new THREE.MeshStandardMaterial({ color: '#7a5232' }), leaf = new THREE.MeshStandardMaterial({ color: '#3f9a35', roughness: 0.85 });
+  add(cyl(0.7, 0.6, 0.6), pot, [0, 0.3, 0]);
+  add(cyl(0.1, 0.14, 2.2, 6), trunk, [0, 1.6, 0]);
+  add(new THREE.IcosahedronGeometry(1.1, 1), leaf, [0, 3.1, 0], [0, 0, 0], [1, 0.9, 1]);
+}));
+const trafficLight = () => cached('tl', () => P.makeProp(add => {
+  const pole = new THREE.MeshStandardMaterial({ color: '#3a3f45', metalness: 0.4, roughness: 0.4 }), boxM = new THREE.MeshStandardMaterial({ color: '#1f1f22' });
+  add(cyl(0.08, 0.1, 4.2, 8), pole, [0, 2.1, 0]);
+  add(box(0.45, 1.3, 0.35), boxM, [0, 3.9, 0.15]);
+  add(cyl(0.12, 0.12, 0.05, 10), new THREE.MeshStandardMaterial({ color: '#ff3b30', emissive: '#ff2a1a', emissiveIntensity: 0.9 }), [0, 4.3, 0.34], [Math.PI / 2, 0, 0]);
+  add(cyl(0.12, 0.12, 0.05, 10), new THREE.MeshStandardMaterial({ color: '#6b5a1a' }), [0, 3.9, 0.34], [Math.PI / 2, 0, 0]);
+  add(cyl(0.12, 0.12, 0.05, 10), new THREE.MeshStandardMaterial({ color: '#1a5a2a' }), [0, 3.5, 0.34], [Math.PI / 2, 0, 0]);
+}));
+const roadSign = (key, draw) => cached('rs' + key, () => {
+  const t = tex('rsign' + key, 128, 128, draw, '');
+  const face = new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+  return P.makeProp(add => { add(cyl(0.05, 0.05, 2.6, 6), new THREE.MeshStandardMaterial({ color: '#9aa1a8', metalness: 0.5 }), [0, 1.3, 0]); add(new THREE.PlaneGeometry(0.8, 0.8), face, [0, 2.5, 0.06]); });
+});
+const SIGNS = {
+  stop: (g) => { g.fillStyle = '#d32f2f'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(64 + Math.cos(a) * 60, 64 + Math.sin(a) * 60); } g.fill(); g.fillStyle = '#fff'; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('STOP', 64, 66); },
+  noP: (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#d32f2f'; g.lineWidth = 12; g.beginPath(); g.arc(64, 64, 52, 0, 7); g.stroke(); g.fillStyle = '#1f4fa0'; g.font = 'bold 64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', 64, 68); g.beginPath(); g.moveTo(28, 28); g.lineTo(100, 100); g.stroke(); },
+  school: (g) => { g.fillStyle = '#f2c14e'; g.beginPath(); g.moveTo(64, 6); g.lineTo(122, 64); g.lineTo(64, 122); g.lineTo(6, 64); g.closePath(); g.fill(); g.strokeStyle = '#1a1a1a'; g.lineWidth = 5; g.stroke(); g.fillStyle = '#1a1a1a'; for (const x of [50, 78]) { g.beginPath(); g.arc(x, 44, 8, 0, 7); g.fill(); g.fillRect(x - 6, 54, 12, 28); g.fillRect(x - 6, 82, 4, 16); g.fillRect(x + 2, 82, 4, 16); } },
+  parkir: (g) => { g.fillStyle = '#1f4fa0'; g.fillRect(8, 8, 112, 112); g.fillStyle = '#fff'; g.font = 'bold 84px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('P', 64, 70); },
+  busstop: (g) => { g.fillStyle = '#1f4fa0'; g.fillRect(8, 8, 112, 112); g.fillStyle = '#fff'; g.fillRect(28, 34, 72, 44); g.fillStyle = '#1f4fa0'; g.fillRect(34, 40, 60, 18); g.fillStyle = '#fff'; g.beginPath(); g.arc(42, 84, 8, 0, 7); g.arc(86, 84, 8, 0, 7); g.fill(); },
+};
+
+// ======================================================================
+const BUILD = {
+  // ---------------- LEVEL 5: KOTA ----------------
+  kota(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree, updaters, scatter } = K;
+    const H = helpers(K);
+    // alun-alun berpaving
+    H.pave(-40, 40, -52, 11, 'paveKota', tiles('#cfc9bd', '#b5ae9f'), 3);
+    H.pave(-40, 40, 20, 44, 'paveKota', tiles('#cfc9bd', '#b5ae9f'), 3);
+    // jalan raya utama (z 11..20) & jalan samping (x ±36)
+    const roadT = tex('road', 256, 256, (g, w, h) => { g.fillStyle = '#4a4d52'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const v = 60 + Math.random() * 40; g.fillStyle = `rgb(${v},${v},${v + 4})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); } g.fillStyle = '#f2f2f2'; g.fillRect(0, h / 2 - 3, w * 0.55, 6); }, '');
+    const road = (cx, cz, L, W, ry) => { const t = roadT.clone(); t.needsUpdate = true; t.repeat.set(L / 8, 1); const m = new THREE.Mesh(new THREE.PlaneGeometry(L, W), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 })); m.rotation.set(-Math.PI / 2, 0, ry); m.position.set(cx, 0.02, cz); m.receiveShadow = true; root.add(m); };
+    road(0, 15.5, 240, 8, 0); road(-36, -16, 70, 7, Math.PI / 2); road(36, -16, 70, 7, Math.PI / 2);
+    // trotoar
+    for (const z of [10.9, 20.1]) { const c = mesh(box(240, 0.16, 0.5), mat('#d9d4c8'), 0, 0.08, z, false); root.add(c); }
+    // zebra cross
+    for (let i = 0; i < 8; i++) { const s = mesh(box(4.4, 0.02, 0.5), mat('#f5f5f5'), 0, 0.035, 12.2 + i * 0.95, false); root.add(s); }
+    // lampu lalu lintas (berganti warna)
+    put(trafficLight(), -3.4, 10.4, 0, 1, 0.25); put(trafficLight(), 3.4, 20.6, Math.PI, 1, 0.25);
+    put(roadSign('stop', SIGNS.stop), -5.2, 10.5, 0, 1, 0.2); put(roadSign('school', SIGNS.school), 22, 10.4, 0, 1, 0.2);
+    put(roadSign('noP', SIGNS.noP), -24, 20.6, Math.PI, 1, 0.2); put(roadSign('parkir', SIGNS.parkir), 30, 20.6, Math.PI, 1, 0.2);
+    // mobil & bus yang berjalan (berhenti bila ada anak di depan / di zebra cross)
+    const cars = [];
+    const lanes = [{ z: 13.5, dir: 1 }, { z: 17.5, dir: -1 }];
+    const kinds = [[carProp('#e63b2e'), 2.2], [carProp('#f2f2f2'), 2.2], [busProp(), 5], [carProp('#2e86c1'), 2.2], [carProp('#f2c14e'), 2.2], [carProp('#3a3a3a'), 2.2]];
+    kinds.forEach(([pr, len], i) => {
+      const lane = lanes[i % 2]; const g = P_group(pr); g.position.set(-100 + i * 36, 0, lane.z); g.rotation.y = lane.dir > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(g);
+      cars.push({ g, lane, len, v: 8, x: -100 + i * 36 });
+    });
+    updaters.push((dt, t, pp) => {
+      for (const c of cars) {
+        let target = 8.5;
+        const ahead = (c.lane.dir > 0 ? 1 : -1);
+        // pejalan di depan mobil
+        if (pp && Math.abs(pp.z - c.lane.z) < 2.6) { const dx = (pp.x - c.x) * ahead; if (dx > 0 && dx < c.len + 7) target = 0; }
+        // anak sedang di zebra cross
+        if (pp && Math.abs(pp.x) < 3 && pp.z > 10.5 && pp.z < 20.5) { const dz = (0 - c.x) * ahead; if (dz > c.len && dz < c.len + 10) target = 0; }
+        // jaga jarak dengan mobil di depan
+        for (const o of cars) if (o !== c && o.lane === c.lane) { const d = (o.x - c.x) * ahead; if (d > 0 && d < o.len + c.len + 3) target = 0; }
+        c.v += (target - c.v) * Math.min(1, dt * (target ? 1.2 : 4));
+        c.x += c.v * ahead * dt; if (c.x > 120) c.x = -120; if (c.x < -120) c.x = 120;
+        c.g.position.x = c.x;
+      }
+    });
+    // gedung
+    const cols = ['#f2e6d0', '#e8d9c4', '#d9e4ec', '#f6e2d6', '#e6efe0', '#efe0f0'];
+    H.building(-24, 32, 9, 8, 7, cols[0], { sign: 'TOKO BUKU', signBg: '#c62828', face: 2, shop: true });
+    H.building(-13, 33, 8, 8, 9, cols[2], { sign: 'APOTEK', signBg: '#2fa36a', face: 2, shop: true });
+    H.building(13, 33, 8, 8, 9, cols[3], { sign: 'ROTI ENAK', signBg: '#e6a400', face: 2, shop: true });
+    H.building(24, 32, 9, 8, 7, cols[4], { sign: 'RUMAH MAKAN', signBg: '#8e3b2f', face: 2, shop: true });
+    H.building(28, -2, 8, 8, 6, '#f6e7c8', { sign: 'KANTOR POS', signBg: '#f08a24', face: 3, glass: '#bfe3f6' });
+    H.building(25, -27, 11, 9, 8, '#e9eef5', { sign: 'PERPUSTAKAAN', signBg: '#5b3fa0', face: 3 });
+    H.building(0, -43, 22, 10, 14, '#dfe8ef', { sign: 'BANK KOTA KEMBANG', signBg: '#1f5fa8', glass: '#7fbfe6' });
+    H.building(-28, 1, 6, 5, 4, '#ffffff', { sign: 'POS POLISI', signBg: '#3a3226', face: 1 });
+    // gedung tinggi di pinggir kota
+    for (const sx of [-1, 1]) for (let i = 0; i < 6; i++) {
+      const h = 10 + rand() * 16, z = -44 + i * 15; H.building(sx * (47 + rand() * 4), z, 8 + rand() * 3, 9, h, cols[i % cols.length], { face: sx > 0 ? 3 : 1, glass: i % 2 ? '#8ec9ee' : '#a6d8f0' });
+    }
+    // gedung latar (siluet kota)
+    for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, d = 72 + rand() * 14, h = 14 + rand() * 30; const b = H.building(Math.cos(a) * d, Math.sin(a) * d, 10, 10, h, cols[i % cols.length], { col: false }); b.rotation.y = -a + Math.PI / 2; }
+    // halte bus
+    { const g = new THREE.Group(); g.position.set(-12, 0, 22.2); root.add(g);
+      for (const x of [-2, 2]) g.add(mesh(cyl(0.06, 0.06, 2.6, 6), mat('#4a5058'), x, 1.3, 0.6));
+      g.add(mesh(box(4.6, 0.12, 1.8), mat('#2e86c1'), 0, 2.65, 0.2));
+      g.add(mesh(box(4.4, 1.6, 0.06), mat('#bfe3f6', { transparent: true, opacity: 0.5 }), 0, 1.6, -0.5));
+      put(benchProp('#2e86c1'), -12, 22, 0, 1, 0); rect(-14.4, -9.6, 21.6, 22.9);
+      put(roadSign('bus', SIGNS.busstop), -15, 21.4, 0, 1, 0.2); }
+    // taman kota dengan air mancur
+    { const fx = -24, fz = -28;
+      root.add(mesh(cyl(3.6, 3.8, 0.6, 28), mat('#b9b2a6'), fx, 0.3, fz));
+      const water = mesh(cyl(3.3, 3.3, 0.1, 28), new THREE.MeshStandardMaterial({ color: '#4fb3e6', roughness: 0.1, transparent: true, opacity: 0.85 }), fx, 0.58, fz, false); root.add(water);
+      root.add(mesh(cyl(0.4, 0.6, 1.6, 12), mat('#d9d4c8'), fx, 0.9, fz));
+      const jet = mesh(new THREE.ConeGeometry(0.5, 1.8, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#bfe8ff', transparent: true, opacity: 0.55, side: THREE.DoubleSide }), fx, 2.5, fz, false); root.add(jet);
+      updaters.push((dt, t) => { jet.scale.y = 1 + Math.sin(t * 4) * 0.12; jet.rotation.y += dt * 2; });
+      circle(fx, fz, 3.9);
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; H.bench(fx + Math.cos(a) * 6.2, fz + Math.sin(a) * 6.2, -a - Math.PI / 2); }
+      K.addFlowers(fx, fz, 8, 50);
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.5; K.addRoundTree(fx + Math.cos(a) * 9.5, fz + Math.sin(a) * 9.5, 1); }
+      K.addPet('merpati', fx + 5, fz + 3, 0.4, { wander: 1.2 });
+    }
+    // lampu jalan & pohon di pot sepanjang trotoar
+    for (let x = -34; x <= 34; x += 11) { if (Math.abs(x) > 3) { H.lamp(x, 10.2); H.lamp(x + 5, 20.8); } }
+    for (let x = -30; x <= 30; x += 11) if (Math.abs(x) > 6) put(treePot(), x, 8.6, 0, 1, 0.75);
+    // tempat sampah, bangku, hidran
+    const bin = cached('bin', () => P.makeProp(add => { add(cyl(0.3, 0.26, 0.8, 10), new THREE.MeshStandardMaterial({ color: '#2fa36a' }), [-0.35, 0.4, 0]); add(cyl(0.3, 0.26, 0.8, 10), new THREE.MeshStandardMaterial({ color: '#f2b632' }), [0.35, 0.4, 0]); }));
+    for (const [x, z] of [[-8, 9], [9, 9], [-20, -10], [20, -14], [8, -32]]) put(bin, x, z, 0, 1, 0.6);
+    for (const [x, z, r] of [[-30, -8, 1.5], [10, -20, 0], [-8, -20, 0], [30, 14.5, 0]]) if (isFree(x, z, 1)) H.bench(x, z, r);
+    // motor parkir di depan ruko
+    const mR = P.motor('#c62828'), mB = P.motor('#1f4e8c');
+    for (let i = 0; i < 5; i++) put(i % 2 ? mR : mB, -28 + i * 1.3, 24.5, Math.PI, 1, 0);
+    rect(-28.6, -22.2, 23.8, 25.4);
+    scatter(treePot(), 6, 20, 40, 0.8, 0.9, 1.1);
+    for (let i = 0; i < 40; i++) { const a = rand() * 6.28, d = 44 + rand() * 14, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) K.addRoundTree(x, z, 1 + rand() * 0.4); }
+    K.addPet('kucing', -26, 4.5, 2.4, { color: '#f29a3a' }); K.addPet('kucing', 18, 24, 0.5, { color: '#3a3a3a' });
+    K.addBike(5, 23.5, 0.3, '#e63b2e'); K.addBike(-6, -8, 2, '#2fa36a');
+    // warga kota berjalan
+    K.walkers([['warga4', -30, 21.5, 30, 21.5], ['warga6', 30, 9.6, -30, 9.6], ['warga5', -10, -36, 10, -36], ['warga1', -34, -2, -34, -30]]);
+  },
+
+  // ---------------- LEVEL 6: STASIUN ----------------
+  stasiun(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree, updaters, groundFns } = K;
+    const H = helpers(K);
+    H.pave(-46, 46, -6, 34, 'paveSt', tiles('#d6d0c4', '#bdb5a5'), 2.5);
+    // peron (bisa dinaiki, tinggi 0.4)
+    const PX = 44, PZ0 = -11.6, PZ1 = -5.6, PH = 0.4;
+    root.add(mesh(box(PX * 2, PH, PZ1 - PZ0), mat('#c9c2b4'), 0, PH / 2, (PZ0 + PZ1) / 2));
+    { const t = tex('peron', 256, 256, tiles('#e4ded2', '#cbc3b3', 4), ''); const tt = t.clone(); tt.needsUpdate = true; tt.repeat.set(PX * 2 / 2, 3); const top = new THREE.Mesh(new THREE.PlaneGeometry(PX * 2, PZ1 - PZ0), new THREE.MeshStandardMaterial({ map: tt, roughness: 0.9 })); top.rotation.x = -Math.PI / 2; top.position.set(0, PH + 0.005, (PZ0 + PZ1) / 2); top.receiveShadow = true; root.add(top); }
+    root.add(mesh(box(PX * 2, 0.02, 0.35), mat('#ffd23f'), 0, PH + 0.012, PZ0 + 0.5, false)); // garis kuning
+    groundFns.push((x, z) => (Math.abs(x) < PX && z > PZ0 && z < PZ1) ? PH : 0);
+    // pemain tidak boleh turun ke rel
+    rect(-200, 200, -70, PZ0 + 0.1);
+    // rel kereta
+    const railProp = P.makeProp(add => {
+      const steel = new THREE.MeshStandardMaterial({ color: '#8d9094', metalness: 0.7, roughness: 0.35 }), wood = new THREE.MeshStandardMaterial({ color: '#5a4030', roughness: 1 }), ballast = new THREE.MeshStandardMaterial({ color: '#8a857c', roughness: 1, flatShading: true });
+      add(box(240, 0.25, 3.4), ballast, [0, 0.12, 0]);
+      for (let x = -120; x <= 120; x += 0.9) add(box(0.25, 0.12, 2.6), wood, [x, 0.3, 0]);
+      for (const z of [-0.72, 0.72]) add(box(240, 0.14, 0.1), steel, [0, 0.42, z]);
+    });
+    put(railProp, 0, -14.5); put(railProp, 0, -20);
+    // atap peron & tiang
+    for (const x of [-36, -26, -4, 4, 26, 36]) { root.add(mesh(cyl(0.16, 0.16, 4.4, 8), mat('#5b6470', { metalness: 0.4 }), x, PH + 2.2, -6.6)); circle(x, -6.6, 0.3); }
+    { const roof = mesh(box(PX * 2, 0.2, 7.5), mat('#c64a2f', { roughness: 0.6 }), 0, 4.9, -8.8); roof.rotation.x = 0.06; root.add(roof); root.add(mesh(box(PX * 2, 0.4, 0.3), mat('#5b6470'), 0, 4.65, -6.6)); }
+    // papan nama & jadwal
+    { const s = K.textPlane('STASIUN KOTA BARU', { w: 8, h: 1.2, bg: '#1f3b8a', border: '#ffffff', font: 'bold 56px "Baloo 2", sans-serif' }); s.position.set(0, 4.0, -6.4); root.add(s); }
+    { const t = tex('jadwal', 512, 256, (g, w, h) => { g.fillStyle = '#10161f'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd23f'; g.font = 'bold 34px monospace'; g.fillText('JADWAL KEBERANGKATAN', 20, 44); g.fillStyle = '#7fe0a0'; g.font = 'bold 28px monospace'; [['07.15', 'ARGO PARAHYANGAN', '1'], ['08.30', 'KRL BOGOR', '2'], ['09.45', 'MATARMAJA', '1'], ['11.00', 'SANCAKA', '2']].forEach((r, i) => g.fillText(`${r[0]}  ${r[1].padEnd(17)} JLR ${r[2]}`, 20, 96 + i * 40)); }, '');
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.3), new THREE.MeshStandardMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.4 })); b.position.set(-9, 2.8, -6.1); root.add(b); root.add(mesh(box(0.12, 2.6, 0.12), mat('#3a3f45'), -9, 1.3 + PH, -6.2)); circle(-9, -6.2, 0.25); }
+    // jam besar
+    { const t = tex('jamSt', 256, 256, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 120, 0, 7); g.fill(); g.strokeStyle = '#17324d'; g.lineWidth = 12; g.stroke(); g.fillStyle = '#17324d'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 1; k <= 12; k++) { const a = k / 12 * Math.PI * 2; g.fillText(k, 128 + Math.sin(a) * 92, 128 - Math.cos(a) * 92); } }, '');
+      const face = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28), new THREE.MeshStandardMaterial({ map: t })); face.position.set(9, 3.4, -6.3); root.add(face);
+      const hm = mat('#17324d'); const hh = mesh(box(0.06, 0.38, 0.02), hm, 0, 0.16, 0.02, false), mh = mesh(box(0.04, 0.58, 0.02), hm, 0, 0.25, 0.03, false);
+      const hp = new THREE.Group(), mp = new THREE.Group(); hp.add(hh); mp.add(mh); hp.position.copy(face.position); mp.position.copy(face.position); root.add(hp, mp);
+      updaters.push((dt, t) => { mp.rotation.z = -t * 0.5; hp.rotation.z = -t * 0.5 / 12 - 1; });
+      root.add(mesh(box(0.12, 3, 0.12), mat('#3a3f45'), 9, 1.5 + PH, -6.4)); circle(9, -6.4, 0.25); }
+    // bangku peron
+    for (const x of [-31, -20, 20, 31]) H.bench(x, -7.4, Math.PI, '#2e6fc4');
+    // gedung stasiun
+    H.building(-36, 8, 12, 14, 7, '#f6efe0', { sign: 'STASIUN', signBg: '#1f3b8a', face: 1, roof: '#c64a2f', glass: '#9fd3f0' });
+    { const tw = mesh(box(3, 4, 3), mat('#f6efe0'), -36, 9, 8); root.add(tw); root.add(mesh(new THREE.ConeGeometry(2.5, 2.2, 4), mat('#c64a2f', { flatShading: true }), -36, 12.1, 8)).rotation.y = Math.PI / 4; }
+    // loket tiket
+    { const g = new THREE.Group(); g.position.set(-24.5, 0, 8); root.add(g);
+      g.add(mesh(box(3, 2.6, 3.6), mat('#ffffff'), 0, 1.3, 0)); g.add(mesh(box(3.4, 0.2, 4), mat('#f08a24'), 0, 2.7, 0));
+      g.add(mesh(box(0.06, 0.8, 1.6), mat('#9fd3f0', { transparent: true, opacity: 0.6 }), 1.52, 1.5, 0));
+      const s = K.textPlane('LOKET TIKET', { w: 2.6, h: 0.6, bg: '#f08a24', border: '#ffffff', font: 'bold 50px "Baloo 2", sans-serif' }); s.position.set(1.55, 2.3, 0); s.rotation.y = Math.PI / 2; g.add(s);
+      rect(-26, -23, 6.2, 9.8); }
+    // gerbang tiket
+    for (const x of [-6, -3, 3, 6]) { root.add(mesh(box(0.4, 1.0, 1.2), mat('#9aa1a8', { metalness: 0.5 }), x, 0.5, -4.4)); circle(x, -4.4, 0.45); }
+    // parkir kendaraan
+    for (let i = 0; i < 4; i++) { const g = P_group(carProp(['#e63b2e', '#f2f2f2', '#2e86c1', '#3a3a3a'][i])); g.position.set(30, 0, 14 + i * 4.2); g.rotation.y = -Math.PI / 2; root.add(g); rect(28, 32, 12.2 + i * 4.2, 15.8 + i * 4.2); }
+    put(P.motor('#1f4e8c'), 25, 26, 0.2, 1, 0.6); put(P.motor('#2fa36a'), 26.5, 26, 0.2, 1, 0.6);
+    put(roadSign('parkir', SIGNS.parkir), 26, 11, -Math.PI / 2, 1, 0.2);
+    put(P.warung(P.signMat('KOPI & ROTI', '#6b4226')), 36, 1, -Math.PI / 2, 1, 2);
+    for (const [x, z] of [[-12, 4], [12, 4], [-30, 22], [30, 30]]) put(treePot(), x, z, 0, 1, 0.75);
+    for (let x = -40; x <= 40; x += 13) H.lamp(x, 30);
+    // kereta penumpang yang datang & pergi
+    const trainCols = ['#f2f2f2', '#f2f2f2', '#f2f2f2', '#f2f2f2'];
+    const train = new THREE.Group(); root.add(train);
+    const loco = makeCar(true), coaches = trainCols.map(() => makeCar(false));
+    [loco, ...coaches].forEach((c, i) => { c.position.x = -i * 13.4; train.add(c); });
+    train.position.set(-180, 0.42, -14.5);
+    let st = 0, stT = 0, v = 0;
+    updaters.push((dt) => {
+      stT += dt;
+      if (st === 0) { v = 14; train.position.x += v * dt; const left = 18 - train.position.x; if (left < 40) { v = Math.max(1.2, left * 0.35); } if (train.position.x >= 18) { train.position.x = 18; st = 1; stT = 0; } }
+      else if (st === 1) { if (stT > 9) { st = 2; stT = 0; v = 0; } }
+      else if (st === 2) { v = Math.min(16, v + dt * 3); train.position.x += v * dt; if (train.position.x > 200) { st = 3; stT = 0; } }
+      else if (st === 3 && stT > 5) { train.position.x = -180; st = 0; }
+      if (st !== 0) train.position.x = train.position.x; // diam
+      if (st === 0 && train.position.x < 18) train.position.x += 0;
+    });
+    // kereta barang di jalur 2
+    const freight = new THREE.Group(); root.add(freight);
+    const fl = makeCar(true, '#1f3b8a'); freight.add(fl);
+    for (let i = 1; i <= 6; i++) { const w = mesh(box(2.8, 2.2, 12), mat(['#8a5a32', '#5d6b7a', '#2fa36a'][i % 3]), -i * 13, 1.8, 0); w.rotation.y = Math.PI / 2; freight.add(w); for (const x of [-4, 4]) freight.add(mesh(cyl(0.45, 0.45, 2.4, 12), mat('#1d1d1f'), -i * 13 + x, 0.5, 0)).rotation.x = Math.PI / 2; }
+    freight.position.set(220, 0.42, -20); freight.rotation.y = Math.PI;
+    updaters.push((dt) => { freight.position.x -= dt * 11; if (freight.position.x < -320) freight.position.x = 320; });
+    // sinyal
+    for (const x of [-42, 42]) { root.add(mesh(cyl(0.08, 0.08, 4, 6), mat('#3a3f45'), x, 2, -17.2)); root.add(mesh(box(0.5, 1, 0.3), mat('#1f1f22'), x, 4, -17.2)); root.add(mesh(sph(0.13, 8, 6), mat('#3cb44b', { emissive: '#2fd04a', emissiveIntensity: 1 }), x, 4.2, -17.03)); }
+    // pagar & rumah di seberang rel
+    for (let x = -60; x <= 60; x += 2.5) root.add(mesh(box(0.1, 1.4, 0.1), mat('#6b6f75'), x, 0.7, -23.5));
+    root.add(mesh(box(120, 0.08, 0.08), mat('#6b6f75'), 0, 1.3, -23.5));
+    for (let i = 0; i < 10; i++) K.addHouse(-50 + i * 11 + rand() * 2, -32 - rand() * 6, Math.PI, ['#f3e3c3', '#e9f1d8', '#f8dcc8', '#e6e1f3'][i % 4], ['#b5452f', '#2f6f9e', '#8e3b2f'][i % 3]);
+    for (let i = 0; i < 40; i++) { const a = rand() * 6.28, d = 36 + rand() * 20, x = Math.cos(a) * d, z = Math.sin(a) * d; if (z > -24 && isFree(x, z, 2)) K.addRoundTree(x, z, 1 + rand() * 0.5); }
+    K.addGrass(200, 40, 56);
+    // penumpang menunggu
+    const waiting = [['warga4', -24, -9.6, 0], ['warga6', -2, -9.8, 0.3], ['warga5', 24, -9.5, -0.2], ['warga3', 33, -9.6, 0]];
+    waiting.forEach(([k, x, z, r]) => K.addPerson(k, x, z, r, PH));
+    K.addPet('kucing', -14, 3, 1.4, { color: '#dcdcdc' }); K.addPet('merpati', 12, 16, 0, { wander: 1.2 });
+    K.addBike(6, 22, 1.2, '#f08a24'); K.addBike(-16, 22, -0.8, '#2e86c1');
+    K.walkers([['warga1', -30, 18, 20, 18], ['warga2', 20, 2, -20, 2]]);
+    function makeCar(isLoco, col = '#f08a24') {
+      const g = new THREE.Group();
+      const body = isLoco ? col : '#f2f2f2';
+      g.add(mesh(box(12.6, 2.8, 2.9), mat(body, { roughness: 0.45, metalness: 0.2 }), 0, 2.0, 0));
+      g.add(mesh(box(12.62, 0.45, 2.92), mat(isLoco ? '#1f3b8a' : '#1f3b8a'), 0, 1.0, 0));
+      g.add(mesh(box(12.62, 0.25, 2.92), mat('#f08a24'), 0, 2.55, 0));
+      const wins = mesh(box(isLoco ? 3 : 11, 0.8, 2.94), mat('#2a3d52', { roughness: 0.1, metalness: 0.5 }), isLoco ? 4.5 : 0, 2.35, 0); g.add(wins);
+      g.add(mesh(box(12.4, 0.3, 2.6), mat('#9aa1a8'), 0, 3.5, 0));
+      for (const x of [-4.5, -3.3, 3.3, 4.5]) for (const z of [-1, 1]) { const w = mesh(cyl(0.45, 0.45, 0.2, 14), mat('#2b2b2b'), x, 0.45, z); w.rotation.x = Math.PI / 2; g.add(w); }
+      if (isLoco) { g.add(mesh(box(0.2, 1.0, 2.2), mat('#2a3d52'), 6.31, 2.4, 0)); for (const z of [-0.8, 0.8]) g.add(mesh(cyl(0.16, 0.16, 0.1, 10), mat('#fff6c8', { emissive: '#ffe9a0', emissiveIntensity: 1 }), 6.33, 1.5, z)).rotation.z = Math.PI / 2; }
+      return g;
+    }
+  },
+
+  // ---------------- LEVEL 7: PASAR ----------------
+  pasar(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree } = K;
+    const H = helpers(K);
+    H.pave(-48, 48, -50, 34, 'pavePs', tiles('#c9bfae', '#ada08a', 4), 3);
+    // gedung pasar
+    { const g = new THREE.Group(); g.position.set(0, 0, -42); root.add(g);
+      for (let x = -20; x <= 20; x += 5) for (const z of [-4.5, 4.5]) g.add(mesh(cyl(0.25, 0.25, 6, 8), mat('#e9e2d2'), x, 3, z));
+      const rf = mesh(new THREE.CylinderGeometry(6.4, 6.4, 44, 3, 1), mat('#c0623a', { flatShading: true }), 0, 7.3, 0); rf.rotation.z = Math.PI / 2; rf.scale.set(1, 1, 0.9); g.add(rf);
+      g.add(mesh(box(43, 3.4, 0.4), mat('#f6efe0'), 0, 1.7, -4.6));
+      const s = K.textPlane('PASAR RAKYAT', { w: 10, h: 1.6, bg: '#2fa36a', border: '#ffffff', font: 'bold 64px "Baloo 2", sans-serif' }); s.position.set(0, 6.4, 4.75); g.add(s);
+      rect(-22, 22, -47, -37); }
+    // lapak-lapak
+    const goodsSets = [['#e63b2e', '#3cb44b', '#f2b632'], ['#ff8a3d', '#f2d27a', '#9acd32'], ['#c77dff', '#e63b2e', '#ffffff'], ['#8a5a32', '#f2d27a', '#e6e6e6'], ['#3cb44b', '#2e8b57', '#9acd32']];
+    const roofs = ['#2e86c1', '#e63b2e', '#f2b632', '#2fa36a', '#ff8a3d', '#7b3fa0'];
+    const lapaks = roofs.map((r, i) => lapakProp(r, goodsSets[i % goodsSets.length]));
+    let n = 0;
+    for (let z = -30; z <= 18; z += 8) for (let x = -40; x <= 40; x += 6.5) {
+      const jx = x + (rand() - 0.5) * 0.6, jz = z + (rand() - 0.5) * 0.6;
+      if (Math.abs(jx) < 5 && jz > -2) continue;
+      if (!isFree(jx, jz, 2.4)) continue;
+      put(lapaks[n++ % lapaks.length], jx, jz, (Math.floor(z / 8) % 2 ? 0 : Math.PI), 1, 0); rect(jx - 1.6, jx + 1.6, jz - 1.2, jz + 1.2);
+    }
+    // timbangan, karung, keranjang
+    put(timbanganProp(), -12.5, -15.5, 0.3, 1, 0.5);
+    const karung = cached('karung', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#e8dcc0', roughness: 1 }); add(cyl(0.35, 0.42, 0.8, 10), m, [0, 0.4, 0]); add(sph(0.36, 10, 6), m, [0, 0.8, 0], [0, 0, 0], [1, 0.4, 1]); }));
+    for (const [x, z] of [[-21, -12], [-21.8, -12.9], [-21.2, -13.8], [21, 10], [21.8, 10.8]]) put(karung, x, z, rand() * 3, 1, 0.45);
+    const keranjang = cached('keranjang', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#b8864a', roughness: 1 }); add(cyl(0.45, 0.32, 0.45, 12, 1, true), m, [0, 0.22, 0]); add(cyl(0.4, 0.4, 0.05, 12), new THREE.MeshStandardMaterial({ color: '#ff8a3d' }), [0, 0.38, 0]); }));
+    for (let i = 0; i < 10; i++) { const x = -40 + rand() * 80, z = -32 + rand() * 60; if (isFree(x, z, 0.8)) put(keranjang, x, z, 0, 0.9 + rand() * 0.3, 0.5); }
+    // becak & gerobak
+    const becak = becakProp();
+    put(becak, 8, 26, -0.6, 1, 1); put(becak, -9, 26.5, 0.5, 1, 1); put(becak, 31, 24, -1.2, 1, 1);
+    put(P.gerobak(P.signMat('ES DAWET', '#2fa36a'), '#f2b632'), -26, 25, 0.2, 1, 1);
+    put(P.gerobak(P.signMat('JERUK MANIS', '#ff8a3d'), '#e63b2e'), 6, -24, 0.4, 1, 1);
+    put(P.gerobak(P.signMat('BAKSO', '#c62828'), '#2e86c1'), 26, 24.5, -0.2, 1, 1);
+    // motor parkir
+    for (let i = 0; i < 6; i++) put(i % 2 ? P.motor('#c62828') : P.motor('#1f4e8c'), -40 + i * 1.3, 28, Math.PI, 1, 0);
+    rect(-40.6, -32.8, 27.2, 28.9);
+    put(roadSign('parkir', SIGNS.parkir), -30, 30, Math.PI, 1, 0.2);
+    // kandang ayam
+    { const g = new THREE.Group(); g.position.set(30, 0, -20); root.add(g); g.add(mesh(box(2.4, 1.2, 1.4), mat('#c9a46a', { wireframe: false, transparent: true, opacity: 0.35 }), 0, 0.8, 0)); g.add(mesh(box(2.5, 0.1, 1.5), mat('#8a5a32'), 0, 1.45, 0)); g.add(mesh(box(2.5, 0.2, 1.5), mat('#8a5a32'), 0, 0.2, 0)); circle(30, -20, 1.4);
+      for (let i = 0; i < 3; i++) { const c = K.chicken(); c.position.set(-0.7 + i * 0.7, 0.3, 0); c.scale.setScalar(0.8); g.add(c); } }
+    // payung pedagang kaki lima
+    for (const [x, z, c] of [[-34, 22, '#e63b2e'], [36, 14, '#2e86c1'], [-6, -34, '#f2b632']]) { if (!isFree(x, z, 1.5)) continue; root.add(mesh(cyl(0.05, 0.05, 2.6, 6), mat('#eeeeee'), x, 1.3, z)); root.add(mesh(new THREE.ConeGeometry(1.8, 0.6, 8), mat(c, { flatShading: true }), x, 2.6, z)); circle(x, z, 0.5); }
+    for (let i = 0; i < 30; i++) { const a = rand() * 6.28, d = 50 + rand() * 10, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) (rand() < 0.3 ? K.addPalm(x, z) : K.addRoundTree(x, z, 1 + rand() * 0.5)); }
+    for (let i = 0; i < 6; i++) K.addHouse(-45 + i * 18, 40 + rand() * 4, Math.PI, ['#f3e3c3', '#e9f1d8', '#f8dcc8'][i % 3], ['#b5452f', '#2f6f9e', '#8e3b2f'][i % 3]);
+    // pembeli
+    K.walkers([['warga4', -30, 3, 30, 3], ['warga6', 30, -4, -30, -4], ['warga2', -4, 20, -4, -20], ['warga3', 4, -20, 4, 20], ['warga5', -36, -10, 36, -10], ['warga1', 36, 12, -36, 12]]);
+    K.addPet('kucing', -6, 14, 1, { color: '#f29a3a' }); K.addPet('kucing', 22, -6, -1, { color: '#ffffff' });
+    K.addPet('ayam', 26, -14, 0, { wander: 1.5 });
+    K.addBike(-14, 22, 0.4, '#2fa36a'); K.addBike(12, 22.5, 2.6, '#c77dff');
+  },
+
+  // ---------------- LEVEL 8: KEBUN BINATANG ----------------
+  zoo(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree, updaters } = K;
+    const H = helpers(K);
+    K.addGapura(0, 32, 'KEBUN BINATANG', '#7a9a2e', '#f2c14e');
+    const enclosure = (x0, x1, z0, z1, ground, gap) => {
+      const pl = mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat(ground, { polygonOffset: true, polygonOffsetFactor: -1 }), (x0 + x1) / 2, 0.015, (z0 + z1) / 2, false); pl.rotation.x = -Math.PI / 2; pl.receiveShadow = true; root.add(pl);
+      const sides = [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]];
+      sides.forEach(([a, b, c, d], i) => { if (gap === i) { const mx = (a + c) / 2, mz = (b + d) / 2; K.addFence(a, b, a + (mx - a) * 0.8, b + (mz - b) * 0.8); K.addFence(c + (mx - c) * 0.8, d + (mz - d) * 0.8, c, d); } else K.addFence(a, b, c, d); });
+    };
+    // gajah
+    enclosure(-46, -26, -4, 14, '#b59a6a');
+    K.addPet('gajah', -27.8, 5, Math.PI / 2, { scale: 0.85 }); K.addPet('gajah', -40, 8, 1, { scale: 1, wander: 2.5 });
+    root.add(mesh(cyl(2.4, 2.6, 0.3, 20), mat('#4fa3d6', { roughness: 0.1 }), -40, 0.15, -0.5)); circle(-40, -0.5, 2.6);
+    H.sign(-24.6, 0, 'GAJAH SUMATRA', Math.PI / 2, '#7a9a2e');
+    // jerapah
+    enclosure(26, 46, -4, 14, '#c9b27a');
+    K.addPet('jerapah', 27.8, 5, -Math.PI / 2, { scale: 0.9 }); K.addPet('jerapah', 40, 9, 0, { scale: 1, wander: 2.5 });
+    K.addRoundTree(38, -1, 1.5, '#4f8f2a');
+    H.sign(24.6, 0, 'JERAPAH', -Math.PI / 2, '#7a9a2e');
+    // harimau (kandang jeruji, tidak boleh diberi makan)
+    { const x0 = -44, x1 = -26, z0 = -36, z1 = -20;
+      const pl = mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), mat('#7a8a4a'), (x0 + x1) / 2, 0.015, (z0 + z1) / 2, false); pl.rotation.x = -Math.PI / 2; root.add(pl);
+      const bars = P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#4a4f55', metalness: 0.6, roughness: 0.4 }); for (let i = 0; i <= 36; i++) add(cyl(0.04, 0.04, 3, 5), m, [x0 + i * 0.5, 1.5, z1]); for (let i = 0; i <= 32; i++) add(cyl(0.04, 0.04, 3, 5), m, [x1, 1.5, z0 + i * 0.5]); for (const y of [0.2, 2.9]) { add(box(x1 - x0, 0.1, 0.1), m, [(x0 + x1) / 2, y, z1]); add(box(0.1, 0.1, z1 - z0), m, [x1, y, (z0 + z1) / 2]); } });
+      put(bars, 0, 0); rect(x0 - 2, x1 + 0.2, z0 - 2, z1 + 0.2);
+      for (const [x, z, s] of [[-40, -30, 1.6], [-34, -33, 1.2]]) K.addRock(x, z, s, '#8a857c');
+      const tg = K.animal('harimau'); tg.position.set(-35, 0, -25); root.add(tg);
+      updaters.push((dt, t) => { const a = Math.sin(t * 0.3) * 6; tg.position.x = -35 + a; tg.rotation.y = Math.cos(t * 0.3) > 0 ? Math.PI / 2 : -Math.PI / 2; });
+      H.sign(-24, -18.5, 'HARIMAU SUMATRA\nJangan diberi makan!', 0, '#c0392b', 3, 1.2); }
+    // kolam flamingo
+    { const pond = mesh(cyl(7, 7, 0.1, 32), mat('#4fb3e6', { roughness: 0.1, transparent: true, opacity: 0.9 }), 36, 0.06, -28, false); pond.scale.z = 0.7; root.add(pond); rect(29.5, 42.5, -32.6, -23.4);
+      for (let i = 0; i < 6; i++) { const f = K.animal('flamingo'); f.position.set(31 + rand() * 9, 0, -31 + rand() * 6); f.rotation.y = rand() * 6; root.add(f); }
+      H.sign(28, -20.5, 'FLAMINGO', 0, '#d6608a'); }
+    // komodo
+    { enclosure(10, 24, -46, -36, '#c2a676');
+      const k = K.animal('komodo'); k.position.set(17, 0, -41); k.rotation.y = 0.6; root.add(k); rect(10, 24, -46, -36);
+      H.sign(17, -34.6, 'KOMODO', 0, '#7a6a3a'); }
+    // kebun binatang mini: kambing & kelinci (boleh dimasuki)
+    { enclosure(-24, -10, 16, 27, '#86c95a', 1);
+      K.addPet('kambing', -19, 19, 0.5, { wander: 1.5 }); K.addPet('kambing', -14, 24, 2, { wander: 1.2, color: '#8a5a32' });
+      K.addPet('kelinci', -21, 24, 1, { wander: 0.8 }); K.addPet('kelinci', -17, 22.5, 2, { wander: 0.8, color: '#e8d3b0' }); K.addPet('kelinci', -13, 18, 0, { wander: 0.8, color: '#9a8a7a' });
+      H.sign(-8.8, 28, 'KEBUN MINI\nBoleh beri makan', 0, '#2fa36a', 2.8, 1.2); }
+    // kios & fasilitas
+    put(P.kelapaStand(P.signMat('ES KRIM', '#e6608a')), 12, 20, -0.3, 1, 1.6);
+    put(P.warung(P.signMat('SUVENIR', '#7a9a2e')), 30, 24, -Math.PI / 2, 1, 2);
+    for (const [x, z, r] of [[-6, 14, 1.57], [8, -8, 0], [-8, -8, 0], [6, -36, 0]]) if (isFree(x, z, 1)) H.bench(x, z, r, '#6b8f2e');
+    for (let i = 0; i < 70; i++) { const a = rand() * 6.28, d = 10 + rand() * 46, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2.2)) (rand() < 0.4 ? K.addPalm(x, z) : K.addRoundTree(x, z, 1 + rand() * 0.6)); }
+    for (let i = 0; i < 30; i++) { const a = rand() * 6.28, d = 8 + rand() * 40, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 1)) K.addBush(x, z, 0.5 + rand() * 0.5); }
+    K.addFlowers(6, 12, 3, 30); K.addGrass(400);
+    K.walkers([['warga1', -8, 30, -8, -6], ['warga4', 8, -6, 8, 30], ['warga2', -22, -12, 22, -12]]);
+    K.addBike(4, 24, 0.5, '#7a9a2e'); K.addBike(-4, -14, 2.2, '#e63b2e');
+  },
+
+  // ---------------- LEVEL 9: PERKEMAHAN GUNUNG ----------------
+  kemah(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree, updaters, batch, G, leafMat, tm } = K;
+    const H = helpers(K);
+    K.addGapura(0, 32, 'BUMI PERKEMAHAN', '#6b4226', '#f2c14e');
+    // kebun teh berbaris (timur & barat)
+    const tea = (x0, x1, z0, z1) => { for (let z = z0; z <= z1; z += 1.7) for (let x = x0; x <= x1; x += 1.1) { if (!isFree(x, z, 0.5)) continue; batch.add('bush', G.bush, leafMat, tm(x, 0.45, z, 0.75, 0.6, 0.7, rand() * 3), new THREE.Color('#3f8f3a').offsetHSL(0, 0, (rand() - 0.5) * 0.08)); } };
+    tea(26, 52, -46, 22); tea(-52, -30, -48, -22);
+    rect(26, 52.6, -46.4, 22.4); rect(-52.6, -30, -48.4, -21.6);
+    // tenda-tenda
+    const tents = ['#e63b2e', '#2e86c1', '#f2b632', '#2fa36a', '#ff8a3d', '#7b3fa0'].map(c => tentProp(c));
+    let k = 0;
+    for (const [x, z, r] of [[-34, -8, 0.4], [-38, 0, 0.8], [-34, 8, 1.2], [-40, 14, 1.5], [-28, 18, 2.4], [-44, -14, 0.1], [10, 18, 2.8], [16, 20, 3.2], [-12, 18, -2.6]]) { if (!isFree(x, z, 1.8)) continue; put(tents[k++ % tents.length], x, z, r, 1, 1.6); }
+    // api unggun
+    { const cx = -24, cz = -6;
+      root.add(mesh(cyl(1.2, 1.3, 0.2, 14), mat('#6f6a5e'), cx, 0.1, cz));
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const lg = mesh(cyl(0.12, 0.14, 1.4, 6), mat('#6b4a2a'), cx + Math.cos(a) * 0.3, 0.45, cz + Math.sin(a) * 0.3); lg.rotation.set(Math.sin(a) * 0.7, 0, -Math.cos(a) * 0.7); root.add(lg); }
+      const flames = [];
+      for (let i = 0; i < 3; i++) { const f = mesh(new THREE.ConeGeometry(0.45 - i * 0.1, 1.4 - i * 0.2, 8), new THREE.MeshStandardMaterial({ color: ['#ff6a00', '#ffb000', '#fff2a0'][i], emissive: ['#ff4400', '#ff9900', '#ffee88'][i], emissiveIntensity: 1.2, transparent: true, opacity: 0.85 }), cx, 0.8, cz, false); root.add(f); flames.push(f); }
+      const glow = new THREE.PointLight('#ff9a3a', 3, 9, 1.5); glow.position.set(cx, 1.4, cz); root.add(glow);
+      updaters.push((dt, t) => flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(t * 9 + i * 2) * 0.18; f.scale.x = f.scale.z = 1 + Math.sin(t * 7 + i) * 0.1; f.rotation.y = t * (i + 1); }));
+      circle(cx, cz, 1.4);
+      for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + 0.3; const lg = mesh(cyl(0.3, 0.3, 1.8, 10), mat('#7a5232'), cx + Math.cos(a) * 3.4, 0.3, cz + Math.sin(a) * 3.4); lg.rotation.set(0, -a, Math.PI / 2); root.add(lg); circle(cx + Math.cos(a) * 3.4, cz + Math.sin(a) * 3.4, 0.7); }
+    }
+    // tiang bendera merah putih & bendera pramuka
+    K.addFlagPole(7, -11, 7);
+    { const t = tex('tunas', 128, 86, (g, w, h) => { g.fillStyle = '#8a7a4a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2d27a'; g.beginPath(); g.ellipse(64, 46, 16, 22, 0, 0, 7); g.fill(); g.fillStyle = '#3f7d3a'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(64 + s * 10, 22, 6, 16, s * 0.6, 0, 7); g.fill(); } }, '');
+      root.add(mesh(cyl(0.05, 0.06, 5, 6), mat('#d9d9d9'), 10, 2.5, -11)); const f = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide })); f.position.set(10.6, 4.5, -11); root.add(f); circle(10, -11, 0.4); }
+    // papan penunjuk arah
+    H.sign(-6, 12, 'PUNCAK 3 KM ▲\nKEBUN TEH ▶', 0, '#6b4226', 2.8, 1.2);
+    // menara pandang kayu
+    { const g = new THREE.Group(); g.position.set(-40, 0, -34); root.add(g);
+      for (const [a, b] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) g.add(mesh(cyl(0.12, 0.14, 7, 6), mat('#7a5232'), a, 3.5, b));
+      g.add(mesh(box(3.6, 0.2, 3.6), mat('#a0703f'), 0, 6, 0)); const r = mesh(new THREE.ConeGeometry(3, 1.6, 4), mat('#6b4226', { flatShading: true }), 0, 7.6, 0); r.rotation.y = Math.PI / 4; g.add(r); circle(-40, -34, 2.4); }
+    // gentong air & tali jemuran pramuka
+    put(P.gentong(), -30, 10, 0, 1, 0.7); put(P.jemuran(), -44, 6, 0.8, 1, 0.3); put(P.kayuBakar(), -20, -12, 0.5, 1, 0.8);
+    // hutan pinus
+    for (let i = 0; i < 130; i++) { const a = rand() * 6.28, d = 16 + rand() * 42, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) K.addPine(x, z, 1.1 + rand() * 0.8); }
+    for (let i = 0; i < 25; i++) { const a = rand() * 6.28, d = 8 + rand() * 40, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 1)) (rand() < 0.6 ? K.addBush(x, z, 0.5 + rand() * 0.5, '#2f7d32') : K.addRock(x, z, 0.4 + rand() * 0.6)); }
+    scatter2(K, P.fern(), 40, 6, 50, 0); scatter2(K, P.stump(), 6, 10, 45, 0.6);
+    K.addFlowers(-6, 6, 3, 20, ['#ffffff', '#ffd23f', '#c77dff']); K.addGrass(500);
+    // kuda & pramuka lain
+    K.addPet('kuda', 18, 12, -0.6, { color: '#8a5230' }); K.addPet('kuda', 22, 16, 2.6, { color: '#3a2a20', wander: 1.2 });
+    K.addPet('kambing', -16, 24, 1.2, { wander: 1 });
+    K.addPerson('pramuka', -26, -3, 2.6); K.addPerson('warga5', -21, -4, -2.2); K.addPerson('warga1', -26, -9.4, 0.6);
+    K.addBike(4, 23, 0.4, '#5a8f5a'); K.addBike(-8, -10, 1.4, '#e63b2e');
+  },
+
+  // ---------------- LEVEL 10: CANDI ----------------
+  candi(K) {
+    const { root, mesh, mat, rect, circle, put, rand, isFree, updaters } = K;
+    const H = helpers(K);
+    const stone = mat('#8f8a80', { roughness: 1, flatShading: true }), stoneD = mat('#77726a', { roughness: 1, flatShading: true }), stoneL = mat('#a7a196', { roughness: 1 });
+    H.pave(-12, 12, -34, 30, 'paveCandi', tiles('#a7a196', '#8a857c', 3), 2);
+    H.pave(-22, 22, -62, -30, 'paveCandi', tiles('#a7a196', '#8a857c', 3), 2);
+    // candi utama bertingkat dengan stupa
+    { const g = new THREE.Group(); g.position.set(0, 0, -48); root.add(g);
+      const lv = [[26, 1.6], [22, 1.4], [18, 1.4], [14, 1.4]]; let y = 0;
+      lv.forEach(([s, h], i) => { g.add(mesh(box(s, h, s), i % 2 ? stoneD : stone, 0, y + h / 2, 0)); g.add(mesh(box(s + 0.4, 0.25, s + 0.4), stoneL, 0, y + h, 0)); y += h; });
+      for (const [r, n] of [[5.6, 16], [4.0, 12], [2.5, 8]]) { g.add(mesh(cyl(r + 0.8, r + 0.9, 0.7, 24), stone, 0, y + 0.35, 0)); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; const sp = stupa(0.55); sp.position.set(Math.cos(a) * r, y + 0.7, Math.sin(a) * r); g.add(sp); } y += 0.7; }
+      const big = stupa(1.6); big.position.set(0, y, 0); g.add(big);
+      // tangga depan
+      for (let i = 0; i < 8; i++) g.add(mesh(box(3, 0.4, 0.6), stoneL, 0, 0.2 + i * 0.4, 13.3 - i * 0.6));
+      rect(-13.2, 13.2, -61.2, -34.8);
+      // relief di dinding dasar
+      const rt = tex('relief', 256, 64, (c, w, h) => { c.fillStyle = '#8f8a80'; c.fillRect(0, 0, w, h); c.strokeStyle = '#6f6a60'; c.lineWidth = 3; for (let x = 10; x < w; x += 42) { c.strokeRect(x, 8, 34, 48); c.beginPath(); c.arc(x + 17, 22, 7, 0, 7); c.moveTo(x + 17, 29); c.lineTo(x + 17, 46); c.moveTo(x + 8, 36); c.lineTo(x + 26, 36); c.stroke(); } }, '');
+      const rp = new THREE.Mesh(new THREE.PlaneGeometry(26, 1.4), new THREE.MeshStandardMaterial({ map: rt })); rp.position.set(0, 0.8, 13.02); g.add(rp);
+    }
+    // candi menjulang ala Prambanan
+    for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 34, 0, -26); root.add(g);
+      let y = 0; [[9, 1.2], [7, 3.5], [6.2, 0.6], [5.4, 2.2], [4.4, 1.8], [3.4, 1.6], [2.4, 1.4], [1.5, 1.2]].forEach(([s, h], i) => { g.add(mesh(box(s, h, s), i % 2 ? stone : stoneD, 0, y + h / 2, 0)); if (i > 2) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const o = stupa(0.22); o.position.set(a * s / 2, y + h, b * s / 2); g.add(o); } y += h; });
+      g.add(mesh(new THREE.ConeGeometry(0.5, 1.6, 8), stoneD, 0, y + 0.8, 0));
+      g.add(mesh(box(1.6, 2.4, 0.2), mat('#3a3630'), 0, 2.4, 3.52));
+      for (let i = 0; i < 5; i++) g.add(mesh(box(2.2, 0.25, 0.5), stoneL, 0, 0.12 + i * 0.25, 5.4 - i * 0.45));
+      rect(sx * 34 - 4.8, sx * 34 + 4.8, -30.8, -21.2); }
+    // candi bentar (gerbang terbelah)
+    for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 3.6, 0, 33); root.add(g);
+      let y = 0; [[3, 1.2], [2.6, 2], [2.8, 0.4], [2.2, 1.4], [1.6, 1.2], [1, 1]].forEach(([s, h]) => { g.add(mesh(box(s, h, 2.4), stoneD, sx * (s - 3) / 2 * -0.2, y + h / 2, 0)); y += h; });
+      rect(sx * 3.6 - 1.6, sx * 3.6 + 1.6, 31.6, 34.4); }
+    // arca penjaga (dwarapala)
+    for (const sx of [-1, 1]) { const g = new THREE.Group(); g.position.set(sx * 6.5, 0, 28); root.add(g);
+      g.add(mesh(box(1.4, 0.8, 1.4), stoneD, 0, 0.4, 0)); g.add(mesh(sph(0.6, 10, 8), stone, 0, 1.35, 0)); g.add(mesh(sph(0.45, 10, 8), stone, 0, 2.15, 0.05));
+      for (const s of [-1, 1]) g.add(mesh(sph(0.12, 6, 5), stoneD, s * 0.17, 2.2, 0.42));
+      const club = mesh(cyl(0.12, 0.2, 1.4, 6), stoneD, sx * 0.6, 1.4, 0.3); club.rotation.z = sx * 0.3; g.add(club); circle(sx * 6.5, 28, 0.9); }
+    // pendopo dengan gamelan
+    { const g = new THREE.Group(); g.position.set(-34, 0, 10); root.add(g);
+      g.add(mesh(box(10, 0.5, 8), stoneL, 0, 0.25, 0));
+      for (const [a, b] of [[-4.4, -3.4], [4.4, -3.4], [-4.4, 3.4], [4.4, 3.4], [-1.5, -1.2], [1.5, -1.2], [-1.5, 1.2], [1.5, 1.2]]) g.add(mesh(cyl(0.18, 0.18, 3.4, 8), mat('#6b4226'), a, 2.2, b));
+      const r1 = mesh(new THREE.ConeGeometry(7.4, 1.4, 4, 1, true), mat('#7a3a24', { flatShading: true, side: THREE.DoubleSide }), 0, 4.4, 0); r1.rotation.y = Math.PI / 4; r1.scale.z = 0.8; g.add(r1);
+      const r2 = mesh(new THREE.ConeGeometry(3.2, 2.6, 4), mat('#8e432a', { flatShading: true }), 0, 6.1, 0); r2.rotation.y = Math.PI / 4; r2.scale.z = 0.8; g.add(r2);
+      // gong & saron
+      g.add(mesh(box(0.1, 1.8, 2.2), mat('#6b4226'), -2.6, 1.4, -1.5));
+      const gong = mesh(cyl(0.6, 0.6, 0.15, 20), mat('#b8862e', { metalness: 0.7, roughness: 0.3 }), -2.6, 1.4, -1.5); gong.rotation.z = Math.PI / 2; g.add(gong);
+      for (let i = 0; i < 3; i++) { g.add(mesh(box(1.4, 0.35, 0.5), mat('#8a3a24'), 0.5 + (i % 2) * 1.8, 0.68, -0.5 + Math.floor(i / 2) * 1.6)); for (let k2 = 0; k2 < 6; k2++) g.add(mesh(box(0.15, 0.04, 0.45), mat('#c9a040', { metalness: 0.6 }), 0.5 + (i % 2) * 1.8 - 0.55 + k2 * 0.22, 0.88, -0.5 + Math.floor(i / 2) * 1.6)); }
+      rect(-39.2, -28.8, 5.8, 14.2);
+      updaters.push((dt, t) => { gong.rotation.x = Math.sin(t * 2) * 0.05; }); }
+    // jemuran kain batik
+    { const g = new THREE.Group(); g.position.set(26, 0, -9); root.add(g);
+      for (const x of [-3, 3]) g.add(mesh(cyl(0.06, 0.06, 2.2, 6), mat('#6b4226'), x, 1.1, 0));
+      g.add(mesh(cyl(0.02, 0.02, 6, 4), mat('#d9d0b8'), 0, 2.1, 0)).rotation.z = Math.PI / 2;
+      ['#7a3a24', '#1f3b5c', '#6b4226'].forEach((c, i) => { const t = tex('batik' + c, 128, 128, (gg, w, h) => { gg.fillStyle = c; gg.fillRect(0, 0, w, h); gg.strokeStyle = '#f2d27a'; gg.lineWidth = 3; for (let y = 16; y < h; y += 32) for (let x = 16; x < w; x += 32) { gg.beginPath(); gg.arc(x, y, 10, 0, 7); gg.stroke(); gg.beginPath(); gg.moveTo(x - 10, y); gg.lineTo(x + 10, y); gg.moveTo(x, y - 10); gg.lineTo(x, y + 10); gg.stroke(); } }, ''); const cl = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide })); cl.position.set(-1.9 + i * 1.9, 1.3, 0); g.add(cl); });
+      rect(22.6, 29.4, -9.4, -8.6); }
+    // pohon beringin besar
+    { const x = 30, z = 16; root.add(mesh(cyl(0.9, 1.3, 5, 10), mat('#6b4a2a'), x, 2.5, z)); circle(x, z, 1.5);
+      for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; root.add(mesh(new THREE.IcosahedronGeometry(2.6, 1), mat('#2f6f2a', { roughness: 0.9 }), x + Math.cos(a) * 3, 6 + rand() * 1.2, z + Math.sin(a) * 3)); }
+      root.add(mesh(new THREE.IcosahedronGeometry(3.2, 1), mat('#357a2f'), x, 8, z));
+      for (let i = 0; i < 14; i++) { const a = rand() * 6.28, d = 1.5 + rand() * 3.5; root.add(mesh(cyl(0.03, 0.03, 4.5, 4), mat('#5a4030'), x + Math.cos(a) * d, 3.2, z + Math.sin(a) * d)); } }
+    // lampion batu & stupa kecil
+    const lantern = cached('lentera', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#8f8a80', roughness: 1, flatShading: true }); add(box(0.7, 0.3, 0.7), m, [0, 0.15, 0]); add(cyl(0.18, 0.22, 0.9, 6), m, [0, 0.75, 0]); add(box(0.6, 0.5, 0.6), m, [0, 1.4, 0]); add(new THREE.ConeGeometry(0.55, 0.45, 4), m, [0, 1.85, 0], [0, Math.PI / 4, 0]); }));
+    for (let z = -28; z <= 26; z += 9) for (const sx of [-1, 1]) if (isFree(sx * 13.5, z, 0.6)) put(lantern, sx * 13.5, z, 0, 1, 0.45);
+    const miniStupa = cached('ministupa', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#8f8a80', roughness: 1, flatShading: true }); add(box(1.2, 0.4, 1.2), m, [0, 0.2, 0]); add(new THREE.SphereGeometry(0.55, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), m, [0, 0.4, 0], [0, 0, 0], [1, 1.2, 1]); add(box(0.3, 0.3, 0.3), m, [0, 1.1, 0]); add(new THREE.ConeGeometry(0.15, 0.5, 6), m, [0, 1.5, 0]); }));
+    for (let i = 0; i < 14; i++) { const a = rand() * 6.28, d = 18 + rand() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 1)) put(miniStupa, x, z, rand() * 3, 0.9 + rand() * 0.4, 0.7); }
+    // reruntuhan batu
+    for (let i = 0; i < 24; i++) { const x = -40 + rand() * 80, z = -40 + rand() * 70; if (!isFree(x, z, 0.8)) continue; root.add(mesh(box(0.8 + rand() * 0.6, 0.5, 0.6 + rand() * 0.4), rand() < 0.5 ? stone : stoneD, x, 0.25, z)).rotation.y = rand() * 3; circle(x, z, 0.5); }
+    for (let i = 0; i < 60; i++) { const a = rand() * 6.28, d = 22 + rand() * 34, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) (rand() < 0.25 ? K.addPalm(x, z) : K.addRoundTree(x, z, 1 + rand() * 0.6)); }
+    K.addFlowers(-20, 20, 3, 25, ['#ffffff', '#ffd23f', '#ff9f1c']); K.addFlowers(20, -24, 3, 25); K.addGrass(450, 30, 56);
+    // rusa yang merumput
+    K.addPet('rusa', -26, -10, 0.4, { wander: 2 }); K.addPet('rusa', -30, -16, 2.2, { wander: 1.5 }); K.addPet('rusa', 22, 2, -1, { wander: 1.5 });
+    K.addPerson('warga3', 4, -30, 0); K.addPerson('warga2', -4, -31, 0.2);
+    K.walkers([['warga6', -10, 22, -10, -22], ['warga4', 10, -22, 10, 22]]);
+    K.addBike(5, 23, 0.3, '#8a5a3c'); K.addBike(-20, -2, 2, '#2e86c1');
+    function stupa(r) { const g = new THREE.Group(); g.add(mesh(new THREE.SphereGeometry(r, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), stone, 0, 0, 0)); g.children[0].scale.y = 1.15; g.add(mesh(box(r * 0.5, r * 0.5, r * 0.5), stoneD, 0, r * 1.35, 0)); g.add(mesh(new THREE.ConeGeometry(r * 0.2, r * 0.9, 6), stone, 0, r * 2, 0)); return g; }
+  },
+};
+
+function P_group(prop) { const g = new THREE.Group(); for (const { material, geo } of prop) { const m = new THREE.Mesh(geo, material); m.castShadow = true; g.add(m); } return g; }
+function scatter2(K, prop, n, r0, r1, col) { for (let i = 0, k = 0; i < n && k < n * 8; k++) { const a = K.rand() * 6.28, d = r0 + K.rand() * (r1 - r0), x = Math.cos(a) * d, z = Math.sin(a) * d; if (!K.isFree(x, z, Math.max(col, 0.6))) continue; K.put(prop, x, z, K.rand() * 6.28, 0.9 + K.rand() * 0.3, col); i++; } }
+function lapakProp(roofC, goods) {
+  return P.makeProp(add => {
+    const wood = new THREE.MeshStandardMaterial({ color: '#9a6a3e', roughness: 0.9 }), roof = new THREE.MeshStandardMaterial({ color: roofC, roughness: 0.7, side: THREE.DoubleSide }), table = new THREE.MeshStandardMaterial({ color: '#c79a5a' });
+    for (const [x, z] of [[-1.4, -1], [1.4, -1], [-1.4, 1], [1.4, 1]]) add(cyl(0.05, 0.05, 2.4, 6), wood, [x, 1.2, z]);
+    add(box(3.2, 0.06, 2.6), roof, [0, 2.45, 0], [0.15, 0, 0]);
+    add(box(3.0, 0.1, 1.4), table, [0, 0.8, 0.4]);
+    add(box(2.9, 0.75, 0.05), wood, [0, 0.4, 1.1]);
+    goods.forEach((c, i) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }); for (let k = 0; k < 5; k++) add(new THREE.SphereGeometry(0.13, 8, 6), m, [-1 + i * 1 + (k % 3 - 1) * 0.2, 0.95 + (k > 2 ? 0.18 : 0), 0.4 + (k % 2) * 0.22 - 0.1]); });
+  });
+}
+function timbanganProp() {
+  return P.makeProp(add => {
+    const m = new THREE.MeshStandardMaterial({ color: '#c0c4c8', metalness: 0.7, roughness: 0.3 }), r = new THREE.MeshStandardMaterial({ color: '#d63a2f' });
+    add(box(1.6, 0.8, 0.8), new THREE.MeshStandardMaterial({ color: '#8a5a32' }), [0, 0.4, 0]);
+    add(box(0.3, 0.5, 0.3), r, [0, 1.05, 0]);
+    add(cyl(0.4, 0.4, 0.04, 16), m, [0, 1.32, 0]);
+    add(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 14), new THREE.MeshStandardMaterial({ color: '#ffffff' }), [0, 1.05, 0.16], [Math.PI / 2, 0, 0]);
+  });
+}
+function becakProp() {
+  return P.makeProp(add => {
+    const body = new THREE.MeshStandardMaterial({ color: '#2e86c1', roughness: 0.5 }), seat = new THREE.MeshStandardMaterial({ color: '#c62828' }), tire = new THREE.MeshStandardMaterial({ color: '#1d1d1f' }), steel = new THREE.MeshStandardMaterial({ color: '#c0c4c8', metalness: 0.6 }), hood = new THREE.MeshStandardMaterial({ color: '#f2b632', side: THREE.DoubleSide });
+    for (const x of [-0.6, 0.6]) add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [x, 0.34, 0.6], [0, Math.PI / 2, 0]);
+    add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [0, 0.34, -1.2], [0, Math.PI / 2, 0]);
+    add(box(1.3, 0.5, 0.9), body, [0, 0.75, 0.6]);
+    add(box(1.1, 0.12, 0.6), seat, [0, 1.02, 0.5]);
+    add(box(1.1, 0.6, 0.1), seat, [0, 1.3, 0.2]);
+    add(new THREE.CylinderGeometry(0.65, 0.65, 1.3, 12, 1, true, 0, Math.PI), hood, [0, 1.35, 0.45], [0, 0, Math.PI / 2]);
+    add(cyl(0.03, 0.03, 1.6), steel, [0, 0.7, -0.4], [Math.PI / 2, 0, 0]);
+    add(box(0.25, 0.06, 0.3), new THREE.MeshStandardMaterial({ color: '#222' }), [0, 1.05, -0.9]);
+  });
+}
+function tentProp(c) {
+  return P.makeProp(add => {
+    const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, flatShading: true, side: THREE.DoubleSide }), dark = new THREE.MeshStandardMaterial({ color: '#2a2a2a' });
+    add(new THREE.CylinderGeometry(1.4, 1.4, 2.6, 3, 1), m, [0, 0.7, 0], [-Math.PI / 2, 0, 0]);
+    add(new THREE.PlaneGeometry(0.6, 0.9), dark, [0, 0.45, 1.31]);
+  });
+}

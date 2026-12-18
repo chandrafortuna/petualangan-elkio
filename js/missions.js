@@ -1,9 +1,11 @@
 // Mini game / misi untuk setiap pos. Semua berjalan di panel DOM di atas dunia 3D.
-import { mathQ, quickMath, IPA, PKN, SEJARAH, KATA, PAHLAWAN, SANDI, FAKTA_SAMPAH, shuffle, take, pick, rnd } from './questions.js?v=202612181658';
-import { sfx, speak } from './audio.js?v=202612181658';
+import { mathQ, quickMath, IPA, PKN, SEJARAH, KATA, PAHLAWAN, SANDI, FAKTA_SAMPAH, shuffle, take, pick, rnd } from './questions.js?v=202612181819';
+import { sfx, speak } from './audio.js?v=202612181819';
+import { BANK, PAIRS, URUT, WORDS, SIGNS, signSvg } from './bank.js?v=202612181819';
 
 const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const noEmo = s => s.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').trim();
 export const starsFrom = (m) => m === 0 ? 3 : m <= 2 ? 2 : 1;
 
 export class Ctx {
@@ -92,12 +94,272 @@ export function drawKid(g, x, y, s, hero, o = {}) {
   g.restore();
 }
 
+// ---------- terbilang (untuk dibacakan) ----------
+function terbilang(n) {
+  const S = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
+  if (n < 12) return S[n];
+  if (n < 20) return S[n - 10] + ' belas';
+  if (n < 100) return S[Math.floor(n / 10)] + ' puluh ' + S[n % 10];
+  if (n < 200) return 'seratus ' + terbilang(n - 100);
+  if (n < 1000) return S[Math.floor(n / 100)] + ' ratus ' + terbilang(n % 100);
+  if (n < 2000) return 'seribu ' + terbilang(n - 1000);
+  if (n < 1e6) return terbilang(Math.floor(n / 1000)) + ' ribu ' + terbilang(n % 1000);
+  return String(n);
+}
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+const rpSay = n => terbilang(n).replace(/\s+/g, ' ').trim() + ' rupiah';
+
+// ---------- kuis dari bank soal (pos 4–5 & level baru) ----------
+const kuis = ctx => quiz(ctx, take(BANK[ctx.post.bank][ctx.diff], 5));
+
+// ---------- pasang: cocokkan kiri dengan kanan ----------
+function pasang(ctx) {
+  return new Promise(resolve => {
+    const n = { mudah: 4, sedang: 5, sulit: 6 }[ctx.diff];
+    const pairs = take(PAIRS[ctx.post.pairs], n);
+    const L = shuffle(pairs.map((p, i) => ({ i, t: p[0] }))), R = shuffle(pairs.map((p, i) => ({ i, t: p[1] })));
+    const info = ctx.post.info || 'Pilih satu kartu di kiri, lalu pasangannya di kanan.';
+    ctx.html(`<p class="info">${esc(info)}</p>
+      <div class="pair-wrap"><div class="pair-col">${L.map(c => c.t[0] === '#' ? `<button class="pcard l sign" data-i="${c.i}" data-say="${esc(SIGNS[c.t.slice(1)].say)}">${signSvg(c.t.slice(1))}</button>` : `<button class="pcard l" data-i="${c.i}">${esc(c.t)}</button>`).join('')}</div>
+      <div class="pair-col">${R.map(c => `<button class="pcard r" data-i="${c.i}">${esc(c.t)}</button>`).join('')}</div></div>
+      <p class="info" id="pi">Pasangan benar: 0 / ${n}</p>`);
+    speak(info);
+    let sel = null, done = 0, m = 0, lock = false;
+    const ls = [...ctx.body.querySelectorAll('.pcard.l')], rs = [...ctx.body.querySelectorAll('.pcard.r')];
+    ls.forEach(b => b.onclick = () => { if (lock || b.classList.contains('match')) return; ls.forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; sfx('click'); speak(b.dataset.say || noEmo(b.textContent)); });
+    rs.forEach(b => b.onclick = async () => {
+      if (lock || b.classList.contains('match')) return;
+      if (!sel) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); speak('Pilih dulu kartu di sebelah kiri.'); return; }
+      if (sel.dataset.i === b.dataset.i) {
+        sel.classList.remove('sel'); sel.classList.add('match'); b.classList.add('match'); sfx('ok');
+        speak((sel.dataset.say ? 'Artinya' : noEmo(sel.textContent)) + ', ' + b.textContent); sel = null; done++;
+        ctx.$('#pi').textContent = `Pasangan benar: ${done} / ${n}`;
+        if (done === n) { lock = true; await ctx.wait(1400); resolve(starsFrom(m)); }
+      } else {
+        m++; sfx('bad'); lock = true; b.classList.add('bad'); sel.classList.add('bad');
+        await ctx.wait(600); b.classList.remove('bad'); sel?.classList.remove('bad'); lock = false;
+      }
+    });
+  });
+}
+
+// ---------- urut: susun langkah sesuai urutan ----------
+async function urut(ctx) {
+  const list = URUT[ctx.post.urut];
+  const rounds = take(list, ctx.diff === 'sulit' ? Math.min(3, list.length) : 2);
+  let m = 0;
+  for (let r = 0; r < rounds.length; r++) {
+    let steps = rounds[r].s.slice();
+    if (ctx.diff === 'mudah' && steps.length > 4) steps = [steps[0], steps[1], steps[steps.length - 2], steps[steps.length - 1]];
+    const bank = shuffle(steps.map((t, i) => ({ t, i })));
+    m += await new Promise(resolve => {
+      let next = 0, mis = 0;
+      ctx.html(`${prog(rounds.length, r, Array(r).fill(true))}<div class="q">${esc(rounds[r].t)}</div>
+        <p class="info">Ketuk langkah-langkahnya mulai dari yang pertama.</p>
+        <ol class="urut-done"></ol><div class="urut-bank">${bank.map(b => `<button class="ucard" data-i="${b.i}">${esc(b.t)}</button>`).join('')}</div>
+        <button class="ibtn say">${SPK}</button>`);
+      const read = () => speak([rounds[r].t, 700, 'Ketuk langkah pertama.']);
+      ctx.$('.say').onclick = read; read();
+      const ol = ctx.$('.urut-done');
+      ctx.body.querySelectorAll('.ucard').forEach(b => b.onclick = async () => {
+        if (+b.dataset.i === next) {
+          sfx('ok'); b.remove(); const li = document.createElement('li'); li.textContent = steps[next]; ol.append(li); speak(steps[next]); next++;
+          if (next === steps.length) { await ctx.wait(1300); resolve(mis); }
+        } else { mis++; sfx('bad'); b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 400); speak('Belum. Langkah mana yang lebih dulu?'); }
+      });
+    });
+    if (!ctx.alive) return null;
+  }
+  return starsFrom(m);
+}
+
+// ---------- belanja: bayar dengan uang pas ----------
+const GOODS = [['🍅', 'tomat'], ['🥕', 'wortel'], ['🍌', 'pisang'], ['🥚', 'telur'], ['🍎', 'apel'], ['🧅', 'bawang'], ['🌶️', 'cabai'], ['🐟', 'ikan'], ['🍞', 'roti'], ['🥬', 'sayur bayam'], ['🍊', 'jeruk'], ['🥭', 'mangga']];
+async function belanja(ctx) {
+  const D = ctx.diff, N = 4; let m = 0;
+  const money = { mudah: [1000, 2000, 5000], sedang: [500, 1000, 2000, 5000, 10000], sulit: [500, 1000, 2000, 5000, 10000, 20000, 50000] }[D];
+  const items = take(GOODS, N * 2);
+  for (let r = 0; r < N; r++) {
+    let price, label, say;
+    if (D === 'mudah') { price = rnd(2, 9) * 1000; label = `${items[r][0]} 1 ${items[r][1]}`; say = `Harga ${items[r][1]} ${rpSay(price)}.`; }
+    else if (D === 'sedang') { price = rnd(3, 39) * 500; label = `${items[r][0]} ${items[r][1]}`; say = `Harga ${items[r][1]} ${rpSay(price)}.`; }
+    else {
+      const a = rnd(3, 40) * 500, b = rnd(2, 30) * 500; price = a + b;
+      label = `${items[r][0]} ${items[r][1]} ${rp(a)}<br>${items[r + N][0]} ${items[r + N][1]} ${rp(b)}`;
+      say = `${items[r][1]} ${rpSay(a)}, dan ${items[r + N][1]} ${rpSay(b)}. Berapa yang harus dibayar?`;
+    }
+    m += await new Promise(resolve => {
+      const tray = []; let mis = 0;
+      ctx.html(`${prog(N, r, Array(r).fill(true))}
+        <div class="shop"><div class="shop-item">${label}${D === 'sulit' ? '' : `<div class="price">${rp(price)}</div>`}</div>
+        <p class="info">${D === 'sulit' ? 'Jumlahkan harganya, lalu bayar dengan uang pas.' : 'Bayar dengan uang pas. Ketuk uang di bawah.'}</p>
+        <div class="tray" id="tray"></div><div class="total">Uangmu: <b id="tot">Rp0</b></div>
+        <div class="wallet">${money.map(v => `<button class="money ${v < 1000 || (v === 1000 && D !== 'mudah') ? 'coin' : 'note'} m${v}" data-v="${v}">${v >= 1000 ? v / 1000 + 'rb' : v}</button>`).join('')}</div>
+        <div class="ctrls"><button class="btn small ghost" id="clr">Ulangi</button><button class="btn green" id="pay">Bayar</button><button class="ibtn say">${SPK}</button></div></div>`);
+      const read = () => speak(say); ctx.$('.say').onclick = read; read();
+      const render = () => {
+        ctx.$('#tray').innerHTML = tray.map((v, i) => `<button class="money ${v < 1000 || (v === 1000 && D !== 'mudah') ? 'coin' : 'note'} m${v}" data-k="${i}">${v >= 1000 ? v / 1000 + 'rb' : v}</button>`).join('');
+        ctx.$('#tot').textContent = rp(tray.reduce((a, b) => a + b, 0));
+        ctx.$('#tray').querySelectorAll('.money').forEach(b => b.onclick = () => { tray.splice(+b.dataset.k, 1); sfx('click'); render(); });
+      };
+      ctx.body.querySelectorAll('.wallet .money').forEach(b => b.onclick = () => { if (tray.length < 14) { tray.push(+b.dataset.v); sfx('coin'); render(); } });
+      ctx.$('#clr').onclick = () => { tray.length = 0; sfx('click'); render(); };
+      ctx.$('#pay').onclick = async () => {
+        const tot = tray.reduce((a, b) => a + b, 0);
+        if (tot === price) { sfx('ok'); speak('Uangnya pas. Terima kasih!'); ctx.$('.shop-item').classList.add('paid'); await ctx.wait(1300); resolve(mis); return; }
+        mis++; sfx('bad');
+        const msg = tot < price ? `Uangnya kurang ${rp(price - tot)}.` : `Uangnya lebih ${rp(tot - price)}. Coba uang pas, ya.`;
+        const say2 = tot < price ? `Uangnya kurang ${rpSay(price - tot)}.` : `Uangnya lebih ${rpSay(tot - price)}. Coba uang pas, ya.`;
+        let f = ctx.$('.fact'); if (!f) { f = document.createElement('p'); f.className = 'fact'; ctx.$('.shop').append(f); }
+        f.textContent = D === 'sulit' && mis >= 2 ? `${msg} Total belanja: ${rp(price)}.` : msg; speak(say2);
+      };
+    });
+    if (!ctx.alive) return null;
+  }
+  return starsFrom(m);
+}
+
+// ---------- jam: membaca jam dinding ----------
+function clockImg(h, mi) {
+  const c = document.createElement('canvas'); c.width = c.height = 240; const g = c.getContext('2d');
+  g.translate(120, 120);
+  g.fillStyle = '#fff'; g.strokeStyle = '#17324d'; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 110, 0, 7); g.fill(); g.stroke();
+  g.fillStyle = '#17324d'; g.font = 'bold 26px "Baloo 2", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let k = 1; k <= 12; k++) { const a = k / 12 * Math.PI * 2; g.fillText(k, Math.sin(a) * 84, -Math.cos(a) * 84); }
+  for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 2, r0 = k % 5 ? 100 : 96; g.lineWidth = k % 5 ? 2 : 4; g.beginPath(); g.moveTo(Math.sin(a) * r0, -Math.cos(a) * r0); g.lineTo(Math.sin(a) * 104, -Math.cos(a) * 104); g.stroke(); }
+  const hand = (a, len, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a) * len, -Math.cos(a) * len); g.stroke(); };
+  hand(((h % 12) + mi / 60) / 12 * Math.PI * 2, 52, 9, '#e63b2e');
+  hand(mi / 60 * Math.PI * 2, 80, 6, '#2e86c1');
+  g.fillStyle = '#17324d'; g.beginPath(); g.arc(0, 0, 8, 0, 7); g.fill();
+  return c.toDataURL();
+}
+const hhmm = (h, mi) => `${String(h).padStart(2, '0')}.${String(mi).padStart(2, '0')}`;
+function jamQ(diff) {
+  const h = rnd(1, 12);
+  const sayH = (hh, mm) => mm === 0 ? `pukul ${hh} tepat` : mm === 30 ? `pukul ${hh} lewat 30 menit, atau setengah ${hh % 12 + 1}` : `pukul ${hh} lewat ${mm} menit`;
+  if (diff === 'mudah') {
+    const w = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => x !== h)).slice(0, 3);
+    return { img: clockImg(h, 0), q: 'Kereta berangkat pukul berapa?', a: `Pukul ${h}`, w: w.map(x => `Pukul ${x}`), why: `Jarum pendek (merah) menunjuk angka ${h} dan jarum panjang (biru) di angka 12, jadi ${sayH(h, 0)}.` };
+  }
+  if (diff === 'sedang') {
+    const mi = pick([0, 15, 30, 45]);
+    const a = hhmm(h, mi), w = new Set();
+    while (w.size < 3) { const hh = pick([h, h % 12 + 1, (h + 10) % 12 + 1]), mm = pick([0, 15, 30, 45]); const s = hhmm(hh, mm); if (s !== a) w.add(s); }
+    return { img: clockImg(h, mi), q: 'Jam stasiun menunjukkan pukul berapa?', a, w: [...w], why: `Jarum panjang di angka ${mi === 0 ? 12 : mi / 5} artinya ${mi} menit. Jarum pendek lewat sedikit dari angka ${h}. Jadi ${sayH(h, mi)}.` };
+  }
+  if (Math.random() < 0.5) {
+    const mi = rnd(1, 11) * 5, a = hhmm(h, mi), w = new Set();
+    while (w.size < 3) { const s = hhmm(pick([h, h % 12 + 1]), (mi + pick([5, 10, 15, 25, 30, 50])) % 60); if (s !== a) w.add(s); }
+    return { img: clockImg(h, mi), q: 'Jam stasiun menunjukkan pukul berapa?', a, w: [...w], why: `Jarum panjang di angka ${mi / 5}, dan ${mi / 5} × 5 = ${mi} menit. Jarum pendek di antara ${h} dan ${h % 12 + 1}, jadi pukul ${a}.` };
+  }
+  const sh = rnd(6, 14), sm = pick([0, 15, 30, 45]), dh = rnd(1, 3), dm = pick([0, 15, 30, 45]);
+  const tot = sh * 60 + sm + dh * 60 + dm, eh = Math.floor(tot / 60), em = tot % 60;
+  const a = hhmm(eh, em);
+  const w = [hhmm(eh - 1, em), hhmm(eh, (em + 30) % 60), hhmm(eh + 1, em)].filter(x => x !== a);
+  return { img: clockImg(sh, sm), q: `Kereta berangkat pukul ${hhmm(sh, sm)} (lihat jam). Perjalanan ${dh} jam${dm ? ` ${dm} menit` : ''}. Kereta tiba pukul…`, a, w, why: `${hhmm(sh, sm)} ditambah ${dh} jam menjadi ${hhmm(sh + dh, sm)}${dm ? `, lalu ditambah ${dm} menit menjadi ${a}` : ''}.` };
+}
+async function jam(ctx) {
+  const res = []; let m = 0;
+  for (let i = 0; i < 5; i++) {
+    const q = jamQ(ctx.diff);
+    const ok = await askMC(ctx, ctx.body, q, prog(5, i, res) + `<img class="clock" src="${q.img}" alt="jam">`);
+    if (!ctx.alive) return null;
+    res.push(ok); if (!ok) m++;
+  }
+  return starsFrom(m);
+}
+
+// ---------- tangkap: tangkap jawaban yang jatuh ----------
+function tangkap(ctx) {
+  return new Promise(resolve => {
+    const item = ctx.post.item || '🐟', need = 5;
+    ctx.html(`<p class="info">${esc(ctx.post.info || 'Geser keranjang untuk menangkap jawaban yang benar!')}</p>
+      <div class="q" id="tq"></div><canvas width="360" height="400" class="mg tcv"></canvas>
+      <div class="ctrls"><button class="btn small" id="tl">◀</button><span class="info" id="tn">0 / ${need}</span><button class="btn small" id="tr">▶</button></div>`);
+    const cv = ctx.$('canvas'), g = cv.getContext('2d');
+    let bx = 180, dir = 0, q = null, falls = [], got = 0, m = 0, shake = 0, done = false, flash = 0;
+    const newQ = () => {
+      q = quickMath(ctx.diff); ctx.$('#tq').textContent = q.q.replace('…', '?');
+      speak(q.q.replace('…', 'berapa').replace('×', 'kali').replace('÷', 'dibagi').replace('−', 'kurang'));
+      const vals = shuffle([q.a, ...q.w.slice(0, 2)]); const xs = shuffle([60, 180, 300]);
+      falls = vals.map((v, k) => ({ v, x: xs[k], y: -30 - k * 55, ok: v === q.a }));
+    };
+    newQ();
+    if (window.__g) window.__tk = { get falls() { return falls; }, set bx(v) { bx = v; } };
+    const move = e => { const r = cv.getBoundingClientRect(); bx = Math.max(40, Math.min(320, (e.clientX - r.left) / r.width * 360)); };
+    ctx.listen(cv, 'pointerdown', e => { move(e); cv.setPointerCapture(e.pointerId); });
+    ctx.listen(cv, 'pointermove', e => { if (e.buttons || e.pointerType === 'mouse') move(e); });
+    const hold = (el, d) => { ctx.listen(el, 'pointerdown', () => dir = d); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) ctx.listen(el, ev, () => { if (dir === d) dir = 0; }); };
+    hold(ctx.$('#tl'), -1); hold(ctx.$('#tr'), 1);
+    ctx.listen(window, 'keydown', e => { if (e.code === 'ArrowLeft') dir = -1; if (e.code === 'ArrowRight') dir = 1; });
+    ctx.listen(window, 'keyup', e => { if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') dir = 0; });
+    const speed = { mudah: 78, sedang: 92, sulit: 108 }[ctx.diff];
+    ctx.loop((dt, t) => {
+      bx = Math.max(40, Math.min(320, bx + dir * 300 * dt));
+      const sky = g.createLinearGradient(0, 0, 0, 400); sky.addColorStop(0, ctx.post.sky || '#9fd8ff'); sky.addColorStop(1, ctx.post.sky2 || '#e9f7ff');
+      g.fillStyle = sky; g.fillRect(0, 0, 360, 400);
+      g.fillStyle = ctx.post.ground || '#86c95a'; g.fillRect(0, 370, 360, 30);
+      if (!done) for (const f of falls) {
+        f.y += speed * dt;
+        if (f.y > 330 && f.y < 370 && Math.abs(f.x - bx) < 46) {
+          f.y = 999;
+          if (f.ok) { got++; sfx('ok'); flash = 0.4; ctx.$('#tn').textContent = `${got} / ${need}`; if (got >= need) { done = true; sfx('win'); speak('Hebat! Semua tertangkap.'); setTimeout(() => resolve(starsFrom(m)), 1300); } else setTimeout(() => ctx.alive && !done && newQ(), 350); }
+          else { m++; sfx('bad'); shake = 0.4; speak('Ups, bukan itu. ' + (q.why || '')); }
+        }
+      }
+      const cf = falls.find(f => f.ok); if (!done && cf && cf.y > 400 && cf.y < 990) falls.forEach((f, k) => f.y = -30 - k * 55);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      for (const f of falls) { if (f.y > 420) continue; g.font = '44px sans-serif'; g.fillText(item, f.x, f.y); g.fillStyle = '#fff'; g.strokeStyle = '#17324d'; g.lineWidth = 3; g.beginPath(); g.roundRect(f.x - 30, f.y + 20, 60, 30, 10); g.fill(); g.stroke(); g.fillStyle = '#17324d'; g.font = 'bold 22px "Baloo 2", sans-serif'; g.fillText(f.v, f.x, f.y + 36); }
+      const sx = shake > 0 ? Math.sin(t * 60) * 6 : 0; shake -= dt; flash -= dt;
+      g.fillStyle = flash > 0 ? '#3cb44b' : '#a0703f'; g.beginPath(); g.moveTo(bx - 44 + sx, 338); g.lineTo(bx + 44 + sx, 338); g.lineTo(bx + 34 + sx, 372); g.lineTo(bx - 34 + sx, 372); g.closePath(); g.fill();
+      g.strokeStyle = '#6b4226'; g.lineWidth = 3; for (let k = -30; k <= 30; k += 12) { g.beginPath(); g.moveTo(bx + k + sx, 340); g.lineTo(bx + k * 0.8 + sx, 370); g.stroke(); }
+      drawKid(g, bx + sx, 336, 0.42, ctx.hero, { armsUp: true });
+    });
+  });
+}
+
+// ---------- tarik tambang: jawab cepat untuk menarik tali ----------
+function tambang(ctx) {
+  return new Promise(async resolve => {
+    const WIN = 4; let pos = 0, show = 0, m = 0;
+    ctx.html(`<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%">
+      <canvas width="360" height="200" class="mg" style="max-width:100%"></canvas>
+      <div id="qh" style="flex:1 1 300px;display:flex;flex-direction:column;align-items:center;gap:10px"></div></div>`);
+    const cv = ctx.$('canvas'), g = cv.getContext('2d'), qh = ctx.$('#qh');
+    const foe = { skin: '#b67a4c', shirt: '#2e86c1', pants: '#1f3b5c', hat: 'rimba', hatColor: '#2e86c1' };
+    ctx.loop((dt, t) => {
+      show += (pos - show) * Math.min(1, dt * 4);
+      const off = -show * 26;
+      g.fillStyle = '#bfe6ff'; g.fillRect(0, 0, 360, 200); g.fillStyle = '#7cc45a'; g.fillRect(0, 150, 360, 50);
+      g.fillStyle = '#c9a46a'; g.fillRect(178, 150, 4, 50);
+      g.strokeStyle = '#a8814b'; g.lineWidth = 6; g.beginPath(); g.moveTo(20 + off, 142); g.lineTo(340 + off, 142); g.stroke();
+      g.fillStyle = '#e63b2e'; g.fillRect(176 + off, 134, 8, 22);
+      const lean = Math.sin(t * 8) * 0.05;
+      for (let k = 0; k < 2; k++) drawKid(g, 70 - k * 34 + off, 170, 0.55, ctx.hero, { rot: -0.25 + lean, noArms: true });
+      for (let k = 0; k < 2; k++) drawKid(g, 290 + k * 34 + off, 170, 0.55, foe, { rot: 0.25 - lean, noArms: true });
+      g.fillStyle = '#17324d'; g.font = 'bold 18px "Baloo 2", sans-serif'; g.textAlign = 'center'; g.fillText('Tim Kita', 60, 24); g.fillText('Tim Lawan', 300, 24);
+    });
+    const res = [];
+    while (pos > -WIN) {
+      if (!ctx.alive) return;
+      const ok = await askMC(ctx, qh, quickMath(ctx.diff), `<p class="info">Jawab benar untuk menarik tali! (${-pos >= 0 ? -pos : 0}/${WIN})</p>`);
+      if (ok) { pos--; sfx('hop'); } else { m++; if (ctx.diff !== 'mudah') pos = Math.min(pos + 1, 2); sfx('bad'); }
+      res.push(ok); await ctx.wait(300);
+    }
+    sfx('win'); speak('Tarik! Tim kita menang!');
+    qh.innerHTML = '<div class="q">Tim kita menang tarik tambang! 🎉</div>';
+    await ctx.wait(1800);
+    resolve(starsFrom(m));
+  });
+}
+
 // =====================================================================
 const MISSIONS = {
   panen: ctx => quiz(ctx, Array.from({ length: 5 }, () => mathQ(ctx.diff))),
   ipa: ctx => quiz(ctx, take(IPA[ctx.diff], 5)),
   pkn: ctx => quiz(ctx, take(PKN[ctx.diff], 5)),
   kata, puzzle, sungai, labirin, sandi, memori, karung, kerupuk, pinang,
+  kuis, pasang, urut, belanja, jam, tangkap, tambang,
 };
 export function runMission(type, ctx) { return MISSIONS[type](ctx); }
 
@@ -147,7 +409,7 @@ async function kata(ctx) {
 }
 
 async function sandi(ctx) {
-  const words = take(SANDI[ctx.diff], 3); let m = 0;
+  const words = take((ctx.post?.words ? WORDS[ctx.post.words] : SANDI)[ctx.diff], 3); let m = 0;
   const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   for (let i = 0; i < 3; i++) {
     const w = words[i];
@@ -155,7 +417,7 @@ async function sandi(ctx) {
     let big = false;
     if (ctx.diff === 'mudah') {
       // sandi gambar: setiap gambar mewakili satu huruf, legenda hanya berisi huruf yang perlu
-      const syms = shuffle(['🐟', '⚓', '🌴', '🐚', '⭐', '🦀', '⛵', '🐢', '🌊', '🦑']);
+      const syms = shuffle(ctx.post?.syms || ['🐟', '⚓', '🌴', '🐚', '⭐', '🦀', '⛵', '🐢', '🌊', '🦑']);
       const letters = [...new Set(w.split(''))], decoy = shuffle(AB.filter(c => !w.includes(c))).slice(0, 2);
       const map = {}; [...letters, ...decoy].forEach((c, k) => map[c] = syms[k]);
       code = w.split('').map(c => map[c]).join(' ');
@@ -186,10 +448,11 @@ function memori(ctx) {
   return new Promise(resolve => {
     const easy = ctx.diff === 'mudah';
     const n = { mudah: 4, sedang: 6, sulit: 8 }[ctx.diff];
-    const pairs = easy ? take(LAMBANG, 4) : n === 8 ? PAHLAWAN.slice() : take(PAHLAWAN, n);
-    if (easy) document.getElementById('m-title').textContent = 'Memori Lambang Pancasila';
-    const cards = shuffle(pairs.flatMap((p, i) => [{ id: i, t: p[0], pic: easy }, { id: i, t: p[1] }]));
-    const info = easy ? 'Cocokkan gambar lambang Pancasila dengan namanya. Buka dua kartu.' : 'Cocokkan nama pahlawan dengan jasanya. Buka dua kartu sekaligus.';
+    const custom = ctx.post?.pairs ? PAIRS[ctx.post.pairs] : null;
+    const pairs = custom ? take(custom, n) : easy ? take(LAMBANG, 4) : n === 8 ? PAHLAWAN.slice() : take(PAHLAWAN, n);
+    if (easy && !custom) document.getElementById('m-title').textContent = 'Memori Lambang Pancasila';
+    const cards = shuffle(pairs.flatMap((p, i) => [{ id: i, t: p[0], pic: easy && !custom }, { id: i, t: p[1] }]));
+    const info = custom ? (ctx.post.info || 'Cocokkan pasangan kartunya. Buka dua kartu sekaligus.') : easy ? 'Cocokkan gambar lambang Pancasila dengan namanya. Buka dua kartu.' : 'Cocokkan nama pahlawan dengan jasanya. Buka dua kartu sekaligus.';
     ctx.html(`<p class="info">${info}</p>
       <div class="mem" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cards.map((c, i) => `<button class="card back" data-i="${i}"></button>`).join('')}</div>
       <p class="info" id="mi">Percobaan: 0</p>`);
@@ -206,7 +469,7 @@ function memori(ctx) {
         const [a, b] = open; lock = true;
         if (cards[a].id === cards[b].id) {
           await ctx.wait(350); els[a].classList.add('match'); els[b].classList.add('match'); sfx('ok');
-          const p = pairs[cards[a].id]; speak(easy ? `${p[1]}, lambang sila ${p[2]}` : p[0] + ', ' + p[1]); matched++; open = []; lock = false;
+          const p = pairs[cards[a].id]; speak(easy && !custom ? `${p[1]}, lambang sila ${p[2]}` : (custom ? noEmo(p[0]) : p[0]) + ', ' + p[1]); matched++; open = []; lock = false;
           if (matched === n) { await ctx.wait(1500); resolve(tries <= n + 2 ? 3 : tries <= n * 2 ? 2 : 1); }
         } else {
           await ctx.wait(1100); for (const k of [a, b]) { els[k].classList.remove('open', 'pic'); els[k].classList.add('back'); els[k].textContent = ''; } open = []; lock = false;

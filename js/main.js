@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612181658';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181658';
-import { buildWorld } from './world.js?v=202612181658';
-import { LEVELS } from './levels.js?v=202612181658';
-import { runMission, Ctx } from './missions.js?v=202612181658';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181658';
+import { buildCharacter, HEROES } from './character.js?v=202612181819';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181819';
+import { buildWorld } from './world.js?v=202612181819';
+import { LEVELS } from './levels.js?v=202612181819';
+import { runMission, Ctx } from './missions.js?v=202612181819';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181819';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,13 +34,19 @@ const starsOf = p => Object.values(p.stars || {}).reduce((a, b) => a + b, 0);
 const levelStars = id => LEVELS[id - 1].posts.reduce((a, p) => a + (save.stars[id + '-' + p.n] || 0), 0);
 const totalStars = () => LEVELS.reduce((a, l) => a + levelStars(l.id), 0);
 const levelDone = id => LEVELS[id - 1].posts.every(p => save.stars[id + '-' + p.n] > 0);
-const unlocked = id => id === 1 || levelDone(id - 1);
+const postsDone = id => LEVELS[id - 1].posts.filter(p => save.stars[id + '-' + p.n] > 0).length;
+const maxStars = id => LEVELS[id - 1].posts.length * 3;
+const MAX_ALL = LEVELS.reduce((a, l) => a + l.posts.length * 3, 0);
+// level terbuka bila level sebelumnya sudah selesai minimal 3 pos (atau level ini sudah pernah dimainkan)
+const unlocked = id => id === 1 || postsDone(id - 1) >= 3 || postsDone(id) > 0;
 
 const BADGES = [
   ...LEVELS.map(l => ({ id: 'L' + l.id, name: l.badge.name, desc: `Selesaikan semua pos di ${l.name}`, color: l.badge.color, mark: l.badge.mark })),
   { id: 'koin', name: 'Pemburu Koin', desc: 'Kumpulkan 12 koin di satu level', color: '#e6a400', mark: '¤' },
-  { id: 'sempurna', name: 'Bintang Sempurna', desc: 'Dapatkan 9 bintang di satu level', color: '#c77dff', mark: '★' },
-  { id: 'juara', name: 'Juara Petualang', desc: 'Tamatkan keempat level', color: '#17324d', mark: '♛' },
+  { id: 'sempurna', name: 'Bintang Sempurna', desc: 'Dapatkan 15 bintang di satu level', color: '#c77dff', mark: '★' },
+  { id: 'hewan', name: 'Sayang Hewan', desc: 'Beri makan 8 hewan berbeda', color: '#e07a5f', mark: '♥' },
+  { id: 'sepeda', name: 'Pesepeda Cilik', desc: 'Naik sepeda berkeliling sejauh 200 meter', color: '#2e86c1', mark: '⚲' },
+  { id: 'juara', name: 'Juara Petualang', desc: 'Tamatkan kesepuluh level', color: '#17324d', mark: '♛' },
 ];
 function award(id) {
   if (save.badges.includes(id)) return null;
@@ -76,7 +82,7 @@ const bud = { pos: new THREE.Vector3(), yaw: 0, speed: 0 };
 const cam = { yaw: 0, pitch: 0.32, dist: 7.5, target: new THREE.Vector3(), pos: new THREE.Vector3() };
 const keys = new Set();
 const joy = { x: 0, y: 0, active: false };
-let nearPost = null, arrow = null, clock = new THREE.Timer(), elapsed = 0;
+let nearPost = null, nearAct = null, riding = null, rideDist = 0, arrow = null, clock = new THREE.Timer(), elapsed = 0;
 
 // tampilan tiap anak diambil dari profilnya sendiri (Lemari Gaya)
 const profileOf = k => (save.hero === k ? save : loadProfile(k));
@@ -97,11 +103,12 @@ function makeHeroes() {
   }
 }
 function loadWorld(i) {
+  if (riding) { hero?.root.remove(riding.root); riding = null; } rideDist = 0;
   if (world) { scene.remove(world.root); world.root.traverse(o => { if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); }); }
   levelIdx = i; const L = LEVELS[i];
   world = buildWorld(L);
   scene.add(world.root);
-  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff' }[L.theme];
+  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2' }[L.theme];
   scene.fog.color.set(fogC);
   // koin & bintang dari simpanan
   const got = save.coins[L.id] || [];
@@ -148,7 +155,7 @@ function makeArrow() {
 addEventListener('keydown', e => {
   if (mode !== 'play') return;
   keys.add(e.code);
-  if (e.code === 'KeyE' || e.code === 'Enter') { if (nearPost) startPost(nearPost); }
+  if (e.code === 'KeyE' || e.code === 'Enter') doAction();
   if (e.code === 'Space') e.preventDefault();
 });
 addEventListener('keyup', e => keys.delete(e.code));
@@ -177,9 +184,45 @@ function moveJoy(e) {
   joy.x = x; joy.y = y; knob.style.transform = `translate(${x * 38}px,${y * 38}px)`;
 }
 $('btn-jump').addEventListener('pointerdown', () => doJump());
-$('btn-talk').addEventListener('click', () => { if (nearPost) startPost(nearPost); });
+$('btn-talk').addEventListener('click', () => doAction());
+// tombol aksi: bicara dengan NPC / beri makan hewan / naik-turun sepeda
+function doAction() {
+  if (mode !== 'play' || !nearAct) return;
+  const a = nearAct;
+  if (a.type === 'post') { if (riding) getOff(); startPost(a.post); }
+  else if (a.type === 'pet') feedPet(a.pet);
+  else if (a.type === 'bike') getOn(a.bike);
+  else if (a.type === 'off') getOff();
+}
+function getOn(b) {
+  riding = b; b.ride(); sfx('hop'); hero.root.add(b.root); b.root.position.set(0, 0, 0); b.root.rotation.set(0, 0, 0);
+  b.root.scale.setScalar(0.82 / hero.root.scale.x);
+  if (!save.badges.includes('sepeda')) hint('Kring kring! Kamu naik sepeda. Tekan tombol lagi untuk turun.', 4000); else hint('Kring kring!', 1500);
+  speak('Kring kring! Ayo bersepeda.');
+}
+function getOff() {
+  const b = riding; if (!b) return; riding = null;
+  hero.root.remove(b.root); world.root.add(b.root); b.root.scale.setScalar(0.82);
+  b.lay(player.pos.x + Math.cos(player.yaw) * 0.9, player.pos.z - Math.sin(player.yaw) * 0.9, player.yaw);
+  player.pos.y = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
+  sfx('click');
+}
+function feedPet(pet) {
+  if (pet.cool > 0) return;
+  pet.feed(); sfx('bite'); hero.cheer(1.2);
+  const key = LEVELS[levelIdx].id + '-' + pet.id;
+  save.fed ||= [];
+  const first = !save.fed.includes(key);
+  const nm = pet.info.name;
+  if (first) { save.fed.push(key); persist(); updateHUD(); }
+  hint(`Kamu memberi ${pet.info.food} ${pet.info.foodName} kepada ${nm}. Nyam nyam!${first ? '  +1 koin' : ''}`, 3000);
+  speak(pick(['Nyam nyam! ', 'Enak sekali! ', 'Terima kasih! ']) + `${nm[0].toUpperCase() + nm.slice(1)} senang makan ${pet.info.foodName}.`);
+  if (first) sfx('coin');
+  if (save.fed.length >= 8) { const b = award('hewan'); if (b) setTimeout(() => showBadge(b), 900); }
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
 
-function doJump() { if (mode === 'play' && player.ground) { player.vy = 6.2; player.ground = false; sfx('jump'); } }
+function doJump() { if (mode === 'play' && player.ground && !riding) { player.vy = 6.2; player.ground = false; sfx('jump'); } }
 
 // ---------------- fisika sederhana ----------------
 function collide(p, r) {
@@ -212,9 +255,9 @@ function updatePlay(dt) {
     const ang = Math.atan2(-ix, iz); // relatif kamera (kanan layar = -ix pada yaw)
     const worldYaw = cam.yaw + ang;
     const dx = Math.sin(worldYaw), dz = Math.cos(worldYaw);
-    targetSpeed = (run ? 7.2 : 4.3) * Math.min(1, mag * 1.2);
+    targetSpeed = (riding ? (run ? 11 : 8.5) : (run ? 7.2 : 4.3)) * Math.min(1, mag * 1.2);
     let diff = Math.atan2(dx, dz) - player.yaw; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-    player.yaw += diff * Math.min(1, dt * 12);
+    const turn = diff * Math.min(1, dt * (riding ? 6 : 12)); player.yaw += turn; if (riding) riding.lean = (riding.lean || 0) * 0.85 + Math.max(-0.35, Math.min(0.35, -turn / Math.max(dt, 1e-3) * 0.05)) * 0.15;
   }
   player.speed += (targetSpeed - player.speed) * Math.min(1, dt * 10);
   player.pos.x += Math.sin(player.yaw) * player.speed * dt;
@@ -223,11 +266,17 @@ function updatePlay(dt) {
   const gy = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
   if (player.pos.y <= gy + 0.001 || (player.ground && player.pos.y - gy < 0.25)) { player.pos.y = gy; player.vy = Math.max(0, player.vy); player.ground = player.vy === 0; }
   else player.ground = false;
-  collide(player.pos, 0.4);
+  collide(player.pos, riding ? 0.55 : 0.4);
   hero.root.position.copy(player.pos); hero.root.rotation.y = player.yaw;
-  hero.update(dt, player.speed, !player.ground);
+  if (riding) {
+    hero.update(dt, player.speed, false, true);
+    riding.holder.rotation.z = riding.lean || 0;
+    hero.root.rotation.z = (riding.lean || 0) * 0.8;
+    rideDist += player.speed * dt;
+    if (rideDist > 200) { const b = award('sepeda'); if (b) showBadge(b); }
+  } else { hero.root.rotation.z = 0; hero.update(dt, player.speed, !player.ground); }
   // langkah
-  if (player.ground && player.speed > 1) { stepAcc += dt * player.speed; if (stepAcc > 1.6) { stepAcc = 0; sfx('step'); } }
+  if (!riding && player.ground && player.speed > 1) { stepAcc += dt * player.speed; if (stepAcc > 1.6) { stepAcc = 0; sfx('step'); } }
 
   // teman mengikuti
   const behind = tmpV.set(player.pos.x - Math.sin(player.yaw) * 0.3 - Math.cos(player.yaw) * 1.3, 0, player.pos.z - Math.cos(player.yaw) * 0.3 + Math.sin(player.yaw) * 1.3);
@@ -255,7 +304,7 @@ function updatePlay(dt) {
     }
   }
   // pos terdekat
-  nearPost = null; let best = 3.4;
+  nearPost = null; nearAct = null; let best = 3.4;
   for (const p of world.posts) {
     const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z);
     const npc = p.npc; // NPC menoleh ke pemain jika dekat
@@ -264,8 +313,19 @@ function updatePlay(dt) {
     if (d < best) { best = d; nearPost = p; }
   }
   const tb = $('btn-talk');
-  if (nearPost) { tb.textContent = isTouch ? `Bicara dengan ${nearPost.npc.opts.name}` : `Bicara dengan ${nearPost.npc.opts.name} (E)`; tb.classList.add('show'); }
-  else tb.classList.remove('show');
+  const E = isTouch ? '' : ' (E)';
+  if (nearPost) { nearAct = { type: 'post', post: nearPost }; tb.textContent = `Bicara dengan ${nearPost.npc.opts.name}${E}`; }
+  else {
+    let bp = null, bd = 1e9;
+    for (const p of world.pets || []) { const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z); if (d < p.info.r * p.root.scale.x + 0.6 && d < bd) { bd = d; bp = p; } }
+    if (bp) { nearAct = { type: 'pet', pet: bp }; tb.textContent = `${bp.info.food} Beri makan ${bp.info.name}${E}`; }
+    else if (riding) { nearAct = { type: 'off' }; tb.textContent = `Turun dari sepeda${E}`; }
+    else {
+      for (const b of world.bikes || []) { if (b.riding) continue; const d = Math.hypot(b.x - player.pos.x, b.z - player.pos.z); if (d < 2 && d < bd) { bd = d; nearAct = { type: 'bike', bike: b }; } }
+      if (nearAct) tb.textContent = `🚲 Naik sepeda${E}`;
+    }
+  }
+  tb.classList.toggle('show', !!nearAct);
   // panah penunjuk
   const next = world.posts.filter(p => !p.stars).sort((a, b) => Math.hypot(a.x - player.pos.x, a.z - player.pos.z) - Math.hypot(b.x - player.pos.x, b.z - player.pos.z))[0];
   if (next && !nearPost) {
@@ -274,7 +334,7 @@ function updatePlay(dt) {
     arrow.position.set(player.pos.x + Math.sin(a) * 0.5, player.pos.y + hero.height + 0.55 + Math.sin(elapsed * 4) * 0.08, player.pos.z + Math.cos(a) * 0.5);
     arrow.rotation.y = a;
   } else arrow.visible = false;
-  marker.position.set(player.pos.x, 0.035, player.pos.z); marker.material.opacity = 0.55 + Math.sin(elapsed * 4) * 0.2;
+  marker.position.set(player.pos.x, (world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0) + 0.035, player.pos.z); marker.material.opacity = 0.55 + Math.sin(elapsed * 4) * 0.2;
 }
 let stepAcc = 0;
 
@@ -295,7 +355,7 @@ function frame() {
   requestAnimationFrame(frame);
   clock.update(); const dt = Math.min(0.05, clock.getDelta()); elapsed += dt;
   if (mode === 'map' || mode === 'loading') return;
-  if (world) world.update(dt, elapsed);
+  if (world) world.update(dt, elapsed, mode === 'play' ? player.pos : null);
   if (mode === 'play') { updatePlay(dt); updateCamera(dt); }
   else if (mode === 'busy') { hero.update(dt, 0); buddy.update(dt, 0); world.posts.forEach(p => p.npc.update(dt, 0)); if (cine) cine(dt); else updateCamera(dt); }
   else if (mode === 'title' || mode === 'select') updateShowcase(dt);
@@ -360,7 +420,7 @@ function badgesHTML() {
 // layar peta
 const LOCK = '<svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 function renderMap() {
-  const pts = [[18, 70], [42, 38], [66, 66], [84, 28]];
+  const pts = [[13, 88], [37, 82], [63, 88], [87, 80], [80, 57], [50, 61], [20, 55], [18, 27], [48, 31], [80, 22]];
   const board = $('map-board');
   const svg = `<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none">
     <rect width="100" height="100" fill="#2f95e8"/>
@@ -377,16 +437,16 @@ function renderMap() {
     const st = levelStars(L.id), lock = !unlocked(L.id), done = levelDone(L.id), next = !lock && !done;
     return `<button class="node ${lock ? 'locked' : ''} ${done ? 'done' : ''} ${next ? 'next' : ''}" data-l="${i}" style="left:${pts[i][0]}%;top:${pts[i][1]}%">
       <span class="disc" style="background:${lock ? '' : '#fff'}">${lock ? LOCK : L.id}</span>
-      <span class="lbl">${esc(L.name)}</span><span class="chip"><span class="ico star"></span>${st}/9</span></button>`;
+      <span class="lbl">${esc(L.short)}</span><span class="chip"><span class="ico star"></span>${st}/${maxStars(L.id)}</span></button>`;
   }).join('');
   board.querySelectorAll('.node').forEach(n => n.onclick = () => {
     const i = +n.dataset.l; sfx('click');
-    if (!unlocked(LEVELS[i].id)) { speak('Selesaikan level sebelumnya dulu, ya!'); n.animate([{ transform: 'translate(-50%,-50%) translateX(-6px)' }, { transform: 'translate(-50%,-50%) translateX(6px)' }, { transform: 'translate(-50%,-50%)' }], { duration: 300 }); return; }
+    if (!unlocked(LEVELS[i].id)) { speak('Selesaikan minimal tiga pos di level sebelumnya dulu, ya!'); n.animate([{ transform: 'translate(-50%,-50%) translateX(-6px)' }, { transform: 'translate(-50%,-50%) translateX(6px)' }, { transform: 'translate(-50%,-50%)' }], { duration: 300 }); return; }
     startLevel(i);
   });
   const diffName = { mudah: 'Mudah (kelas 1–2)', sedang: 'Sedang (kelas 3–4)', sulit: 'Sulit (kelas 5–6)' }[save.diff];
   $('map-coins').textContent = balance(save);
-  $('map-foot').textContent = `Pemain: ${HEROES[save.hero].name} · Tingkat: ${diffName} · Total bintang: ${totalStars()} dari 36`;
+  $('map-foot').textContent = `Pemain: ${HEROES[save.hero].name} · Tingkat: ${diffName} · Total bintang: ${totalStars()} dari ${MAX_ALL}`;
 }
 function openMap() {
   mode = 'map'; stopSpeak(); $('hud').classList.remove('show'); $('btn-talk').classList.remove('show');
@@ -430,7 +490,7 @@ async function startPost(post) {
   // misi
   $('m-title').textContent = d.title; $('m-sub').textContent = `Pos ${d.n} · ${d.subject}`;
   $('mission').classList.add('show');
-  const ctx = new Ctx($('m-body'), save.diff, heroOpts(heroKey));
+  const ctx = new Ctx($('m-body'), save.diff, heroOpts(heroKey)); ctx.post = d;
   const closed = new Promise(r => { $('m-close').onclick = () => { sfx('click'); r(null); }; });
   const stars = await Promise.race([runMission(d.mission, ctx), closed]);
   ctx.dispose(); stopSpeak();
@@ -441,24 +501,29 @@ async function startPost(post) {
 }
 async function finishPost(post, stars) {
   const L = LEVELS[levelIdx], key = L.id + '-' + post.data.n;
-  const was = save.stars[key] || 0, wasDone = levelDone(L.id);
+  const was = save.stars[key] || 0, wasDone = levelDone(L.id), nextL = LEVELS[levelIdx + 1], wasOpen = nextL && unlocked(nextL.id);
   save.stars[key] = Math.max(was, stars); persist(); refreshPost(post); updateHUD();
   hero.cheer(2.5); buddy.cheer(2.5); sfx('star'); confetti(70);
   speak(post.data.win);
   const msg = stars === 3 ? 'Sempurna!' : stars === 2 ? 'Bagus sekali!' : 'Berhasil!';
   await modal(`<h2>${msg}</h2>${starRow(stars)}<p><b>${esc(post.npc.opts.name)}:</b> “${esc(post.data.win)}”</p>
     ${stars < 3 ? '<p style="font-size:15px">Main lagi di pos ini kapan saja untuk mengejar 3 bintang.</p>' : ''}<button class="btn big" data-v="ok">Lanjut petualangan</button>`);
-  if (levelStars(L.id) === 9) { const b = award('sempurna'); if (b) await showBadge(b); }
+  if (levelStars(L.id) === maxStars(L.id)) { const b = award('sempurna'); if (b) await showBadge(b); }
   if (!wasDone && levelDone(L.id)) await finishLevel();
+  else if (nextL && !wasOpen && unlocked(nextL.id)) {
+    sfx('win'); speak(`Hore! Level ${nextL.name} sudah terbuka. Kamu boleh lanjut, atau selesaikan pos lain di sini dulu.`);
+    await modal(`<h2>Level baru terbuka!</h2><p><b>${esc(nextL.name)}</b> sudah bisa dimainkan.<br>Kamu boleh lanjut ke sana, atau selesaikan dulu ${L.posts.length - postsDone(L.id)} pos lagi di sini.</p>
+      <div class="ctrls"><button class="btn big" data-v="stay">Lanjut di sini</button><button class="btn ghost" data-v="go">Ke ${esc(nextL.short)}</button></div>`).then(v => { if (v === 'go') startLevel(levelIdx + 1); });
+  }
 }
 async function finishLevel() {
   const L = LEVELS[levelIdx];
   const b = award('L' + L.id);
   if (L.id === 4) { await ceremony(); }
   if (b) await showBadge(b);
-  if (L.id === 4) { const j = award('juara'); if (j) await showBadge(j); await certificate(); }
+  if (LEVELS.every(l => levelDone(l.id))) { const j = award('juara'); if (j) { await showBadge(j); await certificate(); } }
   const next = LEVELS[levelIdx + 1];
-  const v = await modal(`<h2>${esc(L.name)} selesai!</h2>${starRow(levelStars(L.id), 9, 'bigstars small9')}
+  const v = await modal(`<h2>${esc(L.name)} selesai!</h2>${starRow(levelStars(L.id), maxStars(L.id), 'bigstars small9')}
     <p>${next ? `Level berikutnya terbuka: <b>${esc(next.name)}</b>` : 'Kamu sudah menamatkan semua level. Hebat!'}</p>
     <div class="ctrls">${next ? '<button class="btn big" data-v="next">Lanjut ke level berikutnya</button>' : ''}<button class="btn ghost" data-v="stay">Jelajahi dulu</button><button class="btn ghost" data-v="map">Ke peta</button></div>`);
   if (v === 'next') startLevel(levelIdx + 1); else if (v === 'map') openMap();

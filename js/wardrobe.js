@@ -43,5 +43,5 @@ export const STAR_COIN = 2;
 export function balance(p) {
   const got = Object.values(p.coins || {}).reduce((a, b) => a + b.length, 0);
   const st = Object.values(p.stars || {}).reduce((a, b) => a + b, 0);
-  return got + st * STAR_COIN - (p.spent || 0);
+  return got + st * STAR_COIN + (p.fed || []).length - (p.spent || 0);
 }

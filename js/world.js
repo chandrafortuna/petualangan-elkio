@@ -1,7 +1,9 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612181658';
-import * as P from './props.js?v=202612181658';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612181819';
+import * as P from './props.js?v=202612181819';
+import { buildTheme } from './world2.js?v=202612181819';
+import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612181819';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -73,9 +75,12 @@ export function buildWorld(level, opts = {}) {
   const circle = (x, z, r) => colliders.push({ t: 'c', x, z, r });
   const rect = (x0, x1, z0, z1) => colliders.push({ t: 'r', x0, x1, z0, z1 });
   const groundFns = []; // tempat yang lebih tinggi dari tanah (jembatan)
+  const pets = [], bikes = [];
+  const addPet = (kind, x, z, ry, o = {}) => { const p = makePet(kind, x, z, ry, { ...o, id: pets.length }); root.add(p.root); pets.push(p); updaters.push((dt, t) => p.update(dt, t)); return p; };
+  const addBike = (x, z, ry, c) => { const b = makeBike(x, z, ry, c, bikes.length); root.add(b.root); bikes.push(b); return b; };
 
   // ---------- langit ----------
-  const skyCols = { desa: ['#3d9be0', '#cdeeff'], hutan: ['#4aa3c8', '#d9f2e6'], pantai: ['#2f95e8', '#ffeec8'], merdeka: ['#3fa2ea', '#e8f6ff'] }[theme];
+  const skyCols = { desa: ['#3d9be0', '#cdeeff'], hutan: ['#4aa3c8', '#d9f2e6'], pantai: ['#2f95e8', '#ffeec8'], merdeka: ['#3fa2ea', '#e8f6ff'], kota: ['#4a9be0', '#e6eef7'], stasiun: ['#3d93dc', '#eaf2fb'], pasar: ['#4aa0e6', '#fff3dc'], zoo: ['#46a4dc', '#e2f3d8'], kemah: ['#6aa8cf', '#dfeee6'], candi: ['#e08a4a', '#f6e2c2'] }[theme];
   const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 24, 12), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { top: { value: new THREE.Color(skyCols[0]) }, bot: { value: new THREE.Color(skyCols[1]) } },
@@ -99,7 +104,7 @@ export function buildWorld(level, opts = {}) {
   updaters.push((dt) => { clouds.rotation.y += dt * 0.005; });
 
   // ---------- tanah ----------
-  const groundCol = { desa: ['#6dbb4c', '#8ccf5a'], hutan: ['#4f9a3e', '#6fb04a'], pantai: ['#ecd49a', '#f4e2b4'], merdeka: ['#66b84a', '#86c95a'] }[theme];
+  const groundCol = { desa: ['#6dbb4c', '#8ccf5a'], hutan: ['#4f9a3e', '#6fb04a'], pantai: ['#ecd49a', '#f4e2b4'], merdeka: ['#66b84a', '#86c95a'], kota: ['#6cb84e', '#86c95a'], stasiun: ['#6cb84e', '#8ccf5a'], pasar: ['#74b84e', '#8ccf5a'], zoo: ['#5fae45', '#80c556'], kemah: ['#4f9a3e', '#6aae48'], candi: ['#6fae48', '#8cc65a'] }[theme];
   const SZ = 240, SEG = 96;
   const gGeo = new THREE.PlaneGeometry(SZ, SZ, SEG, SEG); gGeo.rotateX(-Math.PI / 2);
   const pos = gGeo.attributes.position, cols = [];
@@ -132,7 +137,7 @@ export function buildWorld(level, opts = {}) {
   ground.receiveShadow = true; root.add(ground);
 
   // jalan tanah dari spawn ke tiap pos
-  const pathMat = new THREE.MeshStandardMaterial({ color: theme === 'pantai' ? '#d9bf86' : '#c9a46a', roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
+  const pathMat = new THREE.MeshStandardMaterial({ color: { pantai: '#d9bf86', kota: '#bdb5a6', stasiun: '#bdb5a6', pasar: '#b9ab94', candi: '#9b958a', zoo: '#c9a46a' }[theme] || '#c9a46a', roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 });
   const hub = theme === 'hutan' ? [0, 14] : [0, 6];
   const pathSeg = (a, b, w = 2.4) => {
     const dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); segs.push([a[0], a[1], b[0], b[1]]);
@@ -144,7 +149,7 @@ export function buildWorld(level, opts = {}) {
   if (theme !== 'merdeka') {
     pathSeg([level.spawn[0], level.spawn[2]], hub);
     level.posts.forEach(p => { if (!(theme === 'hutan' && p.pos[2] < 6)) pathSeg(hub, [p.pos[0], p.pos[2]]); });
-    if (theme === 'hutan') { pathSeg(hub, [0, -2]); const p3 = level.posts[2].pos; pathSeg([0, -2], [p3[0], p3[2]]); }
+    if (theme === 'hutan') { pathSeg(hub, [0, -2]); level.posts.forEach(p => { if (p.pos[2] < 6) pathSeg([0, -2], [p.pos[0], p.pos[2]]); }); }
   }
 
   // ---------- helper objek ----------
@@ -246,7 +251,8 @@ export function buildWorld(level, opts = {}) {
 
   // ---------- latar jauh: gunung & deretan pohon di bukit ----------
   const hAt = (x, z) => { const r = Math.hypot(x, z), n = Math.sin(x * 0.11) * Math.cos(z * 0.13) + Math.sin(x * 0.05 + z * 0.07) * 0.8; return r > 58 ? Math.pow((r - 58) / 10, 1.6) * (1.6 + n * 0.6) + n * 1.2 : 0; };
-  P.addMountains(root, rand, theme === 'pantai' ? a => Math.sin(a) > 0.15 : () => true, { desa: '#6f9c7e', hutan: '#5c8c68', pantai: '#7ea38c', merdeka: '#6f9c7e' }[theme]);
+  P.addMountains(root, rand, theme === 'pantai' ? a => Math.sin(a) > 0.15 : () => true, { desa: '#6f9c7e', hutan: '#5c8c68', pantai: '#7ea38c', merdeka: '#6f9c7e', kota: '#8aa4b0', stasiun: '#7f9c8e', pasar: '#7f9c8e', zoo: '#6f9c7e', kemah: '#4f7f66', candi: '#8a9a7e' }[theme] || '#6f9c7e');
+  if (theme === 'kemah') { P.addMountains(root, rand, () => true, '#5b8a70'); }
   for (let i = 0; i < 150; i++) {
     const a = rand() * 6.28, d = 62 + rand() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d;
     if (theme === 'pantai' && z < -10) continue;
@@ -329,18 +335,15 @@ export function buildWorld(level, opts = {}) {
     const bike = P.bicycle('#2e86c1'), bike2 = P.bicycle('#e6a400');
     put(bike, 20.8, -8.4, 0, 1, 0.4); put(bike2, 20.8, -10.4, 0, 1, 0.4); put(bike, -8.6, -16, 1.2, 1, 0.4);
     const jem = P.jemuran(); put(jem, -14.5, -12.2, 0.3, 1, 0.3); put(jem, 21, 26.5, -0.4, 1, 0.3);
-    const kb = P.kerbau(); put(kb, -40, 3, 0.8, 1, 0, 0.15); put(kb, -46, 13, -2.2, 0.95, 0, 0.15); put(kb, -29, 20, 2.6, 1, 1.2);
+    addPet('kerbau', -26.5, 4, -1.4); addPet('kerbau', -25, 12, -1.9, { scale: 0.95 }); addPet('kerbau', -29, 20, 2.6); circle(-29, 20, 1.2);
+    addPet('kambing', 30, 20, 1.4, { wander: 1.2 }); addBike(4, 19, 0.4, '#e63b2e'); addBike(-10, -4, 2.2, '#2e86c1');
     const gt = P.gentong(); put(gt, -10.5, -14.6, 0.2, 1, 0.7); put(gt, 11.2, 21.8, 2, 1, 0.7); put(gt, 39, 11.5, 1, 1, 0.7);
     put(P.kayuBakar(), 2.6, -29.5, 0.4, 1, 0.8); put(P.kayuBakar(), -17.5, 28, 1.2, 1, 0.8);
     scatter(P.banana(), 16, 10, 48, 0.4, 0.85, 1.2);
     scatter(P.bamboo(), 6, 26, 52, 0.9, 0.9, 1.2, (x, z) => !(x < -27 && x > -53 && z > -17 && z < 21));
 
     // ayam berkeliaran
-    for (let i = 0; i < 4; i++) {
-      const ch = makeChicken(); ch.position.set(-6 + i * 3, 0, 10 + rand() * 4); root.add(ch);
-      const ph = rand() * 6, cx = ch.position.x, cz = ch.position.z;
-      updaters.push((dt, t) => { const a = t * 0.4 + ph; ch.position.x = cx + Math.cos(a) * 2; ch.position.z = cz + Math.sin(a) * 2; ch.rotation.y = -a; ch.children[0].rotation.x = Math.abs(Math.sin(t * 8 + ph)) * 0.3; });
-    }
+    for (let i = 0; i < 4; i++) addPet('ayam', -6 + i * 3, 10 + rand() * 4, 0, { wander: 2 });
   }
 
   if (theme === 'hutan') {
@@ -410,6 +413,10 @@ export function buildWorld(level, opts = {}) {
       updaters.push((dt, t) => { const a = t * 0.6 + ph; bf.position.set(cx + Math.cos(a) * 3, 1.2 + Math.sin(t * 2 + ph) * 0.4, cz + Math.sin(a * 1.3) * 3); bf.rotation.y = -a; bf.children[0].rotation.y = Math.sin(t * 20) * 0.9; bf.children[1].rotation.y = -Math.sin(t * 20) * 0.9; });
     }
   }
+
+  if (theme === 'hutan') { addPet('rusa', -18, 26, 0.6, { wander: 1.5 }); addPet('rusa', 22, -8, -1, { wander: 1.5 }); addBike(5, 24, 0.5, '#2fa36a'); addBike(-6, -6, 2.4, '#e6a400'); }
+  if (theme === 'pantai') { addPet('kucing', -25, 6, 2, { color: '#f29a3a' }); addPet('kucing', -13, 9, -0.6, { color: '#ffffff' }); addBike(6, 20, 0.3, '#2e86c1'); addBike(-14, -8, 2, '#e63b2e'); }
+  if (theme === 'merdeka') { addPet('kambing', 32, -8, 1, { wander: 1 }); addPet('kambing', 30, -12, -2, { wander: 1, color: '#8a5a32' }); addBike(5, 20, 0.4, '#e63b2e'); addBike(-12, -22, 1.4, '#ffffff'); }
 
   if (theme === 'pantai') {
     // laut
@@ -552,10 +559,19 @@ export function buildWorld(level, opts = {}) {
     root.userData.bigFlag = bigFlag;
   }
 
+  // ---------- tema level 5–10 ----------
+  buildTheme(theme, {
+    root, rand, mesh, mat, rect, circle, put, isFree, scatter, updaters, groundFns, batch, G, leafMat, tm, textPlane, canvasTex,
+    addHouse, addRoundTree, addPalm, addPine, addBush, addRock, addFlowers, addGrass, addFence, addGapura, addFlagPole, addBunting, poleChain,
+    addPet, addBike, animal: kind => propGroup(MODELS[kind]()), chicken: makeChicken,
+    addPerson(key, x, z, ry = 0, y = 0) { const c = buildCharacter(NPCS[key]); c.root.position.set(x, y, z); c.root.rotation.y = ry; root.add(c.root); circle(x, z, 0.45); const ph = rand() * 5; updaters.push((dt, t) => { if (Math.sin(t * 0.4 + ph) > 0.985 && c.cheerT <= 0) c.cheer(1.2); c.update(dt, 0); }); return c; },
+    walkers(list) { list.forEach(([key, x0, z0, x1, z1]) => { const c = buildCharacter(NPCS[key]); root.add(c.root); const L = Math.hypot(x1 - x0, z1 - z0); let s = rand() * L, dir = 1; updaters.push((dt) => { s += dir * 1.3 * dt; if (s > L) { s = L; dir = -1; } if (s < 0) { s = 0; dir = 1; } const k = s / L; c.root.position.set(x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k); c.root.rotation.y = Math.atan2((x1 - x0) * dir, (z1 - z0) * dir); c.update(dt, 1.3); }); }); },
+  });
+
   // ---------- pos misi ----------
   const posts = level.posts.map((p, i) => {
     const [x, , z] = p.pos;
-    const g = new THREE.Group(); g.position.set(x, 0, z); root.add(g);
+    const g = new THREE.Group(); g.position.set(x, groundFns.reduce((m, f) => Math.max(m, f(x, z)), 0), z); root.add(g);
     // NPC
     const npc = buildCharacter(NPCS[p.npc]);
     npc.root.position.set(0, 0, 0); g.add(npc.root); circle(x, z, 0.55);
@@ -599,7 +615,7 @@ export function buildWorld(level, opts = {}) {
   if (wires.length) { const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wires, 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2b2b2b' }))); }
   batch.build(root);
   const groundAt = (x, z) => groundFns.reduce((m, f) => Math.max(m, f(x, z)), 0);
-  return { root, colliders, posts, coins, groundAt, update: (dt, t) => updaters.forEach(u => u(dt, t)), theme, bigFlag: root.userData.bigFlag };
+  return { root, colliders, posts, coins, pets, bikes, groundAt, update: (dt, t, pp) => updaters.forEach(u => u(dt, t, pp)), theme, bigFlag: root.userData.bigFlag };
 }
 
 // ---------- benda kecil ----------
