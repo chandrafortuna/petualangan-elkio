@@ -3,12 +3,36 @@ let ctx = null, master = null, musicGain = null, sfxGain = null;
 let musicOn = true, voiceOn = true;
 let seqTimer = null, song = null, step = 0, nextTime = 0;
 
+// iPhone: tanpa ini, tombol senyap (silent) ikut mematikan suara Web Audio
+let unlockEl = null;
+function silentWav() {
+  const n = 2205, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 22050, true); v.setUint32(28, 44100, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+function unlockMedia() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+  try {
+    if (!unlockEl) { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute('playsinline', ''); unlockEl.volume = 0.01; }
+    if (unlockEl.paused) unlockEl.play().catch(() => { });
+  } catch (e) { }
+}
+// hidupkan lagi suara setelah pindah aplikasi / layar terkunci
+function wake() { if (!ctx) return; unlockMedia(); if (ctx.state !== 'running') ctx.resume().catch(() => { }); }
+addEventListener('pointerdown', wake, true);
+addEventListener('keydown', wake, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+
+const MUSIC_VOL = 0.42;
 export function initAudio() {
-  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  unlockMedia();
+  if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => { }); return; }
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
-    musicGain = ctx.createGain(); musicGain.gain.value = musicOn ? 0.22 : 0; musicGain.connect(master);
+    musicGain = ctx.createGain(); musicGain.gain.value = musicOn ? MUSIC_VOL : 0; musicGain.connect(master);
     sfxGain = ctx.createGain(); sfxGain.gain.value = 0.5; sfxGain.connect(master);
   } catch (e) { ctx = null; }
 }
@@ -74,13 +98,13 @@ function schedule() {
   while (nextTime < ctx.currentTime + 0.2) {
     const m = song.mel[step % song.mel.length];
     if (m > 0) tone(N(m), nextTime, sp * 1.6, song.wave, song.wave === 'square' ? 0.12 : 0.28, musicGain);
-    if (step % 4 === 0) { const b = song.bass[(step / 4) % song.bass.length]; tone(N(b), nextTime, sp * 3.5, 'sine', 0.45, musicGain); }
+    if (step % 4 === 0) { const b = song.bass[(step / 4) % song.bass.length]; tone(N(b), nextTime, sp * 3.5, 'triangle', 0.32, musicGain); tone(N(b + 12), nextTime, sp * 2.5, 'sine', 0.14, musicGain); }
     if (step % 2 === 0) noise(nextTime, 0.04, step % 8 === 4 ? 0.12 : 0.05, musicGain, step % 8 === 4 ? 1800 : 7000);
     if (step % 8 === 0) tone(90, nextTime, 0.18, 'sine', 0.6, musicGain, -40);
     nextTime += sp; step++;
   }
 }
-export function setMusic(on) { musicOn = on; if (musicGain) musicGain.gain.value = on ? 0.22 : 0; }
+export function setMusic(on) { musicOn = on; if (musicGain) musicGain.gain.value = on ? MUSIC_VOL : 0; }
 export function isMusic() { return musicOn; }
 
 // --- narasi ---
