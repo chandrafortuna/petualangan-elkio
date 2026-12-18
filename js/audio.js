@@ -108,30 +108,65 @@ export function setMusic(on) { musicOn = on; if (musicGain) musicGain.gain.value
 export function isMusic() { return musicOn; }
 
 // --- narasi ---
+// Pilih suara bahasa Indonesia yang paling alami di perangkat ini (suara "Google", "Natural", "Enhanced/Premium" biasanya jauh lebih halus).
 let idVoice = null;
+function voiceScore(v) {
+  let s = 0; const n = v.name.toLowerCase();
+  if (/^id|^in[-_]/i.test(v.lang)) s += 100; else return -1;
+  if (/natural|neural|online/.test(n)) s += 40;
+  if (/premium|enhanced|siri/.test(n)) s += 35;
+  if (/google/.test(n)) s += 30;
+  if (/damayanti|gadis|ardi|wanita|female/.test(n)) s += 10;
+  if (!v.localService) s += 5;
+  return s;
+}
 function pickVoice() {
-  try {
-    const vs = speechSynthesis.getVoices();
-    idVoice = vs.find(v => /^id/i.test(v.lang) && /female|wanita|gadis|damayanti/i.test(v.name)) || vs.find(v => /^id/i.test(v.lang)) || null;
-  } catch (e) { }
+  try { const vs = speechSynthesis.getVoices().filter(v => voiceScore(v) > 0).sort((a, b) => voiceScore(b) - voiceScore(a)); idVoice = vs[0] || null; } catch (e) { }
 }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { }
+export const voiceName = () => idVoice ? idVoice.name : 'bawaan';
 
-export function speak(text, rate = 0.95) {
+function clean(text) {
+  return String(text)
+    .replace(/m²/g, ' meter persegi').replace(/(\d+)\s*m\b/g, '$1 meter')
+    .replace(/(\d+)\/(\d+)/g, '$1 per $2')
+    .replace(/=\s*…/g, ' sama dengan berapa').replace(/=/g, ' sama dengan ')
+    .replace(/\+/g, ' tambah ').replace(/×/g, ' kali ').replace(/÷/g, ' dibagi ').replace(/−/g, ' kurang ')
+    .replace(/…/g, ' ').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+// pecah jadi kalimat agar ada jeda alami di antaranya
+function sentences(t) { return t.match(/[^.!?]+[.!?]*/g)?.map(x => x.trim()).filter(Boolean) || [t]; }
+
+let speakId = 0;
+/**
+ * speak("teks") atau speak(["pertanyaan", 900, "pilihan 1", 450, "pilihan 2"]):
+ * angka di dalam array = jeda (milidetik) sebelum bagian berikutnya.
+ */
+export function speak(parts, rate = 1) {
   if (!voiceOn) return;
   try {
     speechSynthesis.cancel();
-    const t = text
-      .replace(/m²/g, ' meter persegi').replace(/(\d+)\s*m\b/g, '$1 meter')
-      .replace(/(\d+)\/(\d+)/g, '$1 per $2')
-      .replace(/=\s*…/g, ' sama dengan berapa').replace(/=/g, ' sama dengan ')
-      .replace(/\+/g, ' tambah ').replace(/×/g, ' kali ').replace(/÷/g, ' dibagi ').replace(/−/g, ' kurang ')
-      .replace(/…/g, ' ').replace(/[_]+/g, ' ');
-    const u = new SpeechSynthesisUtterance(t);
-    u.lang = 'id-ID'; if (idVoice) u.voice = idVoice; u.rate = rate; u.pitch = 1.1;
-    speechSynthesis.speak(u);
+    const id = ++speakId;
+    const queue = [];
+    for (const p of Array.isArray(parts) ? parts : [parts]) {
+      if (typeof p === 'number') { queue.push(p); continue; }
+      const ss = sentences(clean(p)); ss.forEach((x, i) => { if (i) queue.push(260); queue.push(x); });
+    }
+    const next = () => {
+      if (id !== speakId || !queue.length) return;
+      const item = queue.shift();
+      if (typeof item === 'number') { setTimeout(next, item); return; }
+      const u = new SpeechSynthesisUtterance(item);
+      u.lang = idVoice ? idVoice.lang : 'id-ID'; if (idVoice) u.voice = idVoice;
+      u.rate = rate; u.pitch = 1; u.volume = 1;
+      let done = false; const go = () => { if (done) return; done = true; next(); };
+      u.onend = go; u.onerror = go;
+      setTimeout(go, 1500 + item.length * 110); // pengaman bila onend tidak terpanggil (sebagian HP)
+      speechSynthesis.speak(u);
+    };
+    next();
   } catch (e) { }
 }
-export function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) { } }
+export function stopSpeak() { speakId++; try { speechSynthesis.cancel(); } catch (e) { } }
 export function setVoice(on) { voiceOn = on; if (!on) stopSpeak(); }
 export function isVoice() { return voiceOn; }

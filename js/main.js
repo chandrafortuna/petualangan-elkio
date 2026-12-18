@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js';
-import { buildWorld } from './world.js';
-import { LEVELS } from './levels.js';
-import { runMission, Ctx } from './missions.js';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js';
+import { buildCharacter, HEROES } from './character.js?v=202612181648';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181648';
+import { buildWorld } from './world.js?v=202612181648';
+import { LEVELS } from './levels.js?v=202612181648';
+import { runMission, Ctx } from './missions.js?v=202612181648';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181648';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,6 +1,6 @@
 // Mini game / misi untuk setiap pos. Semua berjalan di panel DOM di atas dunia 3D.
-import { mathQ, quickMath, IPA, PKN, SEJARAH, KATA, PAHLAWAN, SANDI, FAKTA_SAMPAH, shuffle, take, pick, rnd } from './questions.js';
-import { sfx, speak } from './audio.js';
+import { mathQ, quickMath, IPA, PKN, SEJARAH, KATA, PAHLAWAN, SANDI, FAKTA_SAMPAH, shuffle, take, pick, rnd } from './questions.js?v=202612181648';
+import { sfx, speak } from './audio.js?v=202612181648';
 
 const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +33,8 @@ function askMC(ctx, host, q, header = '') {
     host.innerHTML = `${header}<div class="q">${q.vis ? `<span class="vis">${esc(q.vis)}</span>` : ''}${esc(q.q)}</div>
       <button class="ibtn say" title="Bacakan">${SPK}</button>
       <div class="opts">${opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div>`;
-    const read = () => speak(q.q + '. ' + opts.join(', '));
+    // baca pertanyaan, jeda, lalu pilihan satu per satu
+    const read = () => speak([q.q, 1100, 'Pilihannya:', 350, ...opts.flatMap((o, i) => i ? [450, o] : [o])]);
     host.querySelector('.say').onclick = read; read();
     let done = false, tries = 0;
     const second = ctx.diff === 'mudah'; // tingkat Mudah: boleh mencoba sekali lagi
