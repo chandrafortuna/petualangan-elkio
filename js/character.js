@@ -447,6 +447,12 @@ export const NPCS = {
   pakpos: { name: 'Pak Pos Anton', kid: false, height: 1.7, skin: '#b07650', shirt: '#f08a24', sleeve: 'short', pants: '#2b3d5c', longPants: true, hat: 'cap', hatColor: '#f08a24', bag: 'sling', bagColor: '#8a5a32' },
   sinta: { name: 'Kak Sinta Relawan Jalan', kid: false, height: 1.6, skin: '#c68e66', shirt: '#ffd23f', sleeve: 'short', pants: '#2b3d5c', longPants: true, hair: 'long', hat: 'cap', hatColor: '#ffffff' },
   pustakawan: { name: 'Bu Pustakawan Dewi', kid: false, height: 1.6, skin: '#c99068', shirt: '#7b3fa0', sleeve: 'long', pants: '#30304a', skirt: true, hat: 'hijab', hatColor: '#c77dff', glasses: true },
+  // Taman Huruf
+  butk: { name: 'Bu Guru Tina', kid: false, height: 1.6, skin: '#c99068', shirt: '#ff8fab', sleeve: 'long', pants: '#3a2f55', skirt: true, hat: 'hijab', hatColor: '#ffd23f' },
+  kakrani: { name: 'Kak Rani Pendongeng', kid: false, height: 1.6, skin: '#c68e66', shirt: '#3fb0ee', sleeve: 'short', pants: '#2b3d5c', skirt: true, hair: 'long' },
+  pakudin: { name: 'Pak Udin Penjaga Taman', kid: false, height: 1.72, skin: '#a8703f', shirt: '#3cb44b', sleeve: 'short', pants: '#5a4a32', longPants: true, hat: 'cap', hatColor: '#e63b2e', mustache: '#1a1a1a' },
+  kakbima: { name: 'Kak Bima Pesulap Kata', kid: false, height: 1.7, skin: '#b67a4c', shirt: '#7b3fa0', shirtPattern: 'batik', shirtAccent: '#ffd23f', sleeve: 'long', pants: '#1f2a44', longPants: true, hat: 'peci' },
+  nenekani: { name: 'Nenek Ani', kid: false, height: 1.56, skin: '#9e6a44', shirt: '#f2c14e', shirtPattern: 'batik', shirtAccent: '#8a4b2a', sleeve: 'long', pants: '#6b3e26', skirt: true, hat: 'hijab', hatColor: '#ffffff', glasses: true },
   satpam: { name: 'Pak Satpam Rudi', kid: false, height: 1.74, skin: '#a8703f', shirt: '#ffffff', sleeve: 'short', pants: '#1f2a44', longPants: true, hat: 'cap', hatColor: '#1f2a44' },
   masinis: { name: 'Pak Masinis Hendra', kid: false, height: 1.74, skin: '#b07650', shirt: '#2a4f8a', sleeve: 'long', pants: '#1f2a44', longPants: true, hat: 'cap', hatColor: '#1f2a44', mustache: '#1a1a1a' },
   loket: { name: 'Kak Nia Petugas Loket', kid: false, height: 1.6, skin: '#c68e66', shirt: '#f08a24', sleeve: 'long', pants: '#1f2a44', skirt: true, hat: 'hijab', hatColor: '#1f2a44' },

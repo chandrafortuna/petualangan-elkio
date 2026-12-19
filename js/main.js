@@ -1,10 +1,12 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612181819';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612181819';
-import { buildWorld } from './world.js?v=202612181819';
-import { LEVELS } from './levels.js?v=202612181819';
-import { runMission, Ctx } from './missions.js?v=202612181819';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612181819';
+import { buildCharacter, HEROES } from './character.js?v=202612190212';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612190212';
+import { buildWorld } from './world.js?v=202612190212';
+import { LEVELS, TAMAN } from './levels.js?v=202612190212';
+const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
+import { runMission, Ctx } from './missions.js?v=202612190212';
+import { nama } from './huruf.js?v=202612190212';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612190212';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -31,14 +33,14 @@ window.claude?.hot?.snapshot?.(() => ({ last: settings.last }));
 function persist() { try { localStorage.setItem(PKEY(save.hero), JSON.stringify(save)); localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { } }
 setMusic(settings.music); setVoice(settings.voice);
 const starsOf = p => Object.values(p.stars || {}).reduce((a, b) => a + b, 0);
-const levelStars = id => LEVELS[id - 1].posts.reduce((a, p) => a + (save.stars[id + '-' + p.n] || 0), 0);
+const levelStars = id => ALL[id - 1].posts.reduce((a, p) => a + (save.stars[id + '-' + p.n] || 0), 0);
 const totalStars = () => LEVELS.reduce((a, l) => a + levelStars(l.id), 0);
-const levelDone = id => LEVELS[id - 1].posts.every(p => save.stars[id + '-' + p.n] > 0);
-const postsDone = id => LEVELS[id - 1].posts.filter(p => save.stars[id + '-' + p.n] > 0).length;
-const maxStars = id => LEVELS[id - 1].posts.length * 3;
+const levelDone = id => ALL[id - 1].posts.every(p => save.stars[id + '-' + p.n] > 0);
+const postsDone = id => ALL[id - 1].posts.filter(p => save.stars[id + '-' + p.n] > 0).length;
+const maxStars = id => ALL[id - 1].posts.length * 3;
 const MAX_ALL = LEVELS.reduce((a, l) => a + l.posts.length * 3, 0);
 // level terbuka bila level sebelumnya sudah selesai minimal 3 pos (atau level ini sudah pernah dimainkan)
-const unlocked = id => id === 1 || postsDone(id - 1) >= 3 || postsDone(id) > 0;
+const unlocked = id => id === 1 || id === TAMAN.id || postsDone(id - 1) >= 3 || postsDone(id) > 0;
 
 const BADGES = [
   ...LEVELS.map(l => ({ id: 'L' + l.id, name: l.badge.name, desc: `Selesaikan semua pos di ${l.name}`, color: l.badge.color, mark: l.badge.mark })),
@@ -46,6 +48,8 @@ const BADGES = [
   { id: 'sempurna', name: 'Bintang Sempurna', desc: 'Dapatkan 15 bintang di satu level', color: '#c77dff', mark: '★' },
   { id: 'hewan', name: 'Sayang Hewan', desc: 'Beri makan 8 hewan berbeda', color: '#e07a5f', mark: '♥' },
   { id: 'sepeda', name: 'Pesepeda Cilik', desc: 'Naik sepeda berkeliling sejauh 200 meter', color: '#2e86c1', mark: '⚲' },
+  { id: 'baca', name: 'Pintar Membaca', desc: 'Selesaikan semua pos di Taman Huruf', color: '#ff6f91', mark: 'Aa' },
+  { id: 'huruf', name: 'Pemburu Huruf', desc: 'Temukan dan susun balon huruf di 10 level', color: '#3fb0ee', mark: 'Ab' },
   { id: 'juara', name: 'Juara Petualang', desc: 'Tamatkan kesepuluh level', color: '#17324d', mark: '♛' },
 ];
 function award(id) {
@@ -105,18 +109,23 @@ function makeHeroes() {
 function loadWorld(i) {
   if (riding) { hero?.root.remove(riding.root); riding = null; } rideDist = 0;
   if (world) { scene.remove(world.root); world.root.traverse(o => { if (o.geometry && !o.isInstancedMesh) o.geometry.dispose(); }); }
-  levelIdx = i; const L = LEVELS[i];
+  levelIdx = i; const L = ALL[i];
   world = buildWorld(L);
   scene.add(world.root);
-  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2' }[L.theme];
+  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2', taman: '#fde8f0' }[L.theme];
   scene.fog.color.set(fogC);
   // koin & bintang dari simpanan
   const got = save.coins[L.id] || [];
   world.coins.forEach(c => { if (got.includes(c.id)) { c.taken = true; c.mesh.visible = false; } });
+  const hg = (save.hunt || {})[L.id] || [];
+  (world.hunt || []).forEach(h => { h.taken = hg.includes(h.i); h.root.visible = huntOn() && !h.taken; });
   world.posts.forEach(p => refreshPost(p));
 }
+// Berburu Huruf: hanya untuk profil Kio, dan hanya selama kata di level itu belum disusun
+const huntOn = () => save.hero === 'kio' && !!ALL[levelIdx].hunt && !(save.huntDone || []).includes(ALL[levelIdx].id);
+const huntReady = () => huntOn() && world?.hunt?.length && world.hunt.every(h => h.taken);
 function refreshPost(p) {
-  const st = save.stars[LEVELS[levelIdx].id + '-' + p.data.n] || 0;
+  const st = save.stars[ALL[levelIdx].id + '-' + p.data.n] || 0;
   p.stars = st;
   p.beacon.visible = st === 0; p.alert.visible = st === 0;
   p.ring.material.color.set(st ? '#3cb44b' : '#ffd23f');
@@ -132,7 +141,7 @@ function placeHeroes() {
   for (const k in heroes) if (heroes[k].root.parent) heroes[k].root.parent.remove(heroes[k].root);
   hero = heroes[heroKey]; buddy = heroes[heroKey === 'el' ? 'kio' : 'el'];
   scene.add(hero.root); scene.add(buddy.root);
-  const L = LEVELS[levelIdx];
+  const L = ALL[levelIdx];
   player.pos.set(...L.spawn); player.vy = 0; player.yaw = Math.PI; player.speed = 0;
   bud.pos.set(L.spawn[0] + 1.4, 0, L.spawn[2] + 1.2); bud.yaw = Math.PI;
   cam.yaw = Math.PI; cam.pitch = 0.32; cam.dist = isTouch ? 8 : 7.5;
@@ -193,6 +202,7 @@ function doAction() {
   else if (a.type === 'pet') feedPet(a.pet);
   else if (a.type === 'bike') getOn(a.bike);
   else if (a.type === 'off') getOff();
+  else if (a.type === 'hunt') startHunt();
 }
 function getOn(b) {
   riding = b; b.ride(); sfx('hop'); hero.root.add(b.root); b.root.position.set(0, 0, 0); b.root.rotation.set(0, 0, 0);
@@ -210,7 +220,7 @@ function getOff() {
 function feedPet(pet) {
   if (pet.cool > 0) return;
   pet.feed(); sfx('bite'); hero.cheer(1.2);
-  const key = LEVELS[levelIdx].id + '-' + pet.id;
+  const key = ALL[levelIdx].id + '-' + pet.id;
   save.fed ||= [];
   const first = !save.fed.includes(key);
   const nm = pet.info.name;
@@ -294,13 +304,25 @@ function updatePlay(dt) {
   buddy.root.position.copy(bud.pos); buddy.root.rotation.y = bud.yaw; buddy.update(dt, bud.speed);
 
   // koin
-  const L = LEVELS[levelIdx];
+  const L = ALL[levelIdx];
   for (const c of world.coins) {
     if (c.taken) continue;
     if (Math.hypot(c.x - player.pos.x, c.z - player.pos.z) < 1.1 && player.pos.y < 1.6) {
       c.taken = true; c.mesh.visible = false; sfx('coin');
       (save.coins[L.id] ||= []).push(c.id); persist(); updateHUD();
       if (save.coins[L.id].length >= world.coins.length) { const b = award('koin'); if (b) setTimeout(() => showBadge(b), 400); }
+    }
+  }
+  // balon huruf
+  for (const h of world.hunt || []) {
+    if (h.taken || !h.root.visible) continue;
+    if (Math.hypot(h.x - player.pos.x, h.z - player.pos.z) < 1.4 && player.pos.y < 2) {
+      h.taken = true; h.root.visible = false; sfx('star');
+      const got = ((save.hunt ||= {})[L.id] ||= []); if (!got.includes(h.i)) got.push(h.i); persist();
+      const n = world.hunt.filter(x => x.taken).length, tot = world.hunt.length;
+      hint(`🎈 Balon huruf ${h.ch} ${h.ch.toLowerCase()} (${n}/${tot})${n < tot ? '. Cari balon huruf lainnya!' : '. Semua terkumpul!'}`, 3500);
+      speak(`Huruf ${nama(h.ch)}!` + (n < tot ? ` Masih ada ${tot - n} balon lagi.` : ''));
+      if (n >= tot) setTimeout(() => startHunt(), 1600);
     }
   }
   // pos terdekat
@@ -320,6 +342,7 @@ function updatePlay(dt) {
     for (const p of world.pets || []) { const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z); if (d < p.info.r * p.root.scale.x + 0.6 && d < bd) { bd = d; bp = p; } }
     if (bp) { nearAct = { type: 'pet', pet: bp }; tb.textContent = `${bp.info.food} Beri makan ${bp.info.name}${E}`; }
     else if (riding) { nearAct = { type: 'off' }; tb.textContent = `Turun dari sepeda${E}`; }
+    else if (huntReady()) { nearAct = { type: 'hunt' }; tb.textContent = `🎈 Susun huruf${E}`; }
     else {
       for (const b of world.bikes || []) { if (b.riding) continue; const d = Math.hypot(b.x - player.pos.x, b.z - player.pos.z); if (d < 2 && d < bd) { bd = d; nearAct = { type: 'bike', bike: b }; } }
       if (nearAct) tb.textContent = `🚲 Naik sepeda${E}`;
@@ -386,8 +409,8 @@ function updateShowcase(dt) {
 // ---------------- UI ----------------
 function show(id) { for (const s of ['title', 'select', 'map', 'loading', 'lemari']) $(s).classList.toggle('show', s === id); }
 function updateHUD() {
-  const L = LEVELS[levelIdx];
-  $('hud-level').textContent = `Level ${L.id}: ${L.short}`;
+  const L = ALL[levelIdx];
+  $('hud-level').textContent = L.side ? L.name : `Level ${L.id}: ${L.short}`;
   $('hud-stars').textContent = totalStars();
   $('hud-coins').textContent = `${(save.coins[L.id] || []).length}/${world ? world.coins.length : 12}`;
   $('btn-sound').classList.toggle('off', !isMusic()); $('btn-voice').classList.toggle('off', !isVoice());
@@ -430,6 +453,9 @@ function renderMap() {
     <path d="M30 34 l6 -14 l6 14Z M38 36 l7 -16 l7 16Z" fill="#3f8a3a"/><path d="M42.5 24 l2.5 -4 l2.5 4Z" fill="#fff"/>
     ${[[14,52],[26,30],[30,80],[52,22],[56,50],[50,80],[74,48],[78,80],[70,24],[90,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#2e7d4f"/><rect x="${x-.4}" y="${y+1.8}" width=".8" height="2" fill="#7a5232"/>`).join('')}
     <path d="M60 60 q4 6 10 8" stroke="#3fa7d6" stroke-width="1.6" fill="none"/>
+    <ellipse cx="10" cy="11" rx="8" ry="7" fill="#ecd49a"/><ellipse cx="10" cy="11" rx="6.6" ry="5.6" fill="#8fd16a"/>
+    ${[[5.5,8,'#ff6f91'],[14.5,8.5,'#ffd23f'],[6,14.5,'#3fb0ee'],[14,14.5,'#c77dff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="1.1" fill="${c}"/>`).join('')}
+    <path d="M17 15 Q22 19 24 22" stroke="#c9a46a" stroke-width="1" stroke-dasharray="1 1" fill="none"/>
     <rect x="86" y="60" width="2.2" height="9" fill="#fff"/><rect x="86" y="60" width="2.2" height="2.5" fill="#d63a2f"/><rect x="86" y="65" width="2.2" height="2.5" fill="#d63a2f"/>
     <path d="M${pts.map(p => p.join(' ')).join(' L')}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 2"/>
   </svg>`;
@@ -438,10 +464,14 @@ function renderMap() {
     return `<button class="node ${lock ? 'locked' : ''} ${done ? 'done' : ''} ${next ? 'next' : ''}" data-l="${i}" style="left:${pts[i][0]}%;top:${pts[i][1]}%">
       <span class="disc" style="background:${lock ? '' : '#fff'}">${lock ? LOCK : L.id}</span>
       <span class="lbl">${esc(L.short)}</span><span class="chip"><span class="ico star"></span>${st}/${maxStars(L.id)}</span></button>`;
-  }).join('');
+  }).join('') + (() => {
+    const T = TAMAN, st = levelStars(T.id), done = levelDone(T.id), hot = save.hero === 'kio' && !done;
+    return `<button class="node side ${done ? 'done' : ''} ${hot ? 'next' : ''}" data-l="${LEVELS.length}" style="left:10%;top:11%">
+      <span class="disc">Aa</span><span class="lbl">${esc(T.short)}</span><span class="chip"><span class="ico star"></span>${st}/${maxStars(T.id)}</span></button>`;
+  })();
   board.querySelectorAll('.node').forEach(n => n.onclick = () => {
     const i = +n.dataset.l; sfx('click');
-    if (!unlocked(LEVELS[i].id)) { speak('Selesaikan minimal tiga pos di level sebelumnya dulu, ya!'); n.animate([{ transform: 'translate(-50%,-50%) translateX(-6px)' }, { transform: 'translate(-50%,-50%) translateX(6px)' }, { transform: 'translate(-50%,-50%)' }], { duration: 300 }); return; }
+    if (!unlocked(ALL[i].id)) { speak('Selesaikan minimal tiga pos di level sebelumnya dulu, ya!'); n.animate([{ transform: 'translate(-50%,-50%) translateX(-6px)' }, { transform: 'translate(-50%,-50%) translateX(6px)' }, { transform: 'translate(-50%,-50%)' }], { duration: 300 }); return; }
     startLevel(i);
   });
   const diffName = { mudah: 'Mudah (kelas 1–2)', sedang: 'Sedang (kelas 3–4)', sulit: 'Sulit (kelas 5–6)' }[save.diff];
@@ -454,14 +484,15 @@ function openMap() {
 }
 
 async function startLevel(i) {
-  show('loading'); $('load-msg').textContent = 'Memuat ' + LEVELS[i].name + '…'; mode = 'loading';
+  show('loading'); $('load-msg').textContent = 'Memuat ' + ALL[i].name + '…'; mode = 'loading';
   await new Promise(r => setTimeout(r, 30));
   loadWorld(i); placeHeroes();
   if (!arrow) arrow = makeArrow(); scene.add(arrow); scene.add(marker);
   show(null); $('hud').classList.add('show'); mode = 'play'; updateHUD();
-  playMusic(LEVELS[i].music);
-  const L = LEVELS[i];
+  playMusic(ALL[i].music);
+  const L = ALL[i];
   hint(L.intro, 7000); speak(L.intro);
+  if (huntOn()) setTimeout(() => { if (mode === 'play' && ALL[levelIdx] === L) { const s = 'Ada balon huruf tersembunyi di sini! Kumpulkan semuanya, lalu susun menjadi kata.'; hint('🎈 ' + s, 6000); speak(s); } }, 13500);
   if (isTouch) setTimeout(() => hint('Geser lingkaran kiri untuk berjalan. Usap layar untuk memutar kamera.', 5000), 7200);
   else setTimeout(() => hint('Jalan: W A S D / panah · Lari: Shift · Lompat: Spasi · Putar kamera: seret mouse', 6000), 7200);
 }
@@ -499,8 +530,31 @@ async function startPost(post) {
   if (mode === 'busy') mode = 'play';
   if (!stars) hint('Tidak apa-apa. Kamu bisa mencoba lagi kapan saja!', 3500);
 }
+async function startHunt() {
+  const L = ALL[levelIdx]; if (!huntReady()) return;
+  if (mode !== 'play') { setTimeout(startHunt, 1500); return; }
+  mode = 'busy'; keys.clear(); player.speed = 0; $('btn-talk').classList.remove('show'); arrow.visible = false;
+  clearTimeout(hintTimer); $('hint').classList.remove('show'); stopSpeak();
+  if (riding) getOff();
+  $('m-title').textContent = 'Berburu Huruf'; $('m-sub').textContent = 'Susun huruf yang kamu temukan';
+  $('mission').classList.add('show');
+  const ctx = new Ctx($('m-body'), save.diff, heroOpts(heroKey)); ctx.post = L.hunt;
+  const closed = new Promise(r => { $('m-close').onclick = () => { sfx('click'); r(null); }; });
+  const stars = await Promise.race([runMission('hburu', ctx), closed]);
+  ctx.dispose(); stopSpeak();
+  $('mission').classList.remove('show'); $('m-body').innerHTML = '';
+  if (stars) {
+    (save.huntDone ||= []).push(L.id); persist(); updateHUD();
+    hero.cheer(2.5); buddy.cheer(2.5); sfx('win'); confetti(70);
+    const w = L.hunt.word;
+    await modal(`<h2>Kata ditemukan!</h2><div class="hpic">${L.hunt.pic}</div><p class="hword">${esc(w)} · ${esc(w.toLowerCase())}</p><p>+3 koin untuk Lemari Gaya</p><button class="btn big" data-v="ok">Asyik!</button>`);
+    if (LEVELS.every(l => save.huntDone.includes(l.id))) { const b = award('huruf'); if (b) await showBadge(b); }
+  }
+  if (mode === 'busy') mode = 'play';
+  if (!stars) hint('Balon hurufnya sudah terkumpul. Tekan tombol "Susun huruf" kalau mau mencoba lagi.', 4500);
+}
 async function finishPost(post, stars) {
-  const L = LEVELS[levelIdx], key = L.id + '-' + post.data.n;
+  const L = ALL[levelIdx], key = L.id + '-' + post.data.n;
   const was = save.stars[key] || 0, wasDone = levelDone(L.id), nextL = LEVELS[levelIdx + 1], wasOpen = nextL && unlocked(nextL.id);
   save.stars[key] = Math.max(was, stars); persist(); refreshPost(post); updateHUD();
   hero.cheer(2.5); buddy.cheer(2.5); sfx('star'); confetti(70);
@@ -517,7 +571,15 @@ async function finishPost(post, stars) {
   }
 }
 async function finishLevel() {
-  const L = LEVELS[levelIdx];
+  const L = ALL[levelIdx];
+  if (L.side) {
+    const b = award('baca'); if (b) await showBadge(b);
+    speak('Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!');
+    const v = await modal(`<h2>Taman Huruf selesai!</h2>${starRow(levelStars(L.id), maxStars(L.id), 'bigstars small9')}
+      <p>Kamu pintar membaca! Main lagi kapan saja untuk mengejar semua bintang.</p>
+      <div class="ctrls"><button class="btn ghost" data-v="stay">Main di taman</button><button class="btn big" data-v="map">Ke peta</button></div>`);
+    if (v === 'map') openMap(); return;
+  }
   const b = award('L' + L.id);
   if (L.id === 4) { await ceremony(); }
   if (b) await showBadge(b);

@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612181819';
+import * as P from './props.js?v=202612190212';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -476,6 +476,85 @@ const BUILD = {
     K.addPet('kambing', -16, 24, 1.2, { wander: 1 });
     K.addPerson('pramuka', -26, -3, 2.6); K.addPerson('warga5', -21, -4, -2.2); K.addPerson('warga1', -26, -9.4, 0.6);
     K.addBike(4, 23, 0.4, '#5a8f5a'); K.addBike(-8, -10, 1.4, '#e63b2e');
+  },
+
+  // ---------------- TAMAN HURUF (side quest membaca) ----------------
+  taman(K) {
+    const { root, mesh, mat, circle, rect, put, rand, isFree, updaters } = K;
+    const H = helpers(K);
+    K.addGapura(0, 33, 'TAMAN HURUF', '#ff6f91', '#ffd23f');
+    // kubus huruf A–Z melingkari taman (huruf besar + kecil)
+    const CUBE = ['#e63b2e', '#ff9f1c', '#ffd23f', '#3cb44b', '#3fb0ee', '#7b3fa0', '#ff6f91'];
+    const letterMat = (ch, c) => new THREE.MeshStandardMaterial({ roughness: 0.6, map: tex('cube' + ch, 128, 128, (g, w, h) => {
+      g.fillStyle = c; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12);
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 64px "Baloo 2", sans-serif'; g.fillText(ch + ch.toLowerCase(), w / 2, h / 2 + 4);
+    }, '') });
+    const cubeGeo = box(1.5, 1.5, 1.5), cubes = [];
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch, i) => {
+      const a = 0.42 + i / 25 * (Math.PI * 2 - 0.84), R = 37, x = Math.sin(a) * R, z = Math.cos(a) * R;
+      const m = mesh(cubeGeo, letterMat(ch, CUBE[i % CUBE.length]), x, 0.75, z); m.rotation.y = a + Math.PI; root.add(m); circle(x, z, 1.1); cubes.push(m);
+    });
+    updaters.push((dt, t) => cubes.forEach((m, i) => { m.position.y = 0.75 + Math.max(0, Math.sin(t * 2 - i * 0.5)) * 0.25; }));
+    // tumpukan balok "ABC" di dekat pintu masuk
+    [['A', -6, 22, 0], ['B', -4.4, 22, 0], ['C', -5.2, 22, 1.5], ['K', 5.2, 22, 0], ['I', 6.8, 22, 0], ['O', 6, 22, 1.5]].forEach(([ch, x, z, y], i) => {
+      const m = mesh(cubeGeo, letterMat(ch, CUBE[(i * 3) % CUBE.length]), x, 0.75 + y, z); m.rotation.y = (rand() - 0.5) * 0.3; root.add(m);
+    });
+    circle(-5.2, 22, 1.8); circle(6, 22, 1.8);
+    // pelangi di belakang
+    ['#e63b2e', '#ff9f1c', '#ffd23f', '#3cb44b', '#3fb0ee', '#7b3fa0'].forEach((c, i) => {
+      root.add(mesh(new THREE.TorusGeometry(13 - i * 0.7, 0.36, 8, 40, Math.PI), mat(c, { emissive: c, emissiveIntensity: 0.25 }), 0, 0, -44, false));
+    });
+    for (const x of [-13.5, 13.5]) { for (let k = 0; k < 4; k++) K.addBush(x + (rand() - 0.5) * 3, -44 + (rand() - 0.5) * 2, 1.2, '#ffffff'); }
+    // perosotan
+    { const g = new THREE.Group(); g.position.set(-32, 0, 2); g.rotation.y = 0.6; root.add(g);
+      for (const [x, z] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) g.add(mesh(cyl(0.08, 0.08, 2.4, 6), mat('#3fb0ee'), x, 1.2, z));
+      g.add(mesh(box(1.7, 0.15, 1.7), mat('#ffd23f'), 0, 2.4, 0));
+      g.add(mesh(new THREE.ConeGeometry(1.4, 1.2, 4), mat('#e63b2e', { flatShading: true }), 0, 3.6, 0)).rotation.y = Math.PI / 4;
+      for (let k = 0; k < 6; k++) g.add(mesh(box(1.0, 0.06, 0.12), mat('#ffffff'), 0, 0.35 + k * 0.36, -1.15));
+      for (const x of [-0.5, 0.5]) g.add(mesh(box(0.08, 2.5, 0.08), mat('#ffffff'), x, 1.25, -1.15));
+      const s = mesh(box(1.0, 0.1, 3.6), mat('#ff6f91'), 0, 1.3, 2.4); s.rotation.x = 0.62; g.add(s);
+      for (const x of [-0.52, 0.52]) { const r = mesh(box(0.08, 0.3, 3.6), mat('#ff6f91'), x, 1.42, 2.4); r.rotation.x = 0.62; g.add(r); }
+      circle(-32, 2, 1.4); circle(-32 + Math.sin(0.6) * 2.6, 2 + Math.cos(0.6) * 2.6, 1); }
+    // ayunan
+    { const g = new THREE.Group(); g.position.set(32, 0, 2); g.rotation.y = -0.4; root.add(g);
+      for (const x of [-2.2, 2.2]) for (const z of [-0.8, 0.8]) { const l = mesh(cyl(0.08, 0.08, 3.2, 6), mat('#e63b2e'), x, 1.5, z * 0.55); l.rotation.x = z > 0 ? 0.28 : -0.28; g.add(l); }
+      const top = mesh(cyl(0.09, 0.09, 4.6, 8), mat('#e63b2e'), 0, 3.05, 0); top.rotation.z = Math.PI / 2; g.add(top);
+      const seats = [-1, 1].map((x, i) => { const p = new THREE.Group(); p.position.set(x, 3.0, 0); g.add(p);
+        for (const s of [-0.28, 0.28]) p.add(mesh(cyl(0.02, 0.02, 2.4, 4), mat('#9aa1a8'), s, -1.2, 0));
+        p.add(mesh(box(0.7, 0.08, 0.4), mat(['#ffd23f', '#3fb0ee'][i]), 0, -2.4, 0)); return p; });
+      const kid = K.addPerson('warga2', 32, 2, 0); root.remove(kid.root); seats[0].add(kid.root); kid.root.position.set(0, -2.36, 0); kid.root.rotation.y = 0; kid.root.scale.setScalar(0.95);
+      updaters.push((dt, t) => { seats[0].rotation.x = Math.sin(t * 1.9) * 0.55; seats[1].rotation.x = Math.sin(t * 1.9 + 2) * 0.35; });
+      rect(29.4, 34.6, 0.6, 3.4); }
+    // jungkat-jungkit
+    { const g = new THREE.Group(); g.position.set(-30, 0, -22); root.add(g);
+      g.add(mesh(new THREE.ConeGeometry(0.45, 0.7, 4), mat('#7b3fa0'), 0, 0.35, 0));
+      const bar = new THREE.Group(); bar.position.y = 0.7; g.add(bar);
+      bar.add(mesh(box(4.4, 0.14, 0.4), mat('#ff9f1c'), 0, 0, 0));
+      for (const x of [-1.9, 1.9]) bar.add(mesh(cyl(0.05, 0.05, 0.5, 6), mat('#3a3a3a'), x, 0.3, 0));
+      updaters.push((dt, t) => { bar.rotation.z = Math.sin(t * 1.4) * 0.28; });
+      rect(-32.3, -27.7, -22.5, -21.5); }
+    // bak pasir dengan ember
+    { root.add(mesh(box(5, 0.3, 4), mat('#c9a46a'), 30, 0.15, -22)); root.add(mesh(box(4.4, 0.32, 3.4), mat('#f1dba0', { roughness: 1 }), 30, 0.17, -22));
+      root.add(mesh(cyl(0.3, 0.22, 0.4, 10), mat('#e63b2e'), 29, 0.5, -22.6)); root.add(mesh(sph(0.5), mat('#3fb0ee'), 31.2, 0.7, -21.4)); rect(27.5, 32.5, -24, -20);
+      K.addPerson('warga1', 28.6, -19.6, 2.6); }
+    // balon warna-warni di pintu masuk
+    for (const [bx, bz] of [[-4.2, 30.5], [4.2, 30.5]]) { const g = new THREE.Group(); g.position.set(bx, 0, bz); root.add(g);
+      ['#e63b2e', '#ffd23f', '#3fb0ee', '#ff6f91', '#3cb44b'].forEach((c, i) => { const a = i / 5 * 6.28; const bl = mesh(sph(0.42, 12, 10), mat(c, { roughness: 0.3 }), Math.cos(a) * 0.5, 3.4 + (i % 2) * 0.5, Math.sin(a) * 0.5); bl.scale.y = 1.2; g.add(bl); });
+      g.add(mesh(cyl(0.015, 0.015, 3.2, 4), mat('#ffffff'), 0, 1.6, 0)); circle(bx, bz, 0.3);
+      updaters.push((dt, t) => { g.rotation.z = Math.sin(t * 1.3 + bx) * 0.05; }); }
+    K.addBunting([-26, 18], [-26, -14], 3.4); K.addBunting([26, 18], [26, -14], 3.4); K.addBunting([-11, -36], [11, -36], 3.4);
+    // papan alfabet & bangku
+    H.sign(-8, 14, 'A B C D E\na b c d e', 0.3, '#ff6f91', 2.8, 1.3); H.sign(8, 14, 'BA BI BU BE BO\nba bi bu be bo', -0.3, '#3fb0ee', 3.2, 1.3);
+    for (const [x, z, r] of [[-22, 14, 0.6], [22, 14, -0.6], [-22, -4, 1.4], [22, -4, -1.4], [-8, -34, 0], [8, -34, 0]]) if (isFree(x, z, 1)) H.bench(x, z, r, ['#e63b2e', '#3fb0ee', '#ffd23f'][Math.floor(rand() * 3)]);
+    // pohon, semak berbunga, bunga
+    for (let i = 0; i < 46; i++) { const a = rand() * 6.28, d = 20 + rand() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.hypot(x, z) > 33 && Math.hypot(x, z) < 41) continue; if (isFree(x, z, 2)) K.addRoundTree(x, z, 0.9 + rand() * 0.6); }
+    for (let i = 0; i < 40; i++) { const a = rand() * 6.28, d = 10 + rand() * 40, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 1)) K.addBush(x, z, 0.6 + rand() * 0.5, ['#3b8f35', '#ff8fab', '#5aa845'][Math.floor(rand() * 3)]); }
+    for (const [x, z] of [[-24, 22], [24, 22], [-10, -18], [10, -18], [-26, -34], [26, -34]]) K.addFlowers(x, z, 3, 26, ['#ff5a5f', '#ffd23f', '#ffffff', '#c77dff', '#ff8fab']);
+    K.addGrass(420, 6, 56);
+    // teman bermain & hewan
+    K.walkers([['warga5', -12, 18, -12, -2], ['warga4', 12, -2, 12, 18]]);
+    K.addPet('kelinci', -24, 8, 0.5, { wander: 1 }); K.addPet('kelinci', -22, 11, 2, { wander: 1, color: '#d9b48a' }); K.addPet('kucing', 24, 10, -1, { color: '#f29a3a' });
+    K.addBike(-3, 26, 0.4, '#ff6f91'); K.addBike(20, -30, 1.4, '#3fb0ee');
   },
 
   // ---------------- LEVEL 10: CANDI ----------------

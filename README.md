@@ -21,11 +21,14 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `js/levels.js`: data 10 level × 5 pos, NPC, dialog. Level berikutnya terbuka setelah 3 pos selesai. **Ubah teks dan dialog di sini.**
 - `js/questions.js`: bank soal per mapel dan tingkat, lengkap dengan penjelasan "kenapa" (`why`). **Tambah atau ubah soal di sini.**
 - `js/missions.js`: 19 mini game (kuis, jodohkan, urutkan, belanja di pasar, baca jam, tangkap jawaban, tarik tambang, dll)
+- `js/huruf.js`: Taman Huruf, mini game belajar membaca untuk anak TK (pasangan huruf, suku kata, gabung suku kata, baca kata, susun kalimat) dan Berburu Huruf
 - `js/bank.js`: bank soal untuk level 5-10 dan pos tambahan
 - `js/audio.js`: musik dan efek suara sintetis, narasi suara (speechSynthesis)
 - `js/wardrobe.js`: barang Lemari Gaya (baju, topi, tas), harga, dan hitungan saldo koin. **Ubah harga atau tambah barang di sini.**
 - `js/props.js`: benda-benda latar (tiang listrik, pohon pisang, bambu, warung, motor, kerbau, jukung, dermaga, bazar, dll) dan gunung di kejauhan
 - `vendor/`: Three.js r187
+
+Taman Huruf: pulau di pojok kiri atas peta, selalu terbuka dan tidak memengaruhi progres 10 level. Di profil Kio, setiap level juga punya balon huruf tersembunyi yang disusun menjadi kata (+3 koin). Tombol **Aa** di mini game membaca mengatur huruf besar, huruf kecil, atau keduanya.
 
 Kontrol: tombol E / Enter atau tombol bicara di layar untuk bicara dengan NPC, memberi makan hewan, naik dan turun sepeda.
 

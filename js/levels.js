@@ -6,6 +6,7 @@ export const LEVELS = [
     badge: { name: 'Anak Desa Hebat', color: '#4fae4a', mark: '1' },
     intro: 'Selamat datang di Desa Sukamaju! Ada lima pos dengan bendera bernomor. Ada sepeda di dekat gapura, naiki saja kalau mau berkeliling. Jangan lupa beri makan hewan-hewannya!',
     spawn: [0, 0, 22],
+    hunt: { word: 'SAPI', pic: '🐄' },
     posts: [
       { n: 1, npc: 'tani', pos: [-18, 0, 4], mission: 'panen', title: 'Hitung Hasil Panen', subject: 'Matematika',
         say: ['Halo, anak pintar! Panen tahun ini melimpah sekali.', 'Bantu Bapak menghitung hasil panen, ya. Jawab dengan teliti!'],
@@ -29,6 +30,7 @@ export const LEVELS = [
     badge: { name: 'Penjelajah Hutan', color: '#2e7d4f', mark: '2' },
     intro: 'Hutannya rimbun dan sejuk! Ada lima pos di hutan ini. Hati-hati, sungainya hanya bisa diseberangi lewat jembatan.',
     spawn: [0, 0, 26],
+    hunt: { word: 'RUSA', pic: '🦌' },
     posts: [
       { n: 1, npc: 'ranger', pos: [16, 0, 18], mission: 'ipa', title: 'Kenali Alam', subject: 'IPA',
         say: ['Halo, penjelajah cilik! Aku penjaga hutan ini.', 'Di hutan banyak hewan dan tumbuhan. Seberapa banyak yang kamu tahu?'],
@@ -53,6 +55,7 @@ export const LEVELS = [
     badge: { name: 'Pelaut Cilik', color: '#2e86c1', mark: '3' },
     intro: 'Angin pantai sepoi-sepoi! Temui nelayan, pemandu, kakak pramuka, penyelam dan penjual ikan di sepanjang pantai.',
     spawn: [0, 0, 24],
+    hunt: { word: 'IKAN', pic: '🐟' },
     posts: [
       { n: 1, npc: 'nelayan', pos: [-20, 0, -4], mission: 'sandi', title: 'Pecahkan Kode Sandi', subject: 'Logika & Bahasa',
         say: ['Bapak menemukan pesan rahasia di dalam botol!', 'Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya.'],
@@ -77,6 +80,7 @@ export const LEVELS = [
     badge: { name: 'Pahlawan Kemerdekaan', color: '#e63b2e', mark: '4' },
     intro: 'Dirgahayu Republik Indonesia! Ikuti lima lomba dan kuis seru di lapangan. Setelah semuanya selesai, kita ikut upacara!',
     spawn: [0, 0, 24],
+    hunt: { word: 'BOLA', pic: '⚽' },
     posts: [
       { n: 1, npc: 'panitia', pos: [-18, 0, 8], mission: 'karung', title: 'Balap Karung', subject: 'Lomba 17-an',
         say: ['Ayo ikut lomba balap karung!', 'Tekan LOMPAT saat penanda berada di warna hijau supaya lompatanmu jauh.'],
@@ -100,6 +104,7 @@ export const LEVELS = [
     badge: { name: 'Warga Kota Tertib', color: '#5b6ee1', mark: '5' },
     intro: 'Selamat datang di Kota Kembang! Banyak mobil di jalan, jadi menyeberanglah di zebra cross. Ada lima pos menantimu.',
     spawn: [0, 0, 26],
+    hunt: { word: 'BUS', pic: '🚌' },
     posts: [
       { n: 1, npc: 'polisi', pos: [-18, 0, 6], mission: 'pasang', pairs: 'rambu', title: 'Arti Rambu Lalu Lintas', subject: 'PKn',
         info: 'Pasangkan rambu dengan artinya.',
@@ -125,6 +130,7 @@ export const LEVELS = [
     badge: { name: 'Masinis Cilik', color: '#f08a24', mark: '6' },
     intro: 'Tut tut! Ini Stasiun Kota Baru. Tunggu kereta di belakang garis kuning, ya. Ada lima pos di stasiun ini.',
     spawn: [0, 0, 26],
+    hunt: { word: 'KERETA', pic: '🚆' },
     posts: [
       { n: 1, npc: 'masinis', pos: [-14, 0, -8.5], mission: 'jam', title: 'Jadwal Kereta', subject: 'Matematika',
         say: ['Halo, Bapak masinis kereta api!', 'Kereta harus berangkat tepat waktu. Bantu Bapak membaca jam, ya.'],
@@ -148,6 +154,7 @@ export const LEVELS = [
     badge: { name: 'Pembeli Cerdas', color: '#d6a21e', mark: '7' },
     intro: 'Ramai sekali Pasar Rakyat hari ini! Ada lima pedagang yang butuh bantuanmu.',
     spawn: [0, 0, 26],
+    hunt: { word: 'SAYUR', pic: '🥬' },
     posts: [
       { n: 1, npc: 'busayur', pos: [-18, 0, 6], mission: 'belanja', title: 'Belanja Uang Pas', subject: 'Matematika',
         say: ['Ayo, Nak, sayurnya segar-segar!', 'Kalau mau belanja, bayar dengan uang pas, ya.'],
@@ -173,6 +180,7 @@ export const LEVELS = [
     badge: { name: 'Sahabat Satwa', color: '#7a9a2e', mark: '8' },
     intro: 'Selamat datang di Kebun Binatang Nusantara! Kamu boleh memberi makan gajah, jerapah, kambing dan kelinci. Ada lima pos di sini.',
     spawn: [0, 0, 26],
+    hunt: { word: 'GAJAH', pic: '🐘' },
     posts: [
       { n: 1, npc: 'pawang', pos: [-18, 0, 8], mission: 'pasang', pairs: 'makanan', title: 'Waktunya Makan!', subject: 'IPA',
         info: 'Pasangkan hewan dengan makanannya.',
@@ -198,6 +206,7 @@ export const LEVELS = [
     badge: { name: 'Pramuka Teladan', color: '#5a8f5a', mark: '9' },
     intro: 'Udara pegunungan sejuk sekali! Selamat datang di bumi perkemahan dan kebun teh. Ada lima pos menantimu.',
     spawn: [0, 0, 26],
+    hunt: { word: 'TENDA', pic: '⛺' },
     posts: [
       { n: 1, npc: 'pembina', pos: [-18, 0, 6], mission: 'kuis', bank: 'pramuka', title: 'Kuis Kepramukaan', subject: 'PKn',
         say: ['Salam Pramuka! Kakak pembina perkemahan ini.', 'Apa kamu siap menjawab kuis tentang pramuka?'],
@@ -222,6 +231,7 @@ export const LEVELS = [
     badge: { name: 'Penjaga Warisan Budaya', color: '#8a5a3c', mark: '10' },
     intro: 'Inilah level terakhir: kompleks candi peninggalan nenek moyang kita! Selesaikan lima pos untuk menjadi Penjelajah Nusantara.',
     spawn: [0, 0, 26],
+    hunt: { word: 'RAJA', pic: '👑' },
     posts: [
       { n: 1, npc: 'jurukunci', pos: [-18, 0, 8], mission: 'puzzle', title: 'Puzzle Rumah Adat', subject: 'Budaya',
         say: ['Selamat datang, cucuku. Mbah menjaga candi ini sejak muda.', 'Mbah punya gambar rumah adat yang teracak. Bisakah kamu menyusunnya?'],
@@ -242,3 +252,28 @@ export const LEVELS = [
     ],
   },
 ];
+
+// Pulau Taman Huruf: side quest belajar membaca (selalu terbuka, tidak memengaruhi progres 10 level)
+export const TAMAN = {
+  id: 11, side: true, name: 'Taman Huruf', short: 'Taman Huruf', theme: 'taman', music: 'taman', color: '#ff8fab',
+  badge: { name: 'Pintar Membaca', color: '#ff6f91', mark: 'Aa' },
+  intro: 'Selamat datang di Taman Huruf! Di sini kita belajar membaca sambil bermain. Datangi lima teman yang membawa bendera, ya!',
+  spawn: [0, 0, 24],
+  posts: [
+    { n: 1, npc: 'butk', pos: [-16, 0, 8], mission: 'hpasang', title: 'Pasangan Huruf', subject: 'Membaca',
+      say: ['Halo, Kio! Bu Guru punya huruf besar dan huruf kecil.', 'Setiap huruf besar punya pasangan huruf kecil. Ayo cari pasangannya!'],
+      win: 'Pintar! Kamu sudah kenal huruf besar dan huruf kecil.' },
+    { n: 2, npc: 'kakrani', pos: [16, 0, 8], mission: 'hsuku', title: 'Dengar Suku Kata', subject: 'Membaca',
+      say: ['Hai! Kakak suka bercerita.', 'Dengarkan suara Kakak baik-baik, lalu ketuk tulisan yang bunyinya sama.'],
+      win: 'Hebat! Telingamu tajam sekali.' },
+    { n: 3, npc: 'pakudin', pos: [-16, 0, -12], mission: 'hgabung', title: 'Gabung Suku Kata', subject: 'Membaca',
+      say: ['Halo! Bapak menjaga taman ini.', 'Ada potongan kata yang terpisah. Gabungkan supaya jadi kata yang cocok dengan gambarnya.'],
+      win: 'Wah, kamu pandai menyambung kata!' },
+    { n: 4, npc: 'kakbima', pos: [16, 0, -12], mission: 'hbaca', title: 'Baca dan Pilih Gambar', subject: 'Membaca',
+      say: ['Simsalabim! Kakak pesulap kata.', 'Baca tulisan yang muncul, lalu ketuk gambar yang cocok. Kalau bingung, tekan tombol bantu baca.'],
+      win: 'Ajaib! Kamu sudah bisa membaca sendiri.' },
+    { n: 5, npc: 'nenekani', pos: [0, 0, -26], mission: 'hkalimat', title: 'Susun Kalimat', subject: 'Membaca',
+      say: ['Cucuku yang pintar, Nenek punya kalimat yang berantakan.', 'Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar.'],
+      win: 'Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat!' },
+  ],
+};

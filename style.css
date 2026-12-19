@@ -262,3 +262,35 @@ body.touch #joy,body.touch .jump{display:block}
 .node .lbl{font-size:14px;white-space:nowrap}
 @media (max-width:600px){.node{width:92px}.node .disc{width:54px;height:54px;font-size:22px;border-width:4px}.node .lbl{font-size:12px;padding:1px 6px}.node .chip{font-size:12px}}
 @media (max-height:480px){.map-board{min-height:560px}}
+
+/* ---------- Taman Huruf (membaca untuk TK) ---------- */
+.node.side .disc{background:linear-gradient(135deg,#ff6f91,#ffd23f)!important;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px}
+.hbar{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px}
+.hcase{min-width:64px;height:44px;border-radius:14px;border:3px solid #cfdbe5;background:#fff;font:800 22px "Baloo 2",sans-serif;color:#17324d;box-shadow:0 4px 0 #cfdbe5;cursor:pointer}
+.hbody{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.hcard{background:#fff;border:4px solid #ffd23f;border-radius:22px;padding:6px 26px;box-shadow:0 6px 0 #e0b040;color:#17324d}
+.hbig{font:800 clamp(64px,16vw,110px)/1.1 "Baloo 2",sans-serif}
+.hbig.word{font-size:clamp(48px,12vw,88px);letter-spacing:2px}
+.hcard.hear{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:700 18px "Baloo 2",sans-serif;padding:10px 26px}
+.hcard.hear svg{width:64px;height:64px;color:#3fb0ee}
+.hpic{font-size:clamp(70px,18vw,120px);line-height:1.1}
+.hrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.htile{min-width:84px;min-height:84px;padding:6px 14px;border-radius:20px;border:4px solid #3fb0ee;background:#fff;color:#17324d;font:800 clamp(34px,8vw,54px)/1 "Baloo 2",sans-serif;box-shadow:0 6px 0 #2a8cc4;cursor:pointer;touch-action:manipulation;transition:transform .1s}
+.htile:active{transform:translateY(3px);box-shadow:0 3px 0 #2a8cc4}
+.htile.wide{min-width:110px}
+.htile.pic{font-size:clamp(48px,12vw,72px);min-width:104px;min-height:104px;border-color:#ffd23f;box-shadow:0 6px 0 #e0b040}
+.htile.hok{background:#3cb44b;border-color:#2a8a36;color:#fff;box-shadow:0 6px 0 #1f6b2a}
+.htile.used{opacity:.25;pointer-events:none}
+.htile.hhint{animation:hpulse .8s infinite}
+.htile.hwrong{animation:hshake .45s}
+@keyframes hshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1);border-color:#ffd23f}}
+.hslots,.hsent{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hslot{min-width:96px;min-height:80px;border:4px dashed #9db4c7;border-radius:18px;display:flex;align-items:center;justify-content:center;font:800 clamp(34px,8vw,54px)/1 "Baloo 2",sans-serif;color:#17324d;background:rgba(255,255,255,.6)}
+.hslot.sm{min-width:64px}
+.hslot.w{min-width:90px;min-height:64px;font-size:clamp(26px,6vw,40px);padding:0 10px}
+.hslot.on{border-style:solid;border-color:#3cb44b;background:#eaffea}
+.hdone .hslot{animation:hpulse .6s 2}
+.hhelp{font-size:18px}
+.hword{font:800 34px "Baloo 2",sans-serif;color:#17324d;margin:4px 0}
+#modal .hpic{text-align:center}
