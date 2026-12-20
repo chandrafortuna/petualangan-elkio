@@ -91,7 +91,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 
 | Batch | Voice | Gaya | Prioritas | Jumlah | Status |
 |---|---|---|---|---|---|
-| N01 | Leda (Narator) | narator | P1 | 20 | belum |
+| N01 | Leda (Narator) | narator | P1 | 20 | 1/20 |
 | G01 | Sulafat (Bu Guru) | tokoh | P1 | 6 | belum |
 | G02 | Sulafat (Bu Guru) | tk | P1 | 20 | belum |
 | G03 | Sulafat (Bu Guru) | tk | P1 | 6 | belum |
@@ -153,7 +153,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### N01 (voice: Leda, gaya: narator)
 
 1. Dirgahayu Republik Indonesia! Kita merayakan tujuh belasan di atas kapal pesiar. Ikuti lima lomba dan kuis seru di dek kapal, lalu main di kolam dan taman bermainnya. Setelah semuanya selesai, kita ikut upacara!  
-   <sub>intro-L4</sub>
+   <sub>intro-L4 ✅</sub>
 2. Hore! Level Hutan & Sungai Lestari sudah terbuka. Kamu boleh lanjut, atau selesaikan pos lain di sini dulu.  
    <sub>buka-L2</sub>
 3. Hore! Level Pantai Nusa Indah sudah terbuka. Kamu boleh lanjut, atau selesaikan pos lain di sini dulu.  

@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **50 dari 1029 kalimat**.
+Sudah bersuara: **51 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -98,7 +98,7 @@ Gaya: **Narator** (`narator`)
 | `intro-L1` | Selamat datang di Desa Sukamaju! Ada lima pos dengan bendera bernomor. Ada sepeda di dekat gapura, naiki saja kalau mau berkeliling. Jangan lupa beri makan hewan-hewannya! | Leda | ✅ |
 | `intro-L2` | Hutannya rimbun dan sejuk! Ada lima pos di hutan ini. Hati-hati, sungainya hanya bisa diseberangi lewat jembatan. | Leda | ✅ |
 | `intro-L3` | Angin pantai sepoi-sepoi! Temui nelayan, pemandu, kakak pramuka, penyelam dan penjual ikan di sepanjang pantai. | Leda | ✅ |
-| `intro-L4` | Dirgahayu Republik Indonesia! Kita merayakan tujuh belasan di atas kapal pesiar. Ikuti lima lomba dan kuis seru di dek kapal, lalu main di kolam dan taman bermainnya. Setelah semuanya selesai, kita ikut upacara! | Leda |  |
+| `intro-L4` | Dirgahayu Republik Indonesia! Kita merayakan tujuh belasan di atas kapal pesiar. Ikuti lima lomba dan kuis seru di dek kapal, lalu main di kolam dan taman bermainnya. Setelah semuanya selesai, kita ikut upacara! | Leda | ✅ |
 | `intro-L5` | Selamat datang di Kota Kembang! Banyak mobil di jalan, jadi menyeberanglah di zebra cross. Ada lima pos menantimu. | Leda | ✅ |
 | `intro-L6` | Tut tut! Ini Stasiun Kota Baru. Tunggu kereta di belakang garis kuning, ya. Ada lima pos di stasiun ini. | Leda | ✅ |
 | `intro-L7` | Ramai sekali Pasar Rakyat hari ini! Ada lima pedagang yang butuh bantuanmu. | Leda | ✅ |

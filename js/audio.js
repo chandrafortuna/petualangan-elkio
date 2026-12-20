@@ -1,5 +1,5 @@
 // Musik latar & efek suara sintetis (Web Audio) + narasi suara (file suara bila ada, selain itu speechSynthesis)
-import { VO } from './vo.js?v=202612201620';
+import { VO } from './vo.js?v=202612201624';
 let ctx = null, master = null, musicGain = null, sfxGain = null;
 let musicOn = true, voiceOn = true;
 let seqTimer = null, song = null, step = 0, nextTime = 0;
