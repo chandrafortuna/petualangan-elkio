@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **30 dari 1029 kalimat**.
+Sudah bersuara: **50 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -145,38 +145,38 @@ Gaya: **Tokoh** (`tokoh`)
 | `L2-P5-win` | Hebat! Kamu sahabat bumi sejati. | Puck | ✅ |
 | `L3-P1-1` | Bapak menemukan pesan rahasia di dalam botol! | Puck | ✅ |
 | `L3-P1-2` | Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya. | Puck | ✅ |
-| `L3-P1-win` | Pesannya terbaca! Kamu detektif yang hebat. | Puck |  |
+| `L3-P1-win` | Pesannya terbaca! Kamu detektif yang hebat. | Puck | ✅ |
 | `L3-P2-1` | Selamat datang di Pondok Sejarah Pantai! | Aoede |  |
 | `L3-P2-2` | Cocokkan kartu nama pahlawan dengan jasanya. Ingat-ingat letak kartunya! | Aoede |  |
 | `L3-P2-win` | Kamu kenal para pahlawan kita. Hebat! | Aoede |  |
-| `L3-P3-1` | Salam Pramuka! Siap untuk kuis kebangsaan? | Puck |  |
-| `L3-P3-2` | Jawab pertanyaan tentang Pancasila dan provinsi di Indonesia. | Puck |  |
-| `L3-P3-win` | Salam Pramuka! Kamu warga negara yang cerdas. | Puck |  |
-| `L3-P4-1` | Aku baru saja menyelam di terumbu karang! | Puck |  |
-| `L3-P4-2` | Di bawah laut ada banyak keajaiban. Coba jawab kuisku! | Puck |  |
-| `L3-P4-win` | Keren! Kamu tahu banyak tentang laut. | Puck |  |
+| `L3-P3-1` | Salam Pramuka! Siap untuk kuis kebangsaan? | Puck | ✅ |
+| `L3-P3-2` | Jawab pertanyaan tentang Pancasila dan provinsi di Indonesia. | Puck | ✅ |
+| `L3-P3-win` | Salam Pramuka! Kamu warga negara yang cerdas. | Puck | ✅ |
+| `L3-P4-1` | Aku baru saja menyelam di terumbu karang! | Puck | ✅ |
+| `L3-P4-2` | Di bawah laut ada banyak keajaiban. Coba jawab kuisku! | Puck | ✅ |
+| `L3-P4-win` | Keren! Kamu tahu banyak tentang laut. | Puck | ✅ |
 | `L3-P5-1` | Ikan-ikan Ibu melompat dari keranjang! | Aoede |  |
 | `L3-P5-2` | Tangkap ikan yang membawa jawaban benar, ya. | Aoede |  |
 | `L3-P5-win` | Terima kasih! Ikannya kembali semua. | Aoede |  |
-| `L4-P1-1` | Ayo ikut lomba balap karung! | Puck |  |
-| `L4-P1-2` | Tekan LOMPAT saat penanda berada di warna hijau supaya lompatanmu jauh. | Puck |  |
-| `L4-P1-win` | Juara! Lompatanmu mantap sekali! | Puck |  |
+| `L4-P1-1` | Ayo ikut lomba balap karung! | Puck | ✅ |
+| `L4-P1-2` | Tekan LOMPAT saat penanda berada di warna hijau supaya lompatanmu jauh. | Puck | ✅ |
+| `L4-P1-win` | Juara! Lompatanmu mantap sekali! | Puck | ✅ |
 | `L4-P2-1` | Ada dua lomba sekaligus: makan kerupuk dan bawa kelereng! | Aoede |  |
 | `L4-P2-2` | Gigit kerupuknya saat tepat di depan mulut. Lalu jaga kelereng supaya tidak jatuh dari sendok. | Aoede |  |
 | `L4-P2-win` | Wah, cepat dan seimbang. Kamu hebat! | Aoede |  |
-| `L4-P3-1` | Ini lomba puncak: panjat pinang! | Puck |  |
-| `L4-P3-2` | Setiap jawaban benar tentang kemerdekaan membuatmu naik lebih tinggi. Ambil hadiahnya di puncak! | Puck |  |
-| `L4-P3-win` | Kamu sampai di puncak! Merdeka! | Puck |  |
+| `L4-P3-1` | Ini lomba puncak: panjat pinang! | Puck | ✅ |
+| `L4-P3-2` | Setiap jawaban benar tentang kemerdekaan membuatmu naik lebih tinggi. Ambil hadiahnya di puncak! | Puck | ✅ |
+| `L4-P3-win` | Kamu sampai di puncak! Merdeka! | Puck | ✅ |
 | `L4-P4-1` | Halo! Aku pelatih paduan suara untuk upacara. | Aoede |  |
 | `L4-P4-2` | Apa kamu hafal lagu nasional dan lambang negara kita? | Aoede |  |
 | `L4-P4-win` | Suaramu pasti merdu. Kamu hafal semuanya! | Aoede |  |
-| `L4-P5-1` | Lomba tarik tambang, ayo bergabung dengan tim kita! | Puck |  |
-| `L4-P5-2` | Setiap jawaban benar membuat tim kita menarik tali lebih kuat. | Puck |  |
-| `L4-P5-win` | Tim kita menang! Kompak sekali! | Puck |  |
-| `L5-P1-1` | Selamat siang! Pak Polisi bertugas menjaga lalu lintas. | Puck |  |
-| `L5-P1-2` | Ayo kenali arti rambu-rambu di jalan supaya kita selalu aman. | Puck |  |
-| `L5-P1-win` | Bagus! Kamu pengguna jalan yang tertib. | Puck |  |
-| `L5-P2-1` | Halo! Aku mengantar surat ke seluruh kota. | Puck |  |
+| `L4-P5-1` | Lomba tarik tambang, ayo bergabung dengan tim kita! | Puck | ✅ |
+| `L4-P5-2` | Setiap jawaban benar membuat tim kita menarik tali lebih kuat. | Puck | ✅ |
+| `L4-P5-win` | Tim kita menang! Kompak sekali! | Puck | ✅ |
+| `L5-P1-1` | Selamat siang! Pak Polisi bertugas menjaga lalu lintas. | Puck | ✅ |
+| `L5-P1-2` | Ayo kenali arti rambu-rambu di jalan supaya kita selalu aman. | Puck | ✅ |
+| `L5-P1-win` | Bagus! Kamu pengguna jalan yang tertib. | Puck | ✅ |
+| `L5-P2-1` | Halo! Aku mengantar surat ke seluruh kota. | Puck | ✅ |
 | `L5-P2-2` | Di kota ada banyak pekerjaan dan tempat umum. Kamu tahu apa saja? | Puck |  |
 | `L5-P2-win` | Pintar! Suratmu akan Bapak antar dengan cepat. | Puck |  |
 | `L5-P3-1` | Menyeberang jalan dan bersepeda ada aturannya, lho. | Aoede |  |

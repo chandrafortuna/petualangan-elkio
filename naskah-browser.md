@@ -114,7 +114,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | G20 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
 | G21 | Sulafat (Bu Guru) | huruf | P1 | 6 | belum |
 | L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
-| L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
+| L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L05 | Puck (Tokoh laki-laki) | tokoh | P1 | 9 | belum |
@@ -1058,45 +1058,45 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### L02 (voice: Puck, gaya: tokoh)
 
 1. Pesannya terbaca! Kamu detektif yang hebat.  
-   <sub>L3-P1-win</sub>
+   <sub>L3-P1-win ✅</sub>
 2. Salam Pramuka! Siap untuk kuis kebangsaan?  
-   <sub>L3-P3-1</sub>
+   <sub>L3-P3-1 ✅</sub>
 3. Jawab pertanyaan tentang Pancasila dan provinsi di Indonesia.  
-   <sub>L3-P3-2</sub>
+   <sub>L3-P3-2 ✅</sub>
 4. Salam Pramuka! Kamu warga negara yang cerdas.  
-   <sub>L3-P3-win</sub>
+   <sub>L3-P3-win ✅</sub>
 5. Aku baru saja menyelam di terumbu karang!  
-   <sub>L3-P4-1</sub>
+   <sub>L3-P4-1 ✅</sub>
 6. Di bawah laut ada banyak keajaiban. Coba jawab kuisku!  
-   <sub>L3-P4-2</sub>
+   <sub>L3-P4-2 ✅</sub>
 7. Keren! Kamu tahu banyak tentang laut.  
-   <sub>L3-P4-win</sub>
+   <sub>L3-P4-win ✅</sub>
 8. Ayo ikut lomba balap karung!  
-   <sub>L4-P1-1</sub>
+   <sub>L4-P1-1 ✅</sub>
 9. Tekan LOMPAT saat penanda berada di warna hijau supaya lompatanmu jauh.  
-   <sub>L4-P1-2</sub>
+   <sub>L4-P1-2 ✅</sub>
 10. Juara! Lompatanmu mantap sekali!  
-   <sub>L4-P1-win</sub>
+   <sub>L4-P1-win ✅</sub>
 11. Ini lomba puncak: panjat pinang!  
-   <sub>L4-P3-1</sub>
+   <sub>L4-P3-1 ✅</sub>
 12. Setiap jawaban benar tentang kemerdekaan membuatmu naik lebih tinggi. Ambil hadiahnya di puncak!  
-   <sub>L4-P3-2</sub>
+   <sub>L4-P3-2 ✅</sub>
 13. Kamu sampai di puncak! Merdeka!  
-   <sub>L4-P3-win</sub>
+   <sub>L4-P3-win ✅</sub>
 14. Lomba tarik tambang, ayo bergabung dengan tim kita!  
-   <sub>L4-P5-1</sub>
+   <sub>L4-P5-1 ✅</sub>
 15. Setiap jawaban benar membuat tim kita menarik tali lebih kuat.  
-   <sub>L4-P5-2</sub>
+   <sub>L4-P5-2 ✅</sub>
 16. Tim kita menang! Kompak sekali!  
-   <sub>L4-P5-win</sub>
+   <sub>L4-P5-win ✅</sub>
 17. Selamat siang! Pak Polisi bertugas menjaga lalu lintas.  
-   <sub>L5-P1-1</sub>
+   <sub>L5-P1-1 ✅</sub>
 18. Ayo kenali arti rambu-rambu di jalan supaya kita selalu aman.  
-   <sub>L5-P1-2</sub>
+   <sub>L5-P1-2 ✅</sub>
 19. Bagus! Kamu pengguna jalan yang tertib.  
-   <sub>L5-P1-win</sub>
+   <sub>L5-P1-win ✅</sub>
 20. Halo! Aku mengantar surat ke seluruh kota.  
-   <sub>L5-P2-1</sub>
+   <sub>L5-P2-1 ✅</sub>
 
 ### L03 (voice: Puck, gaya: tokoh)
 
