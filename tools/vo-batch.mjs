@@ -20,10 +20,11 @@ for (const k of Object.keys(batches)) { const m = k.match(/^([NGLP])(\d+)$/); if
 const pending = {};
 for (const g of groups) for (const [id, , v = 'narator'] of g.rows) {
   if (inBatch.has(id) || have.has(id)) continue;
-  const k = v + '|' + g.style; (pending[k] ||= []).push(id);
+  const k = g.prio + '|' + v + '|' + g.style; (pending[k] ||= []).push(id);
 }
-for (const [k, ids] of Object.entries(pending)) {
-  const P = VOICE[k.split('|')[0]][0];
+// prioritas tinggi dapat nomor batch lebih dulu; prioritas berbeda tidak dicampur dalam satu batch
+for (const [k, ids] of Object.entries(pending).sort((a, b) => a[0].split('|')[0] - b[0].split('|')[0])) {
+  const P = VOICE[k.split('|')[1]][0];
   for (let i = 0; i < ids.length; i += SIZE) { cnt[P] = (cnt[P] || 0) + 1; batches[P + String(cnt[P]).padStart(2, '0')] = ids.slice(i, i + SIZE); }
 }
 // batch lama yang memuat kalimat yang sudah dihapus/diganti teksnya: buang ID yang tidak ada lagi

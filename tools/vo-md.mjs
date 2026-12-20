@@ -55,9 +55,10 @@ Perintah ini memotong diam di awal dan akhir, menyamakan volume, mengubah ke mp3
 
 ## 5. Urutan kerja yang disarankan
 
-1. **Prioritas 1** (${stat(1)}): pembuka level, dialog tokoh, dan seluruh Taman Huruf. Ini yang paling sering didengar, dan paling penting untuk Kio.
+1. **Prioritas 1** (${stat(1)}): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
 2. **Prioritas 2** (${stat(2)}): narasi sistem, instruksi mini game, dan umpan balik.
 3. **Prioritas 3** (${stat(3)}): pertanyaan soal.
+4. **Prioritas 4** (${stat(4)}): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
 
 Jawaban pilihan ganda, angka acak, harga, dan jam tidak dibuat suaranya. Bagian itu tetap dibacakan suara HP.
 
@@ -76,7 +77,7 @@ Jangan mengubah teks. Berhenti dan tanya saya kalau halaman meminta login, pemba
 Catatan: langkah 4 (mengganti nama file unduhan) sering tidak bisa dilakukan otomatis dari browser. Periksa dulu dengan 3–5 baris sebelum menjalankan semuanya.
 
 `;
-for (const p of [1, 2, 3]) {
+for (const p of [1, 2, 3, 4]) {
   md += `## Prioritas ${p}\n\n`;
   for (const g of groups.filter(x => x.prio === p)) {
     md += `### ${g.t}\n\nGaya: **${NAMA_STYLE[g.style]}** (\`${g.style}\`)\n\n| ID | Teks | Suara | |\n|---|---|---|---|\n`;

@@ -9,7 +9,7 @@ Ada **4 pengisi suara**. Setiap batch hanya memakai satu suara dan satu gaya:
 | L01, L02, … | Tokoh laki-laki | **Puck** | Pak, Kakek, Mbah, Kak (laki-laki) |
 | P01, P02, … | Tokoh perempuan | **Aoede** | Bu, Nenek, Kak (perempuan) selain Bu Guru |
 
-Total **56 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
+Total **59 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
 Urutan yang disarankan ada di tabel "Ringkasan batch": mulai dari prioritas 1.
 
 ## Cara pakai (untuk Papap)
@@ -92,36 +92,16 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | Batch | Voice | Gaya | Prioritas | Jumlah | Status |
 |---|---|---|---|---|---|
 | N01 | Leda (Narator) | narator | P1 | 20 | 1/20 |
-| G01 | Sulafat (Bu Guru) | tokoh | P1 | 6 | belum |
-| G02 | Sulafat (Bu Guru) | tk | P1 | 20 | belum |
-| G03 | Sulafat (Bu Guru) | tk | P1 | 6 | belum |
-| G04 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G05 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G06 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G07 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G08 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G09 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G10 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G11 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G12 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G13 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G14 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G15 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G16 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G17 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G18 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G19 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G20 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
-| G21 | Sulafat (Bu Guru) | huruf | P1 | 6 | belum |
+| G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | belum |
 | L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
-| L05 | Puck (Tokoh laki-laki) | tokoh | P1 | 9 | belum |
+| L05 | Puck (Tokoh laki-laki) | tokoh | P1 | 3 | belum |
 | P01 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
 | P02 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
 | P03 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
-| P04 | Aoede (Tokoh perempuan) | tokoh | P1 | 9 | belum |
+| P04 | Aoede (Tokoh perempuan) | tokoh | P1 | 3 | belum |
 | N02 | Leda (Narator) | narator | P2 | 20 | belum |
 | N03 | Leda (Narator) | narator | P2 | 8 | belum |
 | N04 | Leda (Narator) | instruksi | P2 | 20 | belum |
@@ -147,6 +127,29 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | N24 | Leda (Narator) | soal | P3 | 20 | belum |
 | N25 | Leda (Narator) | soal | P3 | 20 | belum |
 | N26 | Leda (Narator) | soal | P3 | 12 | belum |
+| G02 | Sulafat (Bu Guru) | tokoh | P4 | 3 | belum |
+| G03 | Sulafat (Bu Guru) | tk | P4 | 20 | belum |
+| G04 | Sulafat (Bu Guru) | tk | P4 | 6 | belum |
+| G05 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G06 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G07 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G08 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G09 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G10 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G11 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G12 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G13 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G14 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G15 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G16 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G17 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G18 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G19 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G20 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G21 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
+| G22 | Sulafat (Bu Guru) | huruf | P4 | 6 | belum |
+| L06 | Puck (Tokoh laki-laki) | tokoh | P4 | 6 | belum |
+| P05 | Aoede (Tokoh perempuan) | tokoh | P4 | 6 | belum |
 
 ## Daftar kalimat per batch
 
@@ -201,816 +204,6 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>L1-P2-2</sub>
 3. Hebat! Kamu pandai berbahasa Indonesia.  
    <sub>L1-P2-win</sub>
-4. Halo, Kio! Bu Guru punya huruf besar dan huruf kecil.  
-   <sub>T-P1-1</sub>
-5. Setiap huruf besar punya pasangan huruf kecil. Ayo cari pasangannya!  
-   <sub>T-P1-2</sub>
-6. Pintar! Kamu sudah kenal huruf besar dan huruf kecil.  
-   <sub>T-P1-win</sub>
-
-### G02 (voice: Sulafat, gaya: tk)
-
-1. Baca katanya, lalu ketuk gambar yang cocok.  
-   <sub>tk-baca-katanya-lalu-ketuk-gamb</sub>
-2. Lihat gambarnya.  
-   <sub>tk-lihat-gambarnya</sub>
-3. Susun kata-katanya menjadi kalimat, mulai dari kata pertama.  
-   <sub>tk-susun-kata-katanya-menjadi-k</sub>
-4. Ayo susun kalimat berikutnya!  
-   <sub>tk-ayo-susun-kalimat-berikutnya</sub>
-5. Ketuk tulisan yang bunyinya  
-   <sub>tk-ketuk-tulisan-yang-bunyinya</sub>
-6. Kamu menemukan semua balon huruf!  
-   <sub>tk-kamu-menemukan-semua-balon-h</sub>
-7. Ada balon huruf tersembunyi di sini!  
-   <sub>tk-ada-balon-huruf-tersembunyi-</sub>
-8. Kumpulkan semuanya, lalu susun menjadi kata.  
-   <sub>tk-kumpulkan-semuanya-lalu-susu</sub>
-9. Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!  
-   <sub>tk-hebat-kamu-sudah-menyelesaik</sub>
-10. Huruf besar dan kecil  
-   <sub>tk-huruf-besar-dan-kecil</sub>
-11. Huruf besar saja  
-   <sub>tk-huruf-besar-saja</sub>
-12. Huruf kecil saja  
-   <sub>tk-huruf-kecil-saja</sub>
-13. Coba lagi, yuk!  
-   <sub>puji-coba-lagi-yuk</sub>
-14. Hampir!  
-   <sub>puji-hampir</sub>
-15. Coba lagi, ya.  
-   <sub>puji-coba-lagi-ya</sub>
-16. Belum, ayo coba yang lain.  
-   <sub>puji-belum-ayo-coba-yang-lain</sub>
-17. Pintar!  
-   <sub>puji-pintar</sub>
-18. Hebat!  
-   <sub>puji-hebat</sub>
-19. Betul!  
-   <sub>puji-betul</sub>
-20. Keren!  
-   <sub>puji-keren</sub>
-
-### G03 (voice: Sulafat, gaya: tk)
-
-1. Bagus sekali!  
-   <sub>puji-bagus-sekali</sub>
-2. Masih ada 1 balon lagi.  
-   <sub>tk-masih-1</sub>
-3. Masih ada 2 balon lagi.  
-   <sub>tk-masih-2</sub>
-4. Masih ada 3 balon lagi.  
-   <sub>tk-masih-3</sub>
-5. Masih ada 4 balon lagi.  
-   <sub>tk-masih-4</sub>
-6. Masih ada 5 balon lagi.  
-   <sub>tk-masih-5</sub>
-
-### G04 (voice: Sulafat, gaya: huruf)
-
-1. Huruf a!  
-   <sub>huruf-a</sub>
-2. Huruf be!  
-   <sub>huruf-b</sub>
-3. Huruf ce!  
-   <sub>huruf-c</sub>
-4. Huruf de!  
-   <sub>huruf-d</sub>
-5. Huruf e!  
-   <sub>huruf-e</sub>
-6. Huruf ef!  
-   <sub>huruf-f</sub>
-7. Huruf ge!  
-   <sub>huruf-g</sub>
-8. Huruf ha!  
-   <sub>huruf-h</sub>
-9. Huruf i!  
-   <sub>huruf-i</sub>
-10. Huruf je!  
-   <sub>huruf-j</sub>
-11. Huruf ka!  
-   <sub>huruf-k</sub>
-12. Huruf el!  
-   <sub>huruf-l</sub>
-13. Huruf em!  
-   <sub>huruf-m</sub>
-14. Huruf en!  
-   <sub>huruf-n</sub>
-15. Huruf o!  
-   <sub>huruf-o</sub>
-16. Huruf pe!  
-   <sub>huruf-p</sub>
-17. Huruf ki!  
-   <sub>huruf-q</sub>
-18. Huruf er!  
-   <sub>huruf-r</sub>
-19. Huruf es!  
-   <sub>huruf-s</sub>
-20. Huruf te!  
-   <sub>huruf-t</sub>
-
-### G05 (voice: Sulafat, gaya: huruf)
-
-1. Huruf u!  
-   <sub>huruf-u</sub>
-2. Huruf ve!  
-   <sub>huruf-v</sub>
-3. Huruf we!  
-   <sub>huruf-w</sub>
-4. Huruf eks!  
-   <sub>huruf-x</sub>
-5. Huruf ye!  
-   <sub>huruf-y</sub>
-6. Huruf zet!  
-   <sub>huruf-z</sub>
-7. a  
-   <sub>nama-a</sub>
-8. be  
-   <sub>nama-b</sub>
-9. ce  
-   <sub>nama-c</sub>
-10. de  
-   <sub>nama-d</sub>
-11. e  
-   <sub>nama-e</sub>
-12. ef  
-   <sub>nama-f</sub>
-13. ge  
-   <sub>nama-g</sub>
-14. ha  
-   <sub>nama-h</sub>
-15. i  
-   <sub>nama-i</sub>
-16. je  
-   <sub>nama-j</sub>
-17. ka  
-   <sub>nama-k</sub>
-18. el  
-   <sub>nama-l</sub>
-19. em  
-   <sub>nama-m</sub>
-20. en  
-   <sub>nama-n</sub>
-
-### G06 (voice: Sulafat, gaya: huruf)
-
-1. o  
-   <sub>nama-o</sub>
-2. pe  
-   <sub>nama-p</sub>
-3. ki  
-   <sub>nama-q</sub>
-4. er  
-   <sub>nama-r</sub>
-5. es  
-   <sub>nama-s</sub>
-6. te  
-   <sub>nama-t</sub>
-7. u  
-   <sub>nama-u</sub>
-8. ve  
-   <sub>nama-v</sub>
-9. we  
-   <sub>nama-w</sub>
-10. eks  
-   <sub>nama-x</sub>
-11. ye  
-   <sub>nama-y</sub>
-12. zet  
-   <sub>nama-z</sub>
-13. Ini huruf a besar.  
-   <sub>pasang-a-besar</sub>
-14. Mana huruf a kecil?  
-   <sub>tanya-a-kecil</sub>
-15. Ini huruf a kecil.  
-   <sub>pasang-a-kecil</sub>
-16. Mana huruf a besar?  
-   <sub>tanya-a-besar</sub>
-17. Ini huruf be besar.  
-   <sub>pasang-b-besar</sub>
-18. Mana huruf be kecil?  
-   <sub>tanya-b-kecil</sub>
-19. Ini huruf be kecil.  
-   <sub>pasang-b-kecil</sub>
-20. Mana huruf be besar?  
-   <sub>tanya-b-besar</sub>
-
-### G07 (voice: Sulafat, gaya: huruf)
-
-1. Ini huruf ce besar.  
-   <sub>pasang-c-besar</sub>
-2. Mana huruf ce kecil?  
-   <sub>tanya-c-kecil</sub>
-3. Ini huruf ce kecil.  
-   <sub>pasang-c-kecil</sub>
-4. Mana huruf ce besar?  
-   <sub>tanya-c-besar</sub>
-5. Ini huruf de besar.  
-   <sub>pasang-d-besar</sub>
-6. Mana huruf de kecil?  
-   <sub>tanya-d-kecil</sub>
-7. Ini huruf de kecil.  
-   <sub>pasang-d-kecil</sub>
-8. Mana huruf de besar?  
-   <sub>tanya-d-besar</sub>
-9. Ini huruf e besar.  
-   <sub>pasang-e-besar</sub>
-10. Mana huruf e kecil?  
-   <sub>tanya-e-kecil</sub>
-11. Ini huruf e kecil.  
-   <sub>pasang-e-kecil</sub>
-12. Mana huruf e besar?  
-   <sub>tanya-e-besar</sub>
-13. Ini huruf ef besar.  
-   <sub>pasang-f-besar</sub>
-14. Mana huruf ef kecil?  
-   <sub>tanya-f-kecil</sub>
-15. Ini huruf ef kecil.  
-   <sub>pasang-f-kecil</sub>
-16. Mana huruf ef besar?  
-   <sub>tanya-f-besar</sub>
-17. Ini huruf ge besar.  
-   <sub>pasang-g-besar</sub>
-18. Mana huruf ge kecil?  
-   <sub>tanya-g-kecil</sub>
-19. Ini huruf ge kecil.  
-   <sub>pasang-g-kecil</sub>
-20. Mana huruf ge besar?  
-   <sub>tanya-g-besar</sub>
-
-### G08 (voice: Sulafat, gaya: huruf)
-
-1. Ini huruf ha besar.  
-   <sub>pasang-h-besar</sub>
-2. Mana huruf ha kecil?  
-   <sub>tanya-h-kecil</sub>
-3. Ini huruf ha kecil.  
-   <sub>pasang-h-kecil</sub>
-4. Mana huruf ha besar?  
-   <sub>tanya-h-besar</sub>
-5. Ini huruf i besar.  
-   <sub>pasang-i-besar</sub>
-6. Mana huruf i kecil?  
-   <sub>tanya-i-kecil</sub>
-7. Ini huruf i kecil.  
-   <sub>pasang-i-kecil</sub>
-8. Mana huruf i besar?  
-   <sub>tanya-i-besar</sub>
-9. Ini huruf je besar.  
-   <sub>pasang-j-besar</sub>
-10. Mana huruf je kecil?  
-   <sub>tanya-j-kecil</sub>
-11. Ini huruf je kecil.  
-   <sub>pasang-j-kecil</sub>
-12. Mana huruf je besar?  
-   <sub>tanya-j-besar</sub>
-13. Ini huruf ka besar.  
-   <sub>pasang-k-besar</sub>
-14. Mana huruf ka kecil?  
-   <sub>tanya-k-kecil</sub>
-15. Ini huruf ka kecil.  
-   <sub>pasang-k-kecil</sub>
-16. Mana huruf ka besar?  
-   <sub>tanya-k-besar</sub>
-17. Ini huruf el besar.  
-   <sub>pasang-l-besar</sub>
-18. Mana huruf el kecil?  
-   <sub>tanya-l-kecil</sub>
-19. Ini huruf el kecil.  
-   <sub>pasang-l-kecil</sub>
-20. Mana huruf el besar?  
-   <sub>tanya-l-besar</sub>
-
-### G09 (voice: Sulafat, gaya: huruf)
-
-1. Ini huruf em besar.  
-   <sub>pasang-m-besar</sub>
-2. Mana huruf em kecil?  
-   <sub>tanya-m-kecil</sub>
-3. Ini huruf em kecil.  
-   <sub>pasang-m-kecil</sub>
-4. Mana huruf em besar?  
-   <sub>tanya-m-besar</sub>
-5. Ini huruf en besar.  
-   <sub>pasang-n-besar</sub>
-6. Mana huruf en kecil?  
-   <sub>tanya-n-kecil</sub>
-7. Ini huruf en kecil.  
-   <sub>pasang-n-kecil</sub>
-8. Mana huruf en besar?  
-   <sub>tanya-n-besar</sub>
-9. Ini huruf o besar.  
-   <sub>pasang-o-besar</sub>
-10. Mana huruf o kecil?  
-   <sub>tanya-o-kecil</sub>
-11. Ini huruf o kecil.  
-   <sub>pasang-o-kecil</sub>
-12. Mana huruf o besar?  
-   <sub>tanya-o-besar</sub>
-13. Ini huruf pe besar.  
-   <sub>pasang-p-besar</sub>
-14. Mana huruf pe kecil?  
-   <sub>tanya-p-kecil</sub>
-15. Ini huruf pe kecil.  
-   <sub>pasang-p-kecil</sub>
-16. Mana huruf pe besar?  
-   <sub>tanya-p-besar</sub>
-17. Ini huruf er besar.  
-   <sub>pasang-r-besar</sub>
-18. Mana huruf er kecil?  
-   <sub>tanya-r-kecil</sub>
-19. Ini huruf er kecil.  
-   <sub>pasang-r-kecil</sub>
-20. Mana huruf er besar?  
-   <sub>tanya-r-besar</sub>
-
-### G10 (voice: Sulafat, gaya: huruf)
-
-1. Ini huruf es besar.  
-   <sub>pasang-s-besar</sub>
-2. Mana huruf es kecil?  
-   <sub>tanya-s-kecil</sub>
-3. Ini huruf es kecil.  
-   <sub>pasang-s-kecil</sub>
-4. Mana huruf es besar?  
-   <sub>tanya-s-besar</sub>
-5. Ini huruf te besar.  
-   <sub>pasang-t-besar</sub>
-6. Mana huruf te kecil?  
-   <sub>tanya-t-kecil</sub>
-7. Ini huruf te kecil.  
-   <sub>pasang-t-kecil</sub>
-8. Mana huruf te besar?  
-   <sub>tanya-t-besar</sub>
-9. Ini huruf u besar.  
-   <sub>pasang-u-besar</sub>
-10. Mana huruf u kecil?  
-   <sub>tanya-u-kecil</sub>
-11. Ini huruf u kecil.  
-   <sub>pasang-u-kecil</sub>
-12. Mana huruf u besar?  
-   <sub>tanya-u-besar</sub>
-13. Ini huruf we besar.  
-   <sub>pasang-w-besar</sub>
-14. Mana huruf we kecil?  
-   <sub>tanya-w-kecil</sub>
-15. Ini huruf we kecil.  
-   <sub>pasang-w-kecil</sub>
-16. Mana huruf we besar?  
-   <sub>tanya-w-besar</sub>
-17. Ini huruf ye besar.  
-   <sub>pasang-y-besar</sub>
-18. Mana huruf ye kecil?  
-   <sub>tanya-y-kecil</sub>
-19. Ini huruf ye kecil.  
-   <sub>pasang-y-kecil</sub>
-20. Mana huruf ye besar?  
-   <sub>tanya-y-besar</sub>
-
-### G11 (voice: Sulafat, gaya: huruf)
-
-1. Ini huruf zet besar.  
-   <sub>pasang-z-besar</sub>
-2. Mana huruf zet kecil?  
-   <sub>tanya-z-kecil</sub>
-3. Ini huruf zet kecil.  
-   <sub>pasang-z-kecil</sub>
-4. Mana huruf zet besar?  
-   <sub>tanya-z-besar</sub>
-5. ba  
-   <sub>suku-ba</sub>
-6. bi  
-   <sub>suku-bi</sub>
-7. bu  
-   <sub>suku-bu</sub>
-8. bo  
-   <sub>suku-bo</sub>
-9. ku  
-   <sub>suku-ku</sub>
-10. ke  
-   <sub>suku-ke</sub>
-11. ko  
-   <sub>suku-ko</sub>
-12. ma  
-   <sub>suku-ma</sub>
-13. mi  
-   <sub>suku-mi</sub>
-14. mu  
-   <sub>suku-mu</sub>
-15. me  
-   <sub>suku-me</sub>
-16. mo  
-   <sub>suku-mo</sub>
-17. sa  
-   <sub>suku-sa</sub>
-18. si  
-   <sub>suku-si</sub>
-19. su  
-   <sub>suku-su</sub>
-20. se  
-   <sub>suku-se</sub>
-
-### G12 (voice: Sulafat, gaya: huruf)
-
-1. so  
-   <sub>suku-so</sub>
-2. pa  
-   <sub>suku-pa</sub>
-3. pi  
-   <sub>suku-pi</sub>
-4. pu  
-   <sub>suku-pu</sub>
-5. po  
-   <sub>suku-po</sub>
-6. ta  
-   <sub>suku-ta</sub>
-7. ti  
-   <sub>suku-ti</sub>
-8. tu  
-   <sub>suku-tu</sub>
-9. to  
-   <sub>suku-to</sub>
-10. da  
-   <sub>suku-da</sub>
-11. di  
-   <sub>suku-di</sub>
-12. du  
-   <sub>suku-du</sub>
-13. do  
-   <sub>suku-do</sub>
-14. la  
-   <sub>suku-la</sub>
-15. li  
-   <sub>suku-li</sub>
-16. lu  
-   <sub>suku-lu</sub>
-17. le  
-   <sub>suku-le</sub>
-18. lo  
-   <sub>suku-lo</sub>
-19. ra  
-   <sub>suku-ra</sub>
-20. ri  
-   <sub>suku-ri</sub>
-
-### G13 (voice: Sulafat, gaya: huruf)
-
-1. ru  
-   <sub>suku-ru</sub>
-2. re  
-   <sub>suku-re</sub>
-3. ro  
-   <sub>suku-ro</sub>
-4. na  
-   <sub>suku-na</sub>
-5. ni  
-   <sub>suku-ni</sub>
-6. nu  
-   <sub>suku-nu</sub>
-7. ne  
-   <sub>suku-ne</sub>
-8. no  
-   <sub>suku-no</sub>
-9. gi  
-   <sub>suku-gi</sub>
-10. ju  
-   <sub>suku-ju</sub>
-11. kan  
-   <sub>suku-kan</sub>
-12. lan  
-   <sub>suku-lan</sub>
-13. pal  
-   <sub>suku-pal</sub>
-14. bil  
-   <sub>suku-bil</sub>
-15. pel  
-   <sub>suku-pel</sub>
-16. ruk  
-   <sub>suku-ruk</sub>
-17. lur  
-   <sub>suku-lur</sub>
-18. ga  
-   <sub>suku-ga</sub>
-19. jah  
-   <sub>suku-jah</sub>
-20. hu  
-   <sub>suku-hu</sub>
-
-### G14 (voice: Sulafat, gaya: huruf)
-
-1. jan  
-   <sub>suku-jan</sub>
-2. mat  
-   <sub>suku-mat</sub>
-3. nas  
-   <sub>suku-nas</sub>
-4. mut  
-   <sub>suku-mut</sub>
-5. tak  
-   <sub>suku-tak</sub>
-6. lin  
-   <sub>suku-lin</sub>
-7. ci  
-   <sub>suku-ci</sub>
-8. wat  
-   <sub>suku-wat</sub>
-9. bola  
-   <sub>kata-bola</sub>
-10. Ini gambar bola.  
-   <sub>gambar-bola</sub>
-11. buku  
-   <sub>kata-buku</sub>
-12. Ini gambar buku.  
-   <sub>gambar-buku</sub>
-13. sapi  
-   <sub>kata-sapi</sub>
-14. Ini gambar sapi.  
-   <sub>gambar-sapi</sub>
-15. roti  
-   <sub>kata-roti</sub>
-16. Ini gambar roti.  
-   <sub>gambar-roti</sub>
-17. topi  
-   <sub>kata-topi</sub>
-18. Ini gambar topi.  
-   <sub>gambar-topi</sub>
-19. kuda  
-   <sub>kata-kuda</sub>
-20. Ini gambar kuda.  
-   <sub>gambar-kuda</sub>
-
-### G15 (voice: Sulafat, gaya: huruf)
-
-1. susu  
-   <sub>kata-susu</sub>
-2. Ini gambar susu.  
-   <sub>gambar-susu</sub>
-3. gigi  
-   <sub>kata-gigi</sub>
-4. Ini gambar gigi.  
-   <sub>gambar-gigi</sub>
-5. rusa  
-   <sub>kata-rusa</sub>
-6. Ini gambar rusa.  
-   <sub>gambar-rusa</sub>
-7. kopi  
-   <sub>kata-kopi</sub>
-8. Ini gambar kopi.  
-   <sub>gambar-kopi</sub>
-9. sapu  
-   <sub>kata-sapu</sub>
-10. Ini gambar sapu.  
-   <sub>gambar-sapu</sub>
-11. baju  
-   <sub>kata-baju</sub>
-12. Ini gambar baju.  
-   <sub>gambar-baju</sub>
-13. dadu  
-   <sub>kata-dadu</sub>
-14. Ini gambar dadu.  
-   <sub>gambar-dadu</sub>
-15. keju  
-   <sub>kata-keju</sub>
-16. Ini gambar keju.  
-   <sub>gambar-keju</sub>
-17. ikan  
-   <sub>kata-ikan</sub>
-18. Ini gambar ikan.  
-   <sub>gambar-ikan</sub>
-19. bulan  
-   <sub>kata-bulan</sub>
-20. Ini gambar bulan.  
-   <sub>gambar-bulan</sub>
-
-### G16 (voice: Sulafat, gaya: huruf)
-
-1. kapal  
-   <sub>kata-kapal</sub>
-2. Ini gambar kapal.  
-   <sub>gambar-kapal</sub>
-3. mobil  
-   <sub>kata-mobil</sub>
-4. Ini gambar mobil.  
-   <sub>gambar-mobil</sub>
-5. apel  
-   <sub>kata-apel</sub>
-6. Ini gambar apel.  
-   <sub>gambar-apel</sub>
-7. jeruk  
-   <sub>kata-jeruk</sub>
-8. Ini gambar jeruk.  
-   <sub>gambar-jeruk</sub>
-9. telur  
-   <sub>kata-telur</sub>
-10. Ini gambar telur.  
-   <sub>gambar-telur</sub>
-11. gajah  
-   <sub>kata-gajah</sub>
-12. Ini gambar gajah.  
-   <sub>gambar-gajah</sub>
-13. hujan  
-   <sub>kata-hujan</sub>
-14. Ini gambar hujan.  
-   <sub>gambar-hujan</sub>
-15. tomat  
-   <sub>kata-tomat</sub>
-16. Ini gambar tomat.  
-   <sub>gambar-tomat</sub>
-17. nanas  
-   <sub>kata-nanas</sub>
-18. Ini gambar nanas.  
-   <sub>gambar-nanas</sub>
-19. semut  
-   <sub>kata-semut</sub>
-20. Ini gambar semut.  
-   <sub>gambar-semut</sub>
-
-### G17 (voice: Sulafat, gaya: huruf)
-
-1. kotak  
-   <sub>kata-kotak</sub>
-2. Ini gambar kotak.  
-   <sub>gambar-kotak</sub>
-3. sepatu  
-   <sub>kata-sepatu</sub>
-4. Ini gambar sepatu.  
-   <sub>gambar-sepatu</sub>
-5. kelinci  
-   <sub>kata-kelinci</sub>
-6. Ini gambar kelinci.  
-   <sub>gambar-kelinci</sub>
-7. sepeda  
-   <sub>kata-sepeda</sub>
-8. Ini gambar sepeda.  
-   <sub>gambar-sepeda</sub>
-9. kereta  
-   <sub>kata-kereta</sub>
-10. Ini gambar kereta.  
-   <sub>gambar-kereta</sub>
-11. kelapa  
-   <sub>kata-kelapa</sub>
-12. Ini gambar kelapa.  
-   <sub>gambar-kelapa</sub>
-13. pesawat  
-   <sub>kata-pesawat</sub>
-14. Ini gambar pesawat.  
-   <sub>gambar-pesawat</sub>
-15. boneka  
-   <sub>kata-boneka</sub>
-16. Ini gambar boneka.  
-   <sub>gambar-boneka</sub>
-17. bus  
-   <sub>kata-bus</sub>
-18. Ini gambar bus.  
-   <sub>gambar-bus</sub>
-19. sayur  
-   <sub>kata-sayur</sub>
-20. Ini gambar sayur.  
-   <sub>gambar-sayur</sub>
-
-### G18 (voice: Sulafat, gaya: huruf)
-
-1. tenda  
-   <sub>kata-tenda</sub>
-2. Ini gambar tenda.  
-   <sub>gambar-tenda</sub>
-3. raja  
-   <sub>kata-raja</sub>
-4. Ini gambar raja.  
-   <sub>gambar-raja</sub>
-5. Ayo susun kata bola!  
-   <sub>susun-bola</sub>
-6. Ayo susun kata buku!  
-   <sub>susun-buku</sub>
-7. Ayo susun kata sapi!  
-   <sub>susun-sapi</sub>
-8. Ayo susun kata roti!  
-   <sub>susun-roti</sub>
-9. Ayo susun kata topi!  
-   <sub>susun-topi</sub>
-10. Ayo susun kata kuda!  
-   <sub>susun-kuda</sub>
-11. Ayo susun kata susu!  
-   <sub>susun-susu</sub>
-12. Ayo susun kata gigi!  
-   <sub>susun-gigi</sub>
-13. Ayo susun kata rusa!  
-   <sub>susun-rusa</sub>
-14. Ayo susun kata kopi!  
-   <sub>susun-kopi</sub>
-15. Ayo susun kata sapu!  
-   <sub>susun-sapu</sub>
-16. Ayo susun kata baju!  
-   <sub>susun-baju</sub>
-17. Ayo susun kata dadu!  
-   <sub>susun-dadu</sub>
-18. Ayo susun kata keju!  
-   <sub>susun-keju</sub>
-19. Ayo susun kata ikan!  
-   <sub>susun-ikan</sub>
-20. Ayo susun kata bulan!  
-   <sub>susun-bulan</sub>
-
-### G19 (voice: Sulafat, gaya: huruf)
-
-1. Ayo susun kata kapal!  
-   <sub>susun-kapal</sub>
-2. Ayo susun kata mobil!  
-   <sub>susun-mobil</sub>
-3. Ayo susun kata apel!  
-   <sub>susun-apel</sub>
-4. Ayo susun kata jeruk!  
-   <sub>susun-jeruk</sub>
-5. Ayo susun kata telur!  
-   <sub>susun-telur</sub>
-6. Ayo susun kata gajah!  
-   <sub>susun-gajah</sub>
-7. Ayo susun kata hujan!  
-   <sub>susun-hujan</sub>
-8. Ayo susun kata tomat!  
-   <sub>susun-tomat</sub>
-9. Ayo susun kata nanas!  
-   <sub>susun-nanas</sub>
-10. Ayo susun kata semut!  
-   <sub>susun-semut</sub>
-11. Ayo susun kata kotak!  
-   <sub>susun-kotak</sub>
-12. Ayo susun kata sepatu!  
-   <sub>susun-sepatu</sub>
-13. Ayo susun kata kelinci!  
-   <sub>susun-kelinci</sub>
-14. Ayo susun kata sepeda!  
-   <sub>susun-sepeda</sub>
-15. Ayo susun kata kereta!  
-   <sub>susun-kereta</sub>
-16. Ayo susun kata kelapa!  
-   <sub>susun-kelapa</sub>
-17. Ayo susun kata pesawat!  
-   <sub>susun-pesawat</sub>
-18. Ayo susun kata boneka!  
-   <sub>susun-boneka</sub>
-19. Ayo susun kata bus!  
-   <sub>susun-bus</sub>
-20. Ayo susun kata sayur!  
-   <sub>susun-sayur</sub>
-
-### G20 (voice: Sulafat, gaya: huruf)
-
-1. Ayo susun kata tenda!  
-   <sub>susun-tenda</sub>
-2. Ayo susun kata raja!  
-   <sub>susun-raja</sub>
-3. Susun hurufnya menjadi kata sapi.  
-   <sub>hurufnya-sapi</sub>
-4. Susun hurufnya menjadi kata rusa.  
-   <sub>hurufnya-rusa</sub>
-5. Susun hurufnya menjadi kata ikan.  
-   <sub>hurufnya-ikan</sub>
-6. Susun hurufnya menjadi kata bola.  
-   <sub>hurufnya-bola</sub>
-7. Susun hurufnya menjadi kata bus.  
-   <sub>hurufnya-bus</sub>
-8. Susun hurufnya menjadi kata kereta.  
-   <sub>hurufnya-kereta</sub>
-9. Susun hurufnya menjadi kata sayur.  
-   <sub>hurufnya-sayur</sub>
-10. Susun hurufnya menjadi kata gajah.  
-   <sub>hurufnya-gajah</sub>
-11. Susun hurufnya menjadi kata tenda.  
-   <sub>hurufnya-tenda</sub>
-12. Susun hurufnya menjadi kata raja.  
-   <sub>hurufnya-raja</sub>
-13. ini bola.  
-   <sub>kalimat-1</sub>
-14. ini  
-   <sub>kata-ini</sub>
-15. aku minum susu.  
-   <sub>kalimat-2</sub>
-16. aku  
-   <sub>kata-aku</sub>
-17. minum  
-   <sub>kata-minum</sub>
-18. kio main bola.  
-   <sub>kalimat-3</sub>
-19. kio  
-   <sub>kata-kio</sub>
-20. main  
-   <sub>kata-main</sub>
-
-### G21 (voice: Sulafat, gaya: huruf)
-
-1. papap baca buku.  
-   <sub>kalimat-4</sub>
-2. papap  
-   <sub>kata-papap</sub>
-3. baca  
-   <sub>kata-baca</sub>
-4. kaka el naik sepeda.  
-   <sub>kalimat-5</sub>
-5. kaka  
-   <sub>kata-kaka</sub>
-6. naik  
-   <sub>kata-naik</sub>
 
 ### L01 (voice: Puck, gaya: tokoh)
 
@@ -1192,18 +385,6 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>L10-P5-2</sub>
 3. Selamat! Kamu sudah menjelajahi seluruh nusantara!  
    <sub>L10-P5-win</sub>
-4. Halo! Bapak menjaga taman ini.  
-   <sub>T-P3-1</sub>
-5. Ada potongan kata yang terpisah. Gabungkan supaya jadi kata yang cocok dengan gambarnya.  
-   <sub>T-P3-2</sub>
-6. Wah, kamu pandai menyambung kata!  
-   <sub>T-P3-win</sub>
-7. Simsalabim! Kakak pesulap kata.  
-   <sub>T-P4-1</sub>
-8. Baca tulisan yang muncul, lalu ketuk gambar yang cocok. Kalau bingung, tekan tombol bantu baca.  
-   <sub>T-P4-2</sub>
-9. Ajaib! Kamu sudah bisa membaca sendiri.  
-   <sub>T-P4-win</sub>
 
 ### P01 (voice: Aoede, gaya: tokoh)
 
@@ -1342,18 +523,6 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>L10-P4-2</sub>
 3. Rapi sekali! Kamu pecinta budaya Indonesia.  
    <sub>L10-P4-win</sub>
-4. Hai! Kakak suka bercerita.  
-   <sub>T-P2-1</sub>
-5. Dengarkan suara Kakak baik-baik, lalu ketuk tulisan yang bunyinya sama.  
-   <sub>T-P2-2</sub>
-6. Hebat! Telingamu tajam sekali.  
-   <sub>T-P2-win</sub>
-7. Cucuku yang pintar, Nenek punya kalimat yang berantakan.  
-   <sub>T-P5-1</sub>
-8. Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar.  
-   <sub>T-P5-2</sub>
-9. Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat!  
-   <sub>T-P5-win</sub>
 
 ### N02 (voice: Leda, gaya: narator)
 
@@ -2355,3 +1524,846 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>rumah-honai</sub>
 12. Gambar ini adalah Tongkonan. Rumah adat ini berasal dari provinsi...  
    <sub>rumah-tongkonan</sub>
+
+### G02 (voice: Sulafat, gaya: tokoh)
+
+1. Halo, Kio! Bu Guru punya huruf besar dan huruf kecil.  
+   <sub>T-P1-1</sub>
+2. Setiap huruf besar punya pasangan huruf kecil. Ayo cari pasangannya!  
+   <sub>T-P1-2</sub>
+3. Pintar! Kamu sudah kenal huruf besar dan huruf kecil.  
+   <sub>T-P1-win</sub>
+
+### G03 (voice: Sulafat, gaya: tk)
+
+1. Baca katanya, lalu ketuk gambar yang cocok.  
+   <sub>tk-baca-katanya-lalu-ketuk-gamb</sub>
+2. Lihat gambarnya.  
+   <sub>tk-lihat-gambarnya</sub>
+3. Susun kata-katanya menjadi kalimat, mulai dari kata pertama.  
+   <sub>tk-susun-kata-katanya-menjadi-k</sub>
+4. Ayo susun kalimat berikutnya!  
+   <sub>tk-ayo-susun-kalimat-berikutnya</sub>
+5. Ketuk tulisan yang bunyinya  
+   <sub>tk-ketuk-tulisan-yang-bunyinya</sub>
+6. Kamu menemukan semua balon huruf!  
+   <sub>tk-kamu-menemukan-semua-balon-h</sub>
+7. Ada balon huruf tersembunyi di sini!  
+   <sub>tk-ada-balon-huruf-tersembunyi-</sub>
+8. Kumpulkan semuanya, lalu susun menjadi kata.  
+   <sub>tk-kumpulkan-semuanya-lalu-susu</sub>
+9. Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!  
+   <sub>tk-hebat-kamu-sudah-menyelesaik</sub>
+10. Huruf besar dan kecil  
+   <sub>tk-huruf-besar-dan-kecil</sub>
+11. Huruf besar saja  
+   <sub>tk-huruf-besar-saja</sub>
+12. Huruf kecil saja  
+   <sub>tk-huruf-kecil-saja</sub>
+13. Coba lagi, yuk!  
+   <sub>puji-coba-lagi-yuk</sub>
+14. Hampir!  
+   <sub>puji-hampir</sub>
+15. Coba lagi, ya.  
+   <sub>puji-coba-lagi-ya</sub>
+16. Belum, ayo coba yang lain.  
+   <sub>puji-belum-ayo-coba-yang-lain</sub>
+17. Pintar!  
+   <sub>puji-pintar</sub>
+18. Hebat!  
+   <sub>puji-hebat</sub>
+19. Betul!  
+   <sub>puji-betul</sub>
+20. Keren!  
+   <sub>puji-keren</sub>
+
+### G04 (voice: Sulafat, gaya: tk)
+
+1. Bagus sekali!  
+   <sub>puji-bagus-sekali</sub>
+2. Masih ada 1 balon lagi.  
+   <sub>tk-masih-1</sub>
+3. Masih ada 2 balon lagi.  
+   <sub>tk-masih-2</sub>
+4. Masih ada 3 balon lagi.  
+   <sub>tk-masih-3</sub>
+5. Masih ada 4 balon lagi.  
+   <sub>tk-masih-4</sub>
+6. Masih ada 5 balon lagi.  
+   <sub>tk-masih-5</sub>
+
+### G05 (voice: Sulafat, gaya: huruf)
+
+1. Huruf a!  
+   <sub>huruf-a</sub>
+2. Huruf be!  
+   <sub>huruf-b</sub>
+3. Huruf ce!  
+   <sub>huruf-c</sub>
+4. Huruf de!  
+   <sub>huruf-d</sub>
+5. Huruf e!  
+   <sub>huruf-e</sub>
+6. Huruf ef!  
+   <sub>huruf-f</sub>
+7. Huruf ge!  
+   <sub>huruf-g</sub>
+8. Huruf ha!  
+   <sub>huruf-h</sub>
+9. Huruf i!  
+   <sub>huruf-i</sub>
+10. Huruf je!  
+   <sub>huruf-j</sub>
+11. Huruf ka!  
+   <sub>huruf-k</sub>
+12. Huruf el!  
+   <sub>huruf-l</sub>
+13. Huruf em!  
+   <sub>huruf-m</sub>
+14. Huruf en!  
+   <sub>huruf-n</sub>
+15. Huruf o!  
+   <sub>huruf-o</sub>
+16. Huruf pe!  
+   <sub>huruf-p</sub>
+17. Huruf ki!  
+   <sub>huruf-q</sub>
+18. Huruf er!  
+   <sub>huruf-r</sub>
+19. Huruf es!  
+   <sub>huruf-s</sub>
+20. Huruf te!  
+   <sub>huruf-t</sub>
+
+### G06 (voice: Sulafat, gaya: huruf)
+
+1. Huruf u!  
+   <sub>huruf-u</sub>
+2. Huruf ve!  
+   <sub>huruf-v</sub>
+3. Huruf we!  
+   <sub>huruf-w</sub>
+4. Huruf eks!  
+   <sub>huruf-x</sub>
+5. Huruf ye!  
+   <sub>huruf-y</sub>
+6. Huruf zet!  
+   <sub>huruf-z</sub>
+7. a  
+   <sub>nama-a</sub>
+8. be  
+   <sub>nama-b</sub>
+9. ce  
+   <sub>nama-c</sub>
+10. de  
+   <sub>nama-d</sub>
+11. e  
+   <sub>nama-e</sub>
+12. ef  
+   <sub>nama-f</sub>
+13. ge  
+   <sub>nama-g</sub>
+14. ha  
+   <sub>nama-h</sub>
+15. i  
+   <sub>nama-i</sub>
+16. je  
+   <sub>nama-j</sub>
+17. ka  
+   <sub>nama-k</sub>
+18. el  
+   <sub>nama-l</sub>
+19. em  
+   <sub>nama-m</sub>
+20. en  
+   <sub>nama-n</sub>
+
+### G07 (voice: Sulafat, gaya: huruf)
+
+1. o  
+   <sub>nama-o</sub>
+2. pe  
+   <sub>nama-p</sub>
+3. ki  
+   <sub>nama-q</sub>
+4. er  
+   <sub>nama-r</sub>
+5. es  
+   <sub>nama-s</sub>
+6. te  
+   <sub>nama-t</sub>
+7. u  
+   <sub>nama-u</sub>
+8. ve  
+   <sub>nama-v</sub>
+9. we  
+   <sub>nama-w</sub>
+10. eks  
+   <sub>nama-x</sub>
+11. ye  
+   <sub>nama-y</sub>
+12. zet  
+   <sub>nama-z</sub>
+13. Ini huruf a besar.  
+   <sub>pasang-a-besar</sub>
+14. Mana huruf a kecil?  
+   <sub>tanya-a-kecil</sub>
+15. Ini huruf a kecil.  
+   <sub>pasang-a-kecil</sub>
+16. Mana huruf a besar?  
+   <sub>tanya-a-besar</sub>
+17. Ini huruf be besar.  
+   <sub>pasang-b-besar</sub>
+18. Mana huruf be kecil?  
+   <sub>tanya-b-kecil</sub>
+19. Ini huruf be kecil.  
+   <sub>pasang-b-kecil</sub>
+20. Mana huruf be besar?  
+   <sub>tanya-b-besar</sub>
+
+### G08 (voice: Sulafat, gaya: huruf)
+
+1. Ini huruf ce besar.  
+   <sub>pasang-c-besar</sub>
+2. Mana huruf ce kecil?  
+   <sub>tanya-c-kecil</sub>
+3. Ini huruf ce kecil.  
+   <sub>pasang-c-kecil</sub>
+4. Mana huruf ce besar?  
+   <sub>tanya-c-besar</sub>
+5. Ini huruf de besar.  
+   <sub>pasang-d-besar</sub>
+6. Mana huruf de kecil?  
+   <sub>tanya-d-kecil</sub>
+7. Ini huruf de kecil.  
+   <sub>pasang-d-kecil</sub>
+8. Mana huruf de besar?  
+   <sub>tanya-d-besar</sub>
+9. Ini huruf e besar.  
+   <sub>pasang-e-besar</sub>
+10. Mana huruf e kecil?  
+   <sub>tanya-e-kecil</sub>
+11. Ini huruf e kecil.  
+   <sub>pasang-e-kecil</sub>
+12. Mana huruf e besar?  
+   <sub>tanya-e-besar</sub>
+13. Ini huruf ef besar.  
+   <sub>pasang-f-besar</sub>
+14. Mana huruf ef kecil?  
+   <sub>tanya-f-kecil</sub>
+15. Ini huruf ef kecil.  
+   <sub>pasang-f-kecil</sub>
+16. Mana huruf ef besar?  
+   <sub>tanya-f-besar</sub>
+17. Ini huruf ge besar.  
+   <sub>pasang-g-besar</sub>
+18. Mana huruf ge kecil?  
+   <sub>tanya-g-kecil</sub>
+19. Ini huruf ge kecil.  
+   <sub>pasang-g-kecil</sub>
+20. Mana huruf ge besar?  
+   <sub>tanya-g-besar</sub>
+
+### G09 (voice: Sulafat, gaya: huruf)
+
+1. Ini huruf ha besar.  
+   <sub>pasang-h-besar</sub>
+2. Mana huruf ha kecil?  
+   <sub>tanya-h-kecil</sub>
+3. Ini huruf ha kecil.  
+   <sub>pasang-h-kecil</sub>
+4. Mana huruf ha besar?  
+   <sub>tanya-h-besar</sub>
+5. Ini huruf i besar.  
+   <sub>pasang-i-besar</sub>
+6. Mana huruf i kecil?  
+   <sub>tanya-i-kecil</sub>
+7. Ini huruf i kecil.  
+   <sub>pasang-i-kecil</sub>
+8. Mana huruf i besar?  
+   <sub>tanya-i-besar</sub>
+9. Ini huruf je besar.  
+   <sub>pasang-j-besar</sub>
+10. Mana huruf je kecil?  
+   <sub>tanya-j-kecil</sub>
+11. Ini huruf je kecil.  
+   <sub>pasang-j-kecil</sub>
+12. Mana huruf je besar?  
+   <sub>tanya-j-besar</sub>
+13. Ini huruf ka besar.  
+   <sub>pasang-k-besar</sub>
+14. Mana huruf ka kecil?  
+   <sub>tanya-k-kecil</sub>
+15. Ini huruf ka kecil.  
+   <sub>pasang-k-kecil</sub>
+16. Mana huruf ka besar?  
+   <sub>tanya-k-besar</sub>
+17. Ini huruf el besar.  
+   <sub>pasang-l-besar</sub>
+18. Mana huruf el kecil?  
+   <sub>tanya-l-kecil</sub>
+19. Ini huruf el kecil.  
+   <sub>pasang-l-kecil</sub>
+20. Mana huruf el besar?  
+   <sub>tanya-l-besar</sub>
+
+### G10 (voice: Sulafat, gaya: huruf)
+
+1. Ini huruf em besar.  
+   <sub>pasang-m-besar</sub>
+2. Mana huruf em kecil?  
+   <sub>tanya-m-kecil</sub>
+3. Ini huruf em kecil.  
+   <sub>pasang-m-kecil</sub>
+4. Mana huruf em besar?  
+   <sub>tanya-m-besar</sub>
+5. Ini huruf en besar.  
+   <sub>pasang-n-besar</sub>
+6. Mana huruf en kecil?  
+   <sub>tanya-n-kecil</sub>
+7. Ini huruf en kecil.  
+   <sub>pasang-n-kecil</sub>
+8. Mana huruf en besar?  
+   <sub>tanya-n-besar</sub>
+9. Ini huruf o besar.  
+   <sub>pasang-o-besar</sub>
+10. Mana huruf o kecil?  
+   <sub>tanya-o-kecil</sub>
+11. Ini huruf o kecil.  
+   <sub>pasang-o-kecil</sub>
+12. Mana huruf o besar?  
+   <sub>tanya-o-besar</sub>
+13. Ini huruf pe besar.  
+   <sub>pasang-p-besar</sub>
+14. Mana huruf pe kecil?  
+   <sub>tanya-p-kecil</sub>
+15. Ini huruf pe kecil.  
+   <sub>pasang-p-kecil</sub>
+16. Mana huruf pe besar?  
+   <sub>tanya-p-besar</sub>
+17. Ini huruf er besar.  
+   <sub>pasang-r-besar</sub>
+18. Mana huruf er kecil?  
+   <sub>tanya-r-kecil</sub>
+19. Ini huruf er kecil.  
+   <sub>pasang-r-kecil</sub>
+20. Mana huruf er besar?  
+   <sub>tanya-r-besar</sub>
+
+### G11 (voice: Sulafat, gaya: huruf)
+
+1. Ini huruf es besar.  
+   <sub>pasang-s-besar</sub>
+2. Mana huruf es kecil?  
+   <sub>tanya-s-kecil</sub>
+3. Ini huruf es kecil.  
+   <sub>pasang-s-kecil</sub>
+4. Mana huruf es besar?  
+   <sub>tanya-s-besar</sub>
+5. Ini huruf te besar.  
+   <sub>pasang-t-besar</sub>
+6. Mana huruf te kecil?  
+   <sub>tanya-t-kecil</sub>
+7. Ini huruf te kecil.  
+   <sub>pasang-t-kecil</sub>
+8. Mana huruf te besar?  
+   <sub>tanya-t-besar</sub>
+9. Ini huruf u besar.  
+   <sub>pasang-u-besar</sub>
+10. Mana huruf u kecil?  
+   <sub>tanya-u-kecil</sub>
+11. Ini huruf u kecil.  
+   <sub>pasang-u-kecil</sub>
+12. Mana huruf u besar?  
+   <sub>tanya-u-besar</sub>
+13. Ini huruf we besar.  
+   <sub>pasang-w-besar</sub>
+14. Mana huruf we kecil?  
+   <sub>tanya-w-kecil</sub>
+15. Ini huruf we kecil.  
+   <sub>pasang-w-kecil</sub>
+16. Mana huruf we besar?  
+   <sub>tanya-w-besar</sub>
+17. Ini huruf ye besar.  
+   <sub>pasang-y-besar</sub>
+18. Mana huruf ye kecil?  
+   <sub>tanya-y-kecil</sub>
+19. Ini huruf ye kecil.  
+   <sub>pasang-y-kecil</sub>
+20. Mana huruf ye besar?  
+   <sub>tanya-y-besar</sub>
+
+### G12 (voice: Sulafat, gaya: huruf)
+
+1. Ini huruf zet besar.  
+   <sub>pasang-z-besar</sub>
+2. Mana huruf zet kecil?  
+   <sub>tanya-z-kecil</sub>
+3. Ini huruf zet kecil.  
+   <sub>pasang-z-kecil</sub>
+4. Mana huruf zet besar?  
+   <sub>tanya-z-besar</sub>
+5. ba  
+   <sub>suku-ba</sub>
+6. bi  
+   <sub>suku-bi</sub>
+7. bu  
+   <sub>suku-bu</sub>
+8. bo  
+   <sub>suku-bo</sub>
+9. ku  
+   <sub>suku-ku</sub>
+10. ke  
+   <sub>suku-ke</sub>
+11. ko  
+   <sub>suku-ko</sub>
+12. ma  
+   <sub>suku-ma</sub>
+13. mi  
+   <sub>suku-mi</sub>
+14. mu  
+   <sub>suku-mu</sub>
+15. me  
+   <sub>suku-me</sub>
+16. mo  
+   <sub>suku-mo</sub>
+17. sa  
+   <sub>suku-sa</sub>
+18. si  
+   <sub>suku-si</sub>
+19. su  
+   <sub>suku-su</sub>
+20. se  
+   <sub>suku-se</sub>
+
+### G13 (voice: Sulafat, gaya: huruf)
+
+1. so  
+   <sub>suku-so</sub>
+2. pa  
+   <sub>suku-pa</sub>
+3. pi  
+   <sub>suku-pi</sub>
+4. pu  
+   <sub>suku-pu</sub>
+5. po  
+   <sub>suku-po</sub>
+6. ta  
+   <sub>suku-ta</sub>
+7. ti  
+   <sub>suku-ti</sub>
+8. tu  
+   <sub>suku-tu</sub>
+9. to  
+   <sub>suku-to</sub>
+10. da  
+   <sub>suku-da</sub>
+11. di  
+   <sub>suku-di</sub>
+12. du  
+   <sub>suku-du</sub>
+13. do  
+   <sub>suku-do</sub>
+14. la  
+   <sub>suku-la</sub>
+15. li  
+   <sub>suku-li</sub>
+16. lu  
+   <sub>suku-lu</sub>
+17. le  
+   <sub>suku-le</sub>
+18. lo  
+   <sub>suku-lo</sub>
+19. ra  
+   <sub>suku-ra</sub>
+20. ri  
+   <sub>suku-ri</sub>
+
+### G14 (voice: Sulafat, gaya: huruf)
+
+1. ru  
+   <sub>suku-ru</sub>
+2. re  
+   <sub>suku-re</sub>
+3. ro  
+   <sub>suku-ro</sub>
+4. na  
+   <sub>suku-na</sub>
+5. ni  
+   <sub>suku-ni</sub>
+6. nu  
+   <sub>suku-nu</sub>
+7. ne  
+   <sub>suku-ne</sub>
+8. no  
+   <sub>suku-no</sub>
+9. gi  
+   <sub>suku-gi</sub>
+10. ju  
+   <sub>suku-ju</sub>
+11. kan  
+   <sub>suku-kan</sub>
+12. lan  
+   <sub>suku-lan</sub>
+13. pal  
+   <sub>suku-pal</sub>
+14. bil  
+   <sub>suku-bil</sub>
+15. pel  
+   <sub>suku-pel</sub>
+16. ruk  
+   <sub>suku-ruk</sub>
+17. lur  
+   <sub>suku-lur</sub>
+18. ga  
+   <sub>suku-ga</sub>
+19. jah  
+   <sub>suku-jah</sub>
+20. hu  
+   <sub>suku-hu</sub>
+
+### G15 (voice: Sulafat, gaya: huruf)
+
+1. jan  
+   <sub>suku-jan</sub>
+2. mat  
+   <sub>suku-mat</sub>
+3. nas  
+   <sub>suku-nas</sub>
+4. mut  
+   <sub>suku-mut</sub>
+5. tak  
+   <sub>suku-tak</sub>
+6. lin  
+   <sub>suku-lin</sub>
+7. ci  
+   <sub>suku-ci</sub>
+8. wat  
+   <sub>suku-wat</sub>
+9. bola  
+   <sub>kata-bola</sub>
+10. Ini gambar bola.  
+   <sub>gambar-bola</sub>
+11. buku  
+   <sub>kata-buku</sub>
+12. Ini gambar buku.  
+   <sub>gambar-buku</sub>
+13. sapi  
+   <sub>kata-sapi</sub>
+14. Ini gambar sapi.  
+   <sub>gambar-sapi</sub>
+15. roti  
+   <sub>kata-roti</sub>
+16. Ini gambar roti.  
+   <sub>gambar-roti</sub>
+17. topi  
+   <sub>kata-topi</sub>
+18. Ini gambar topi.  
+   <sub>gambar-topi</sub>
+19. kuda  
+   <sub>kata-kuda</sub>
+20. Ini gambar kuda.  
+   <sub>gambar-kuda</sub>
+
+### G16 (voice: Sulafat, gaya: huruf)
+
+1. susu  
+   <sub>kata-susu</sub>
+2. Ini gambar susu.  
+   <sub>gambar-susu</sub>
+3. gigi  
+   <sub>kata-gigi</sub>
+4. Ini gambar gigi.  
+   <sub>gambar-gigi</sub>
+5. rusa  
+   <sub>kata-rusa</sub>
+6. Ini gambar rusa.  
+   <sub>gambar-rusa</sub>
+7. kopi  
+   <sub>kata-kopi</sub>
+8. Ini gambar kopi.  
+   <sub>gambar-kopi</sub>
+9. sapu  
+   <sub>kata-sapu</sub>
+10. Ini gambar sapu.  
+   <sub>gambar-sapu</sub>
+11. baju  
+   <sub>kata-baju</sub>
+12. Ini gambar baju.  
+   <sub>gambar-baju</sub>
+13. dadu  
+   <sub>kata-dadu</sub>
+14. Ini gambar dadu.  
+   <sub>gambar-dadu</sub>
+15. keju  
+   <sub>kata-keju</sub>
+16. Ini gambar keju.  
+   <sub>gambar-keju</sub>
+17. ikan  
+   <sub>kata-ikan</sub>
+18. Ini gambar ikan.  
+   <sub>gambar-ikan</sub>
+19. bulan  
+   <sub>kata-bulan</sub>
+20. Ini gambar bulan.  
+   <sub>gambar-bulan</sub>
+
+### G17 (voice: Sulafat, gaya: huruf)
+
+1. kapal  
+   <sub>kata-kapal</sub>
+2. Ini gambar kapal.  
+   <sub>gambar-kapal</sub>
+3. mobil  
+   <sub>kata-mobil</sub>
+4. Ini gambar mobil.  
+   <sub>gambar-mobil</sub>
+5. apel  
+   <sub>kata-apel</sub>
+6. Ini gambar apel.  
+   <sub>gambar-apel</sub>
+7. jeruk  
+   <sub>kata-jeruk</sub>
+8. Ini gambar jeruk.  
+   <sub>gambar-jeruk</sub>
+9. telur  
+   <sub>kata-telur</sub>
+10. Ini gambar telur.  
+   <sub>gambar-telur</sub>
+11. gajah  
+   <sub>kata-gajah</sub>
+12. Ini gambar gajah.  
+   <sub>gambar-gajah</sub>
+13. hujan  
+   <sub>kata-hujan</sub>
+14. Ini gambar hujan.  
+   <sub>gambar-hujan</sub>
+15. tomat  
+   <sub>kata-tomat</sub>
+16. Ini gambar tomat.  
+   <sub>gambar-tomat</sub>
+17. nanas  
+   <sub>kata-nanas</sub>
+18. Ini gambar nanas.  
+   <sub>gambar-nanas</sub>
+19. semut  
+   <sub>kata-semut</sub>
+20. Ini gambar semut.  
+   <sub>gambar-semut</sub>
+
+### G18 (voice: Sulafat, gaya: huruf)
+
+1. kotak  
+   <sub>kata-kotak</sub>
+2. Ini gambar kotak.  
+   <sub>gambar-kotak</sub>
+3. sepatu  
+   <sub>kata-sepatu</sub>
+4. Ini gambar sepatu.  
+   <sub>gambar-sepatu</sub>
+5. kelinci  
+   <sub>kata-kelinci</sub>
+6. Ini gambar kelinci.  
+   <sub>gambar-kelinci</sub>
+7. sepeda  
+   <sub>kata-sepeda</sub>
+8. Ini gambar sepeda.  
+   <sub>gambar-sepeda</sub>
+9. kereta  
+   <sub>kata-kereta</sub>
+10. Ini gambar kereta.  
+   <sub>gambar-kereta</sub>
+11. kelapa  
+   <sub>kata-kelapa</sub>
+12. Ini gambar kelapa.  
+   <sub>gambar-kelapa</sub>
+13. pesawat  
+   <sub>kata-pesawat</sub>
+14. Ini gambar pesawat.  
+   <sub>gambar-pesawat</sub>
+15. boneka  
+   <sub>kata-boneka</sub>
+16. Ini gambar boneka.  
+   <sub>gambar-boneka</sub>
+17. bus  
+   <sub>kata-bus</sub>
+18. Ini gambar bus.  
+   <sub>gambar-bus</sub>
+19. sayur  
+   <sub>kata-sayur</sub>
+20. Ini gambar sayur.  
+   <sub>gambar-sayur</sub>
+
+### G19 (voice: Sulafat, gaya: huruf)
+
+1. tenda  
+   <sub>kata-tenda</sub>
+2. Ini gambar tenda.  
+   <sub>gambar-tenda</sub>
+3. raja  
+   <sub>kata-raja</sub>
+4. Ini gambar raja.  
+   <sub>gambar-raja</sub>
+5. Ayo susun kata bola!  
+   <sub>susun-bola</sub>
+6. Ayo susun kata buku!  
+   <sub>susun-buku</sub>
+7. Ayo susun kata sapi!  
+   <sub>susun-sapi</sub>
+8. Ayo susun kata roti!  
+   <sub>susun-roti</sub>
+9. Ayo susun kata topi!  
+   <sub>susun-topi</sub>
+10. Ayo susun kata kuda!  
+   <sub>susun-kuda</sub>
+11. Ayo susun kata susu!  
+   <sub>susun-susu</sub>
+12. Ayo susun kata gigi!  
+   <sub>susun-gigi</sub>
+13. Ayo susun kata rusa!  
+   <sub>susun-rusa</sub>
+14. Ayo susun kata kopi!  
+   <sub>susun-kopi</sub>
+15. Ayo susun kata sapu!  
+   <sub>susun-sapu</sub>
+16. Ayo susun kata baju!  
+   <sub>susun-baju</sub>
+17. Ayo susun kata dadu!  
+   <sub>susun-dadu</sub>
+18. Ayo susun kata keju!  
+   <sub>susun-keju</sub>
+19. Ayo susun kata ikan!  
+   <sub>susun-ikan</sub>
+20. Ayo susun kata bulan!  
+   <sub>susun-bulan</sub>
+
+### G20 (voice: Sulafat, gaya: huruf)
+
+1. Ayo susun kata kapal!  
+   <sub>susun-kapal</sub>
+2. Ayo susun kata mobil!  
+   <sub>susun-mobil</sub>
+3. Ayo susun kata apel!  
+   <sub>susun-apel</sub>
+4. Ayo susun kata jeruk!  
+   <sub>susun-jeruk</sub>
+5. Ayo susun kata telur!  
+   <sub>susun-telur</sub>
+6. Ayo susun kata gajah!  
+   <sub>susun-gajah</sub>
+7. Ayo susun kata hujan!  
+   <sub>susun-hujan</sub>
+8. Ayo susun kata tomat!  
+   <sub>susun-tomat</sub>
+9. Ayo susun kata nanas!  
+   <sub>susun-nanas</sub>
+10. Ayo susun kata semut!  
+   <sub>susun-semut</sub>
+11. Ayo susun kata kotak!  
+   <sub>susun-kotak</sub>
+12. Ayo susun kata sepatu!  
+   <sub>susun-sepatu</sub>
+13. Ayo susun kata kelinci!  
+   <sub>susun-kelinci</sub>
+14. Ayo susun kata sepeda!  
+   <sub>susun-sepeda</sub>
+15. Ayo susun kata kereta!  
+   <sub>susun-kereta</sub>
+16. Ayo susun kata kelapa!  
+   <sub>susun-kelapa</sub>
+17. Ayo susun kata pesawat!  
+   <sub>susun-pesawat</sub>
+18. Ayo susun kata boneka!  
+   <sub>susun-boneka</sub>
+19. Ayo susun kata bus!  
+   <sub>susun-bus</sub>
+20. Ayo susun kata sayur!  
+   <sub>susun-sayur</sub>
+
+### G21 (voice: Sulafat, gaya: huruf)
+
+1. Ayo susun kata tenda!  
+   <sub>susun-tenda</sub>
+2. Ayo susun kata raja!  
+   <sub>susun-raja</sub>
+3. Susun hurufnya menjadi kata sapi.  
+   <sub>hurufnya-sapi</sub>
+4. Susun hurufnya menjadi kata rusa.  
+   <sub>hurufnya-rusa</sub>
+5. Susun hurufnya menjadi kata ikan.  
+   <sub>hurufnya-ikan</sub>
+6. Susun hurufnya menjadi kata bola.  
+   <sub>hurufnya-bola</sub>
+7. Susun hurufnya menjadi kata bus.  
+   <sub>hurufnya-bus</sub>
+8. Susun hurufnya menjadi kata kereta.  
+   <sub>hurufnya-kereta</sub>
+9. Susun hurufnya menjadi kata sayur.  
+   <sub>hurufnya-sayur</sub>
+10. Susun hurufnya menjadi kata gajah.  
+   <sub>hurufnya-gajah</sub>
+11. Susun hurufnya menjadi kata tenda.  
+   <sub>hurufnya-tenda</sub>
+12. Susun hurufnya menjadi kata raja.  
+   <sub>hurufnya-raja</sub>
+13. ini bola.  
+   <sub>kalimat-1</sub>
+14. ini  
+   <sub>kata-ini</sub>
+15. aku minum susu.  
+   <sub>kalimat-2</sub>
+16. aku  
+   <sub>kata-aku</sub>
+17. minum  
+   <sub>kata-minum</sub>
+18. kio main bola.  
+   <sub>kalimat-3</sub>
+19. kio  
+   <sub>kata-kio</sub>
+20. main  
+   <sub>kata-main</sub>
+
+### G22 (voice: Sulafat, gaya: huruf)
+
+1. papap baca buku.  
+   <sub>kalimat-4</sub>
+2. papap  
+   <sub>kata-papap</sub>
+3. baca  
+   <sub>kata-baca</sub>
+4. kaka el naik sepeda.  
+   <sub>kalimat-5</sub>
+5. kaka  
+   <sub>kata-kaka</sub>
+6. naik  
+   <sub>kata-naik</sub>
+
+### L06 (voice: Puck, gaya: tokoh)
+
+1. Halo! Bapak menjaga taman ini.  
+   <sub>T-P3-1</sub>
+2. Ada potongan kata yang terpisah. Gabungkan supaya jadi kata yang cocok dengan gambarnya.  
+   <sub>T-P3-2</sub>
+3. Wah, kamu pandai menyambung kata!  
+   <sub>T-P3-win</sub>
+4. Simsalabim! Kakak pesulap kata.  
+   <sub>T-P4-1</sub>
+5. Baca tulisan yang muncul, lalu ketuk gambar yang cocok. Kalau bingung, tekan tombol bantu baca.  
+   <sub>T-P4-2</sub>
+6. Ajaib! Kamu sudah bisa membaca sendiri.  
+   <sub>T-P4-win</sub>
+
+### P05 (voice: Aoede, gaya: tokoh)
+
+1. Hai! Kakak suka bercerita.  
+   <sub>T-P2-1</sub>
+2. Dengarkan suara Kakak baik-baik, lalu ketuk tulisan yang bunyinya sama.  
+   <sub>T-P2-2</sub>
+3. Hebat! Telingamu tajam sekali.  
+   <sub>T-P2-win</sub>
+4. Cucuku yang pintar, Nenek punya kalimat yang berantakan.  
+   <sub>T-P5-1</sub>
+5. Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar.  
+   <sub>T-P5-2</sub>
+6. Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat!  
+   <sub>T-P5-win</sub>

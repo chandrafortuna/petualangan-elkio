@@ -26,22 +26,22 @@ grp(1, 'Pembuka level', 'narator');
 LEVELS.forEach(L => add(`intro-L${L.id}`, L.intro)); add('intro-taman', TAMAN.intro);
 grp(1, 'Dialog tokoh: 10 level', 'tokoh');
 for (const L of LEVELS) for (const p of L.posts) { who = p.npc; [].concat(p.say).forEach((s, i) => add(`L${L.id}-P${p.n}-${i + 1}`, s)); add(`L${L.id}-P${p.n}-win`, p.win); }
-grp(1, 'Taman Huruf: dialog tokoh', 'tokoh');
+grp(4, 'Taman Huruf: dialog tokoh', 'tokoh');
 for (const p of TAMAN.posts) { who = p.npc; p.say.forEach((s, i) => add(`T-P${p.n}-${i + 1}`, s)); add(`T-P${p.n}-win`, p.win); }
-grp(1, 'Taman Huruf: petunjuk dan pujian', 'tk');
+grp(4, 'Taman Huruf: petunjuk dan pujian', 'tk');
 for (const s of ['Baca katanya, lalu ketuk gambar yang cocok.', 'Lihat gambarnya.', 'Susun kata-katanya menjadi kalimat, mulai dari kata pertama.', 'Ayo susun kalimat berikutnya!', 'Ketuk tulisan yang bunyinya', 'Kamu menemukan semua balon huruf!', 'Ada balon huruf tersembunyi di sini!', 'Kumpulkan semuanya, lalu susun menjadi kata.', 'Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!', 'Huruf besar dan kecil', 'Huruf besar saja', 'Huruf kecil saja']) add('tk-' + slug(s).slice(0, 28), s);
 for (const s of ['Coba lagi, yuk!', 'Hampir!', 'Coba lagi, ya.', 'Belum, ayo coba yang lain.', 'Pintar!', 'Hebat!', 'Betul!', 'Keren!', 'Bagus sekali!']) add('puji-' + slug(s), s);
 for (let n = 1; n <= 5; n++) add(`tk-masih-${n}`, `Masih ada ${n} balon lagi.`);
-grp(1, 'Taman Huruf: nama huruf', 'huruf');
+grp(4, 'Taman Huruf: nama huruf', 'huruf');
 const NAMA = H.NAMA;
 for (const c of 'abcdefghijklmnopqrstuvwxyz') add(`huruf-${c}`, `Huruf ${NAMA[c]}!`);
 for (const c of 'abcdefghijklmnopqrstuvwxyz') add(`nama-${c}`, NAMA[c]);
 for (const c of 'abcdefghijklmnoprstuwyz') for (const [a, b] of [['besar', 'kecil'], ['kecil', 'besar']]) { add(`pasang-${c}-${a}`, `Ini huruf ${NAMA[c]} ${a}.`); add(`tanya-${c}-${b}`, `Mana huruf ${NAMA[c]} ${b}?`); }
-grp(1, 'Taman Huruf: suku kata (tulis huruf kecil, baca sebagai satu bunyi)', 'huruf');
+grp(4, 'Taman Huruf: suku kata (tulis huruf kecil, baca sebagai satu bunyi)', 'huruf');
 const syl = new Set(); for (const k of 'bkmsptdlrn') for (const v of 'aiueo') syl.add(k + v);
 Object.values(H.KATA_TK).flat().forEach(w => w[0].toLowerCase().split('-').forEach(s => syl.add(s)));
 [...syl].forEach(s => add(`suku-${s}`, s));
-grp(1, 'Taman Huruf: kata dan kalimat', 'huruf');
+grp(4, 'Taman Huruf: kata dan kalimat', 'huruf');
 const words = [...Object.values(H.KATA_TK).flat().map(w => w[0].replace(/-/g, '').toLowerCase()), ...LEVELS.map(l => l.hunt.word.toLowerCase())];
 for (const w of new Set(words)) { add(`kata-${w}`, w); add(`gambar-${w}`, `Ini gambar ${w}.`); }
 for (const w of new Set(words)) add(`susun-${w}`, `Ayo susun kata ${w}!`);

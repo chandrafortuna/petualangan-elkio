@@ -67,9 +67,10 @@ Perintah ini memotong diam di awal dan akhir, menyamakan volume, mengubah ke mp3
 
 ## 5. Urutan kerja yang disarankan
 
-1. **Prioritas 1** (547 kalimat, 14.120 karakter): pembuka level, dialog tokoh, dan seluruh Taman Huruf. Ini yang paling sering didengar, dan paling penting untuk Kio.
+1. **Prioritas 1** (160 kalimat, 8.437 karakter): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
 2. **Prioritas 2** (90 kalimat, 3.957 karakter): narasi sistem, instruksi mini game, dan umpan balik.
 3. **Prioritas 3** (392 kalimat, 16.768 karakter): pertanyaan soal.
+4. **Prioritas 4** (387 kalimat, 5.683 karakter): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
 
 Jawaban pilihan ganda, angka acak, harga, dan jam tidak dibuat suaranya. Bagian itu tetap dibacakan suara HP.
 
@@ -262,428 +263,6 @@ Gaya: **Tokoh** (`tokoh`)
 | `L10-P5-1` | Ini ujian terakhirmu, Penjelajah Nusantara! | Puck |  |
 | `L10-P5-2` | Cocokkan kartu-kartu pahlawan dan jasanya. Semangat! | Puck |  |
 | `L10-P5-win` | Selamat! Kamu sudah menjelajahi seluruh nusantara! | Puck |  |
-
-### Taman Huruf: dialog tokoh
-
-Gaya: **Tokoh** (`tokoh`)
-
-| ID | Teks | Suara | |
-|---|---|---|---|
-| `T-P1-1` | Halo, Kio! Bu Guru punya huruf besar dan huruf kecil. | Sulafat |  |
-| `T-P1-2` | Setiap huruf besar punya pasangan huruf kecil. Ayo cari pasangannya! | Sulafat |  |
-| `T-P1-win` | Pintar! Kamu sudah kenal huruf besar dan huruf kecil. | Sulafat |  |
-| `T-P2-1` | Hai! Kakak suka bercerita. | Aoede |  |
-| `T-P2-2` | Dengarkan suara Kakak baik-baik, lalu ketuk tulisan yang bunyinya sama. | Aoede |  |
-| `T-P2-win` | Hebat! Telingamu tajam sekali. | Aoede |  |
-| `T-P3-1` | Halo! Bapak menjaga taman ini. | Puck |  |
-| `T-P3-2` | Ada potongan kata yang terpisah. Gabungkan supaya jadi kata yang cocok dengan gambarnya. | Puck |  |
-| `T-P3-win` | Wah, kamu pandai menyambung kata! | Puck |  |
-| `T-P4-1` | Simsalabim! Kakak pesulap kata. | Puck |  |
-| `T-P4-2` | Baca tulisan yang muncul, lalu ketuk gambar yang cocok. Kalau bingung, tekan tombol bantu baca. | Puck |  |
-| `T-P4-win` | Ajaib! Kamu sudah bisa membaca sendiri. | Puck |  |
-| `T-P5-1` | Cucuku yang pintar, Nenek punya kalimat yang berantakan. | Aoede |  |
-| `T-P5-2` | Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar. | Aoede |  |
-| `T-P5-win` | Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat! | Aoede |  |
-
-### Taman Huruf: petunjuk dan pujian
-
-Gaya: **Guru TK** (`tk`)
-
-| ID | Teks | Suara | |
-|---|---|---|---|
-| `tk-baca-katanya-lalu-ketuk-gamb` | Baca katanya, lalu ketuk gambar yang cocok. | Sulafat |  |
-| `tk-lihat-gambarnya` | Lihat gambarnya. | Sulafat |  |
-| `tk-susun-kata-katanya-menjadi-k` | Susun kata-katanya menjadi kalimat, mulai dari kata pertama. | Sulafat |  |
-| `tk-ayo-susun-kalimat-berikutnya` | Ayo susun kalimat berikutnya! | Sulafat |  |
-| `tk-ketuk-tulisan-yang-bunyinya` | Ketuk tulisan yang bunyinya | Sulafat |  |
-| `tk-kamu-menemukan-semua-balon-h` | Kamu menemukan semua balon huruf! | Sulafat |  |
-| `tk-ada-balon-huruf-tersembunyi-` | Ada balon huruf tersembunyi di sini! | Sulafat |  |
-| `tk-kumpulkan-semuanya-lalu-susu` | Kumpulkan semuanya, lalu susun menjadi kata. | Sulafat |  |
-| `tk-hebat-kamu-sudah-menyelesaik` | Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca! | Sulafat |  |
-| `tk-huruf-besar-dan-kecil` | Huruf besar dan kecil | Sulafat |  |
-| `tk-huruf-besar-saja` | Huruf besar saja | Sulafat |  |
-| `tk-huruf-kecil-saja` | Huruf kecil saja | Sulafat |  |
-| `puji-coba-lagi-yuk` | Coba lagi, yuk! | Sulafat |  |
-| `puji-hampir` | Hampir! | Sulafat |  |
-| `puji-coba-lagi-ya` | Coba lagi, ya. | Sulafat |  |
-| `puji-belum-ayo-coba-yang-lain` | Belum, ayo coba yang lain. | Sulafat |  |
-| `puji-pintar` | Pintar! | Sulafat |  |
-| `puji-hebat` | Hebat! | Sulafat |  |
-| `puji-betul` | Betul! | Sulafat |  |
-| `puji-keren` | Keren! | Sulafat |  |
-| `puji-bagus-sekali` | Bagus sekali! | Sulafat |  |
-| `tk-masih-1` | Masih ada 1 balon lagi. | Sulafat |  |
-| `tk-masih-2` | Masih ada 2 balon lagi. | Sulafat |  |
-| `tk-masih-3` | Masih ada 3 balon lagi. | Sulafat |  |
-| `tk-masih-4` | Masih ada 4 balon lagi. | Sulafat |  |
-| `tk-masih-5` | Masih ada 5 balon lagi. | Sulafat |  |
-
-### Taman Huruf: nama huruf
-
-Gaya: **Huruf & suku kata** (`huruf`)
-
-| ID | Teks | Suara | |
-|---|---|---|---|
-| `huruf-a` | Huruf a! | Sulafat |  |
-| `huruf-b` | Huruf be! | Sulafat |  |
-| `huruf-c` | Huruf ce! | Sulafat |  |
-| `huruf-d` | Huruf de! | Sulafat |  |
-| `huruf-e` | Huruf e! | Sulafat |  |
-| `huruf-f` | Huruf ef! | Sulafat |  |
-| `huruf-g` | Huruf ge! | Sulafat |  |
-| `huruf-h` | Huruf ha! | Sulafat |  |
-| `huruf-i` | Huruf i! | Sulafat |  |
-| `huruf-j` | Huruf je! | Sulafat |  |
-| `huruf-k` | Huruf ka! | Sulafat |  |
-| `huruf-l` | Huruf el! | Sulafat |  |
-| `huruf-m` | Huruf em! | Sulafat |  |
-| `huruf-n` | Huruf en! | Sulafat |  |
-| `huruf-o` | Huruf o! | Sulafat |  |
-| `huruf-p` | Huruf pe! | Sulafat |  |
-| `huruf-q` | Huruf ki! | Sulafat |  |
-| `huruf-r` | Huruf er! | Sulafat |  |
-| `huruf-s` | Huruf es! | Sulafat |  |
-| `huruf-t` | Huruf te! | Sulafat |  |
-| `huruf-u` | Huruf u! | Sulafat |  |
-| `huruf-v` | Huruf ve! | Sulafat |  |
-| `huruf-w` | Huruf we! | Sulafat |  |
-| `huruf-x` | Huruf eks! | Sulafat |  |
-| `huruf-y` | Huruf ye! | Sulafat |  |
-| `huruf-z` | Huruf zet! | Sulafat |  |
-| `nama-a` | a | Sulafat |  |
-| `nama-b` | be | Sulafat |  |
-| `nama-c` | ce | Sulafat |  |
-| `nama-d` | de | Sulafat |  |
-| `nama-e` | e | Sulafat |  |
-| `nama-f` | ef | Sulafat |  |
-| `nama-g` | ge | Sulafat |  |
-| `nama-h` | ha | Sulafat |  |
-| `nama-i` | i | Sulafat |  |
-| `nama-j` | je | Sulafat |  |
-| `nama-k` | ka | Sulafat |  |
-| `nama-l` | el | Sulafat |  |
-| `nama-m` | em | Sulafat |  |
-| `nama-n` | en | Sulafat |  |
-| `nama-o` | o | Sulafat |  |
-| `nama-p` | pe | Sulafat |  |
-| `nama-q` | ki | Sulafat |  |
-| `nama-r` | er | Sulafat |  |
-| `nama-s` | es | Sulafat |  |
-| `nama-t` | te | Sulafat |  |
-| `nama-u` | u | Sulafat |  |
-| `nama-v` | ve | Sulafat |  |
-| `nama-w` | we | Sulafat |  |
-| `nama-x` | eks | Sulafat |  |
-| `nama-y` | ye | Sulafat |  |
-| `nama-z` | zet | Sulafat |  |
-| `pasang-a-besar` | Ini huruf a besar. | Sulafat |  |
-| `tanya-a-kecil` | Mana huruf a kecil? | Sulafat |  |
-| `pasang-a-kecil` | Ini huruf a kecil. | Sulafat |  |
-| `tanya-a-besar` | Mana huruf a besar? | Sulafat |  |
-| `pasang-b-besar` | Ini huruf be besar. | Sulafat |  |
-| `tanya-b-kecil` | Mana huruf be kecil? | Sulafat |  |
-| `pasang-b-kecil` | Ini huruf be kecil. | Sulafat |  |
-| `tanya-b-besar` | Mana huruf be besar? | Sulafat |  |
-| `pasang-c-besar` | Ini huruf ce besar. | Sulafat |  |
-| `tanya-c-kecil` | Mana huruf ce kecil? | Sulafat |  |
-| `pasang-c-kecil` | Ini huruf ce kecil. | Sulafat |  |
-| `tanya-c-besar` | Mana huruf ce besar? | Sulafat |  |
-| `pasang-d-besar` | Ini huruf de besar. | Sulafat |  |
-| `tanya-d-kecil` | Mana huruf de kecil? | Sulafat |  |
-| `pasang-d-kecil` | Ini huruf de kecil. | Sulafat |  |
-| `tanya-d-besar` | Mana huruf de besar? | Sulafat |  |
-| `pasang-e-besar` | Ini huruf e besar. | Sulafat |  |
-| `tanya-e-kecil` | Mana huruf e kecil? | Sulafat |  |
-| `pasang-e-kecil` | Ini huruf e kecil. | Sulafat |  |
-| `tanya-e-besar` | Mana huruf e besar? | Sulafat |  |
-| `pasang-f-besar` | Ini huruf ef besar. | Sulafat |  |
-| `tanya-f-kecil` | Mana huruf ef kecil? | Sulafat |  |
-| `pasang-f-kecil` | Ini huruf ef kecil. | Sulafat |  |
-| `tanya-f-besar` | Mana huruf ef besar? | Sulafat |  |
-| `pasang-g-besar` | Ini huruf ge besar. | Sulafat |  |
-| `tanya-g-kecil` | Mana huruf ge kecil? | Sulafat |  |
-| `pasang-g-kecil` | Ini huruf ge kecil. | Sulafat |  |
-| `tanya-g-besar` | Mana huruf ge besar? | Sulafat |  |
-| `pasang-h-besar` | Ini huruf ha besar. | Sulafat |  |
-| `tanya-h-kecil` | Mana huruf ha kecil? | Sulafat |  |
-| `pasang-h-kecil` | Ini huruf ha kecil. | Sulafat |  |
-| `tanya-h-besar` | Mana huruf ha besar? | Sulafat |  |
-| `pasang-i-besar` | Ini huruf i besar. | Sulafat |  |
-| `tanya-i-kecil` | Mana huruf i kecil? | Sulafat |  |
-| `pasang-i-kecil` | Ini huruf i kecil. | Sulafat |  |
-| `tanya-i-besar` | Mana huruf i besar? | Sulafat |  |
-| `pasang-j-besar` | Ini huruf je besar. | Sulafat |  |
-| `tanya-j-kecil` | Mana huruf je kecil? | Sulafat |  |
-| `pasang-j-kecil` | Ini huruf je kecil. | Sulafat |  |
-| `tanya-j-besar` | Mana huruf je besar? | Sulafat |  |
-| `pasang-k-besar` | Ini huruf ka besar. | Sulafat |  |
-| `tanya-k-kecil` | Mana huruf ka kecil? | Sulafat |  |
-| `pasang-k-kecil` | Ini huruf ka kecil. | Sulafat |  |
-| `tanya-k-besar` | Mana huruf ka besar? | Sulafat |  |
-| `pasang-l-besar` | Ini huruf el besar. | Sulafat |  |
-| `tanya-l-kecil` | Mana huruf el kecil? | Sulafat |  |
-| `pasang-l-kecil` | Ini huruf el kecil. | Sulafat |  |
-| `tanya-l-besar` | Mana huruf el besar? | Sulafat |  |
-| `pasang-m-besar` | Ini huruf em besar. | Sulafat |  |
-| `tanya-m-kecil` | Mana huruf em kecil? | Sulafat |  |
-| `pasang-m-kecil` | Ini huruf em kecil. | Sulafat |  |
-| `tanya-m-besar` | Mana huruf em besar? | Sulafat |  |
-| `pasang-n-besar` | Ini huruf en besar. | Sulafat |  |
-| `tanya-n-kecil` | Mana huruf en kecil? | Sulafat |  |
-| `pasang-n-kecil` | Ini huruf en kecil. | Sulafat |  |
-| `tanya-n-besar` | Mana huruf en besar? | Sulafat |  |
-| `pasang-o-besar` | Ini huruf o besar. | Sulafat |  |
-| `tanya-o-kecil` | Mana huruf o kecil? | Sulafat |  |
-| `pasang-o-kecil` | Ini huruf o kecil. | Sulafat |  |
-| `tanya-o-besar` | Mana huruf o besar? | Sulafat |  |
-| `pasang-p-besar` | Ini huruf pe besar. | Sulafat |  |
-| `tanya-p-kecil` | Mana huruf pe kecil? | Sulafat |  |
-| `pasang-p-kecil` | Ini huruf pe kecil. | Sulafat |  |
-| `tanya-p-besar` | Mana huruf pe besar? | Sulafat |  |
-| `pasang-r-besar` | Ini huruf er besar. | Sulafat |  |
-| `tanya-r-kecil` | Mana huruf er kecil? | Sulafat |  |
-| `pasang-r-kecil` | Ini huruf er kecil. | Sulafat |  |
-| `tanya-r-besar` | Mana huruf er besar? | Sulafat |  |
-| `pasang-s-besar` | Ini huruf es besar. | Sulafat |  |
-| `tanya-s-kecil` | Mana huruf es kecil? | Sulafat |  |
-| `pasang-s-kecil` | Ini huruf es kecil. | Sulafat |  |
-| `tanya-s-besar` | Mana huruf es besar? | Sulafat |  |
-| `pasang-t-besar` | Ini huruf te besar. | Sulafat |  |
-| `tanya-t-kecil` | Mana huruf te kecil? | Sulafat |  |
-| `pasang-t-kecil` | Ini huruf te kecil. | Sulafat |  |
-| `tanya-t-besar` | Mana huruf te besar? | Sulafat |  |
-| `pasang-u-besar` | Ini huruf u besar. | Sulafat |  |
-| `tanya-u-kecil` | Mana huruf u kecil? | Sulafat |  |
-| `pasang-u-kecil` | Ini huruf u kecil. | Sulafat |  |
-| `tanya-u-besar` | Mana huruf u besar? | Sulafat |  |
-| `pasang-w-besar` | Ini huruf we besar. | Sulafat |  |
-| `tanya-w-kecil` | Mana huruf we kecil? | Sulafat |  |
-| `pasang-w-kecil` | Ini huruf we kecil. | Sulafat |  |
-| `tanya-w-besar` | Mana huruf we besar? | Sulafat |  |
-| `pasang-y-besar` | Ini huruf ye besar. | Sulafat |  |
-| `tanya-y-kecil` | Mana huruf ye kecil? | Sulafat |  |
-| `pasang-y-kecil` | Ini huruf ye kecil. | Sulafat |  |
-| `tanya-y-besar` | Mana huruf ye besar? | Sulafat |  |
-| `pasang-z-besar` | Ini huruf zet besar. | Sulafat |  |
-| `tanya-z-kecil` | Mana huruf zet kecil? | Sulafat |  |
-| `pasang-z-kecil` | Ini huruf zet kecil. | Sulafat |  |
-| `tanya-z-besar` | Mana huruf zet besar? | Sulafat |  |
-
-### Taman Huruf: suku kata (tulis huruf kecil, baca sebagai satu bunyi)
-
-Gaya: **Huruf & suku kata** (`huruf`)
-
-| ID | Teks | Suara | |
-|---|---|---|---|
-| `suku-ba` | ba | Sulafat |  |
-| `suku-bi` | bi | Sulafat |  |
-| `suku-bu` | bu | Sulafat |  |
-| `suku-bo` | bo | Sulafat |  |
-| `suku-ku` | ku | Sulafat |  |
-| `suku-ke` | ke | Sulafat |  |
-| `suku-ko` | ko | Sulafat |  |
-| `suku-ma` | ma | Sulafat |  |
-| `suku-mi` | mi | Sulafat |  |
-| `suku-mu` | mu | Sulafat |  |
-| `suku-me` | me | Sulafat |  |
-| `suku-mo` | mo | Sulafat |  |
-| `suku-sa` | sa | Sulafat |  |
-| `suku-si` | si | Sulafat |  |
-| `suku-su` | su | Sulafat |  |
-| `suku-se` | se | Sulafat |  |
-| `suku-so` | so | Sulafat |  |
-| `suku-pa` | pa | Sulafat |  |
-| `suku-pi` | pi | Sulafat |  |
-| `suku-pu` | pu | Sulafat |  |
-| `suku-po` | po | Sulafat |  |
-| `suku-ta` | ta | Sulafat |  |
-| `suku-ti` | ti | Sulafat |  |
-| `suku-tu` | tu | Sulafat |  |
-| `suku-to` | to | Sulafat |  |
-| `suku-da` | da | Sulafat |  |
-| `suku-di` | di | Sulafat |  |
-| `suku-du` | du | Sulafat |  |
-| `suku-do` | do | Sulafat |  |
-| `suku-la` | la | Sulafat |  |
-| `suku-li` | li | Sulafat |  |
-| `suku-lu` | lu | Sulafat |  |
-| `suku-le` | le | Sulafat |  |
-| `suku-lo` | lo | Sulafat |  |
-| `suku-ra` | ra | Sulafat |  |
-| `suku-ri` | ri | Sulafat |  |
-| `suku-ru` | ru | Sulafat |  |
-| `suku-re` | re | Sulafat |  |
-| `suku-ro` | ro | Sulafat |  |
-| `suku-na` | na | Sulafat |  |
-| `suku-ni` | ni | Sulafat |  |
-| `suku-nu` | nu | Sulafat |  |
-| `suku-ne` | ne | Sulafat |  |
-| `suku-no` | no | Sulafat |  |
-| `suku-gi` | gi | Sulafat |  |
-| `suku-ju` | ju | Sulafat |  |
-| `suku-kan` | kan | Sulafat |  |
-| `suku-lan` | lan | Sulafat |  |
-| `suku-pal` | pal | Sulafat |  |
-| `suku-bil` | bil | Sulafat |  |
-| `suku-pel` | pel | Sulafat |  |
-| `suku-ruk` | ruk | Sulafat |  |
-| `suku-lur` | lur | Sulafat |  |
-| `suku-ga` | ga | Sulafat |  |
-| `suku-jah` | jah | Sulafat |  |
-| `suku-hu` | hu | Sulafat |  |
-| `suku-jan` | jan | Sulafat |  |
-| `suku-mat` | mat | Sulafat |  |
-| `suku-nas` | nas | Sulafat |  |
-| `suku-mut` | mut | Sulafat |  |
-| `suku-tak` | tak | Sulafat |  |
-| `suku-lin` | lin | Sulafat |  |
-| `suku-ci` | ci | Sulafat |  |
-| `suku-wat` | wat | Sulafat |  |
-
-### Taman Huruf: kata dan kalimat
-
-Gaya: **Huruf & suku kata** (`huruf`)
-
-| ID | Teks | Suara | |
-|---|---|---|---|
-| `kata-bola` | bola | Sulafat |  |
-| `gambar-bola` | Ini gambar bola. | Sulafat |  |
-| `kata-buku` | buku | Sulafat |  |
-| `gambar-buku` | Ini gambar buku. | Sulafat |  |
-| `kata-sapi` | sapi | Sulafat |  |
-| `gambar-sapi` | Ini gambar sapi. | Sulafat |  |
-| `kata-roti` | roti | Sulafat |  |
-| `gambar-roti` | Ini gambar roti. | Sulafat |  |
-| `kata-topi` | topi | Sulafat |  |
-| `gambar-topi` | Ini gambar topi. | Sulafat |  |
-| `kata-kuda` | kuda | Sulafat |  |
-| `gambar-kuda` | Ini gambar kuda. | Sulafat |  |
-| `kata-susu` | susu | Sulafat |  |
-| `gambar-susu` | Ini gambar susu. | Sulafat |  |
-| `kata-gigi` | gigi | Sulafat |  |
-| `gambar-gigi` | Ini gambar gigi. | Sulafat |  |
-| `kata-rusa` | rusa | Sulafat |  |
-| `gambar-rusa` | Ini gambar rusa. | Sulafat |  |
-| `kata-kopi` | kopi | Sulafat |  |
-| `gambar-kopi` | Ini gambar kopi. | Sulafat |  |
-| `kata-sapu` | sapu | Sulafat |  |
-| `gambar-sapu` | Ini gambar sapu. | Sulafat |  |
-| `kata-baju` | baju | Sulafat |  |
-| `gambar-baju` | Ini gambar baju. | Sulafat |  |
-| `kata-dadu` | dadu | Sulafat |  |
-| `gambar-dadu` | Ini gambar dadu. | Sulafat |  |
-| `kata-keju` | keju | Sulafat |  |
-| `gambar-keju` | Ini gambar keju. | Sulafat |  |
-| `kata-ikan` | ikan | Sulafat |  |
-| `gambar-ikan` | Ini gambar ikan. | Sulafat |  |
-| `kata-bulan` | bulan | Sulafat |  |
-| `gambar-bulan` | Ini gambar bulan. | Sulafat |  |
-| `kata-kapal` | kapal | Sulafat |  |
-| `gambar-kapal` | Ini gambar kapal. | Sulafat |  |
-| `kata-mobil` | mobil | Sulafat |  |
-| `gambar-mobil` | Ini gambar mobil. | Sulafat |  |
-| `kata-apel` | apel | Sulafat |  |
-| `gambar-apel` | Ini gambar apel. | Sulafat |  |
-| `kata-jeruk` | jeruk | Sulafat |  |
-| `gambar-jeruk` | Ini gambar jeruk. | Sulafat |  |
-| `kata-telur` | telur | Sulafat |  |
-| `gambar-telur` | Ini gambar telur. | Sulafat |  |
-| `kata-gajah` | gajah | Sulafat |  |
-| `gambar-gajah` | Ini gambar gajah. | Sulafat |  |
-| `kata-hujan` | hujan | Sulafat |  |
-| `gambar-hujan` | Ini gambar hujan. | Sulafat |  |
-| `kata-tomat` | tomat | Sulafat |  |
-| `gambar-tomat` | Ini gambar tomat. | Sulafat |  |
-| `kata-nanas` | nanas | Sulafat |  |
-| `gambar-nanas` | Ini gambar nanas. | Sulafat |  |
-| `kata-semut` | semut | Sulafat |  |
-| `gambar-semut` | Ini gambar semut. | Sulafat |  |
-| `kata-kotak` | kotak | Sulafat |  |
-| `gambar-kotak` | Ini gambar kotak. | Sulafat |  |
-| `kata-sepatu` | sepatu | Sulafat |  |
-| `gambar-sepatu` | Ini gambar sepatu. | Sulafat |  |
-| `kata-kelinci` | kelinci | Sulafat |  |
-| `gambar-kelinci` | Ini gambar kelinci. | Sulafat |  |
-| `kata-sepeda` | sepeda | Sulafat |  |
-| `gambar-sepeda` | Ini gambar sepeda. | Sulafat |  |
-| `kata-kereta` | kereta | Sulafat |  |
-| `gambar-kereta` | Ini gambar kereta. | Sulafat |  |
-| `kata-kelapa` | kelapa | Sulafat |  |
-| `gambar-kelapa` | Ini gambar kelapa. | Sulafat |  |
-| `kata-pesawat` | pesawat | Sulafat |  |
-| `gambar-pesawat` | Ini gambar pesawat. | Sulafat |  |
-| `kata-boneka` | boneka | Sulafat |  |
-| `gambar-boneka` | Ini gambar boneka. | Sulafat |  |
-| `kata-bus` | bus | Sulafat |  |
-| `gambar-bus` | Ini gambar bus. | Sulafat |  |
-| `kata-sayur` | sayur | Sulafat |  |
-| `gambar-sayur` | Ini gambar sayur. | Sulafat |  |
-| `kata-tenda` | tenda | Sulafat |  |
-| `gambar-tenda` | Ini gambar tenda. | Sulafat |  |
-| `kata-raja` | raja | Sulafat |  |
-| `gambar-raja` | Ini gambar raja. | Sulafat |  |
-| `susun-bola` | Ayo susun kata bola! | Sulafat |  |
-| `susun-buku` | Ayo susun kata buku! | Sulafat |  |
-| `susun-sapi` | Ayo susun kata sapi! | Sulafat |  |
-| `susun-roti` | Ayo susun kata roti! | Sulafat |  |
-| `susun-topi` | Ayo susun kata topi! | Sulafat |  |
-| `susun-kuda` | Ayo susun kata kuda! | Sulafat |  |
-| `susun-susu` | Ayo susun kata susu! | Sulafat |  |
-| `susun-gigi` | Ayo susun kata gigi! | Sulafat |  |
-| `susun-rusa` | Ayo susun kata rusa! | Sulafat |  |
-| `susun-kopi` | Ayo susun kata kopi! | Sulafat |  |
-| `susun-sapu` | Ayo susun kata sapu! | Sulafat |  |
-| `susun-baju` | Ayo susun kata baju! | Sulafat |  |
-| `susun-dadu` | Ayo susun kata dadu! | Sulafat |  |
-| `susun-keju` | Ayo susun kata keju! | Sulafat |  |
-| `susun-ikan` | Ayo susun kata ikan! | Sulafat |  |
-| `susun-bulan` | Ayo susun kata bulan! | Sulafat |  |
-| `susun-kapal` | Ayo susun kata kapal! | Sulafat |  |
-| `susun-mobil` | Ayo susun kata mobil! | Sulafat |  |
-| `susun-apel` | Ayo susun kata apel! | Sulafat |  |
-| `susun-jeruk` | Ayo susun kata jeruk! | Sulafat |  |
-| `susun-telur` | Ayo susun kata telur! | Sulafat |  |
-| `susun-gajah` | Ayo susun kata gajah! | Sulafat |  |
-| `susun-hujan` | Ayo susun kata hujan! | Sulafat |  |
-| `susun-tomat` | Ayo susun kata tomat! | Sulafat |  |
-| `susun-nanas` | Ayo susun kata nanas! | Sulafat |  |
-| `susun-semut` | Ayo susun kata semut! | Sulafat |  |
-| `susun-kotak` | Ayo susun kata kotak! | Sulafat |  |
-| `susun-sepatu` | Ayo susun kata sepatu! | Sulafat |  |
-| `susun-kelinci` | Ayo susun kata kelinci! | Sulafat |  |
-| `susun-sepeda` | Ayo susun kata sepeda! | Sulafat |  |
-| `susun-kereta` | Ayo susun kata kereta! | Sulafat |  |
-| `susun-kelapa` | Ayo susun kata kelapa! | Sulafat |  |
-| `susun-pesawat` | Ayo susun kata pesawat! | Sulafat |  |
-| `susun-boneka` | Ayo susun kata boneka! | Sulafat |  |
-| `susun-bus` | Ayo susun kata bus! | Sulafat |  |
-| `susun-sayur` | Ayo susun kata sayur! | Sulafat |  |
-| `susun-tenda` | Ayo susun kata tenda! | Sulafat |  |
-| `susun-raja` | Ayo susun kata raja! | Sulafat |  |
-| `hurufnya-sapi` | Susun hurufnya menjadi kata sapi. | Sulafat |  |
-| `hurufnya-rusa` | Susun hurufnya menjadi kata rusa. | Sulafat |  |
-| `hurufnya-ikan` | Susun hurufnya menjadi kata ikan. | Sulafat |  |
-| `hurufnya-bola` | Susun hurufnya menjadi kata bola. | Sulafat |  |
-| `hurufnya-bus` | Susun hurufnya menjadi kata bus. | Sulafat |  |
-| `hurufnya-kereta` | Susun hurufnya menjadi kata kereta. | Sulafat |  |
-| `hurufnya-sayur` | Susun hurufnya menjadi kata sayur. | Sulafat |  |
-| `hurufnya-gajah` | Susun hurufnya menjadi kata gajah. | Sulafat |  |
-| `hurufnya-tenda` | Susun hurufnya menjadi kata tenda. | Sulafat |  |
-| `hurufnya-raja` | Susun hurufnya menjadi kata raja. | Sulafat |  |
-| `kalimat-1` | ini bola. | Sulafat |  |
-| `kata-ini` | ini | Sulafat |  |
-| `kalimat-2` | aku minum susu. | Sulafat |  |
-| `kata-aku` | aku | Sulafat |  |
-| `kata-minum` | minum | Sulafat |  |
-| `kalimat-3` | kio main bola. | Sulafat |  |
-| `kata-kio` | kio | Sulafat |  |
-| `kata-main` | main | Sulafat |  |
-| `kalimat-4` | papap baca buku. | Sulafat |  |
-| `kata-papap` | papap | Sulafat |  |
-| `kata-baca` | baca | Sulafat |  |
-| `kalimat-5` | kaka el naik sepeda. | Sulafat |  |
-| `kata-kaka` | kaka | Sulafat |  |
-| `kata-naik` | naik | Sulafat |  |
 
 ## Prioritas 2
 
@@ -1317,4 +896,428 @@ Gaya: **Soal** (`soal`)
 | `rumah-rumah-joglo` | Gambar ini adalah Rumah Joglo. Rumah adat ini berasal dari provinsi... | Leda |  |
 | `rumah-honai` | Gambar ini adalah Honai. Rumah adat ini berasal dari provinsi... | Leda |  |
 | `rumah-tongkonan` | Gambar ini adalah Tongkonan. Rumah adat ini berasal dari provinsi... | Leda |  |
+
+## Prioritas 4
+
+### Taman Huruf: dialog tokoh
+
+Gaya: **Tokoh** (`tokoh`)
+
+| ID | Teks | Suara | |
+|---|---|---|---|
+| `T-P1-1` | Halo, Kio! Bu Guru punya huruf besar dan huruf kecil. | Sulafat |  |
+| `T-P1-2` | Setiap huruf besar punya pasangan huruf kecil. Ayo cari pasangannya! | Sulafat |  |
+| `T-P1-win` | Pintar! Kamu sudah kenal huruf besar dan huruf kecil. | Sulafat |  |
+| `T-P2-1` | Hai! Kakak suka bercerita. | Aoede |  |
+| `T-P2-2` | Dengarkan suara Kakak baik-baik, lalu ketuk tulisan yang bunyinya sama. | Aoede |  |
+| `T-P2-win` | Hebat! Telingamu tajam sekali. | Aoede |  |
+| `T-P3-1` | Halo! Bapak menjaga taman ini. | Puck |  |
+| `T-P3-2` | Ada potongan kata yang terpisah. Gabungkan supaya jadi kata yang cocok dengan gambarnya. | Puck |  |
+| `T-P3-win` | Wah, kamu pandai menyambung kata! | Puck |  |
+| `T-P4-1` | Simsalabim! Kakak pesulap kata. | Puck |  |
+| `T-P4-2` | Baca tulisan yang muncul, lalu ketuk gambar yang cocok. Kalau bingung, tekan tombol bantu baca. | Puck |  |
+| `T-P4-win` | Ajaib! Kamu sudah bisa membaca sendiri. | Puck |  |
+| `T-P5-1` | Cucuku yang pintar, Nenek punya kalimat yang berantakan. | Aoede |  |
+| `T-P5-2` | Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar. | Aoede |  |
+| `T-P5-win` | Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat! | Aoede |  |
+
+### Taman Huruf: petunjuk dan pujian
+
+Gaya: **Guru TK** (`tk`)
+
+| ID | Teks | Suara | |
+|---|---|---|---|
+| `tk-baca-katanya-lalu-ketuk-gamb` | Baca katanya, lalu ketuk gambar yang cocok. | Sulafat |  |
+| `tk-lihat-gambarnya` | Lihat gambarnya. | Sulafat |  |
+| `tk-susun-kata-katanya-menjadi-k` | Susun kata-katanya menjadi kalimat, mulai dari kata pertama. | Sulafat |  |
+| `tk-ayo-susun-kalimat-berikutnya` | Ayo susun kalimat berikutnya! | Sulafat |  |
+| `tk-ketuk-tulisan-yang-bunyinya` | Ketuk tulisan yang bunyinya | Sulafat |  |
+| `tk-kamu-menemukan-semua-balon-h` | Kamu menemukan semua balon huruf! | Sulafat |  |
+| `tk-ada-balon-huruf-tersembunyi-` | Ada balon huruf tersembunyi di sini! | Sulafat |  |
+| `tk-kumpulkan-semuanya-lalu-susu` | Kumpulkan semuanya, lalu susun menjadi kata. | Sulafat |  |
+| `tk-hebat-kamu-sudah-menyelesaik` | Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca! | Sulafat |  |
+| `tk-huruf-besar-dan-kecil` | Huruf besar dan kecil | Sulafat |  |
+| `tk-huruf-besar-saja` | Huruf besar saja | Sulafat |  |
+| `tk-huruf-kecil-saja` | Huruf kecil saja | Sulafat |  |
+| `puji-coba-lagi-yuk` | Coba lagi, yuk! | Sulafat |  |
+| `puji-hampir` | Hampir! | Sulafat |  |
+| `puji-coba-lagi-ya` | Coba lagi, ya. | Sulafat |  |
+| `puji-belum-ayo-coba-yang-lain` | Belum, ayo coba yang lain. | Sulafat |  |
+| `puji-pintar` | Pintar! | Sulafat |  |
+| `puji-hebat` | Hebat! | Sulafat |  |
+| `puji-betul` | Betul! | Sulafat |  |
+| `puji-keren` | Keren! | Sulafat |  |
+| `puji-bagus-sekali` | Bagus sekali! | Sulafat |  |
+| `tk-masih-1` | Masih ada 1 balon lagi. | Sulafat |  |
+| `tk-masih-2` | Masih ada 2 balon lagi. | Sulafat |  |
+| `tk-masih-3` | Masih ada 3 balon lagi. | Sulafat |  |
+| `tk-masih-4` | Masih ada 4 balon lagi. | Sulafat |  |
+| `tk-masih-5` | Masih ada 5 balon lagi. | Sulafat |  |
+
+### Taman Huruf: nama huruf
+
+Gaya: **Huruf & suku kata** (`huruf`)
+
+| ID | Teks | Suara | |
+|---|---|---|---|
+| `huruf-a` | Huruf a! | Sulafat |  |
+| `huruf-b` | Huruf be! | Sulafat |  |
+| `huruf-c` | Huruf ce! | Sulafat |  |
+| `huruf-d` | Huruf de! | Sulafat |  |
+| `huruf-e` | Huruf e! | Sulafat |  |
+| `huruf-f` | Huruf ef! | Sulafat |  |
+| `huruf-g` | Huruf ge! | Sulafat |  |
+| `huruf-h` | Huruf ha! | Sulafat |  |
+| `huruf-i` | Huruf i! | Sulafat |  |
+| `huruf-j` | Huruf je! | Sulafat |  |
+| `huruf-k` | Huruf ka! | Sulafat |  |
+| `huruf-l` | Huruf el! | Sulafat |  |
+| `huruf-m` | Huruf em! | Sulafat |  |
+| `huruf-n` | Huruf en! | Sulafat |  |
+| `huruf-o` | Huruf o! | Sulafat |  |
+| `huruf-p` | Huruf pe! | Sulafat |  |
+| `huruf-q` | Huruf ki! | Sulafat |  |
+| `huruf-r` | Huruf er! | Sulafat |  |
+| `huruf-s` | Huruf es! | Sulafat |  |
+| `huruf-t` | Huruf te! | Sulafat |  |
+| `huruf-u` | Huruf u! | Sulafat |  |
+| `huruf-v` | Huruf ve! | Sulafat |  |
+| `huruf-w` | Huruf we! | Sulafat |  |
+| `huruf-x` | Huruf eks! | Sulafat |  |
+| `huruf-y` | Huruf ye! | Sulafat |  |
+| `huruf-z` | Huruf zet! | Sulafat |  |
+| `nama-a` | a | Sulafat |  |
+| `nama-b` | be | Sulafat |  |
+| `nama-c` | ce | Sulafat |  |
+| `nama-d` | de | Sulafat |  |
+| `nama-e` | e | Sulafat |  |
+| `nama-f` | ef | Sulafat |  |
+| `nama-g` | ge | Sulafat |  |
+| `nama-h` | ha | Sulafat |  |
+| `nama-i` | i | Sulafat |  |
+| `nama-j` | je | Sulafat |  |
+| `nama-k` | ka | Sulafat |  |
+| `nama-l` | el | Sulafat |  |
+| `nama-m` | em | Sulafat |  |
+| `nama-n` | en | Sulafat |  |
+| `nama-o` | o | Sulafat |  |
+| `nama-p` | pe | Sulafat |  |
+| `nama-q` | ki | Sulafat |  |
+| `nama-r` | er | Sulafat |  |
+| `nama-s` | es | Sulafat |  |
+| `nama-t` | te | Sulafat |  |
+| `nama-u` | u | Sulafat |  |
+| `nama-v` | ve | Sulafat |  |
+| `nama-w` | we | Sulafat |  |
+| `nama-x` | eks | Sulafat |  |
+| `nama-y` | ye | Sulafat |  |
+| `nama-z` | zet | Sulafat |  |
+| `pasang-a-besar` | Ini huruf a besar. | Sulafat |  |
+| `tanya-a-kecil` | Mana huruf a kecil? | Sulafat |  |
+| `pasang-a-kecil` | Ini huruf a kecil. | Sulafat |  |
+| `tanya-a-besar` | Mana huruf a besar? | Sulafat |  |
+| `pasang-b-besar` | Ini huruf be besar. | Sulafat |  |
+| `tanya-b-kecil` | Mana huruf be kecil? | Sulafat |  |
+| `pasang-b-kecil` | Ini huruf be kecil. | Sulafat |  |
+| `tanya-b-besar` | Mana huruf be besar? | Sulafat |  |
+| `pasang-c-besar` | Ini huruf ce besar. | Sulafat |  |
+| `tanya-c-kecil` | Mana huruf ce kecil? | Sulafat |  |
+| `pasang-c-kecil` | Ini huruf ce kecil. | Sulafat |  |
+| `tanya-c-besar` | Mana huruf ce besar? | Sulafat |  |
+| `pasang-d-besar` | Ini huruf de besar. | Sulafat |  |
+| `tanya-d-kecil` | Mana huruf de kecil? | Sulafat |  |
+| `pasang-d-kecil` | Ini huruf de kecil. | Sulafat |  |
+| `tanya-d-besar` | Mana huruf de besar? | Sulafat |  |
+| `pasang-e-besar` | Ini huruf e besar. | Sulafat |  |
+| `tanya-e-kecil` | Mana huruf e kecil? | Sulafat |  |
+| `pasang-e-kecil` | Ini huruf e kecil. | Sulafat |  |
+| `tanya-e-besar` | Mana huruf e besar? | Sulafat |  |
+| `pasang-f-besar` | Ini huruf ef besar. | Sulafat |  |
+| `tanya-f-kecil` | Mana huruf ef kecil? | Sulafat |  |
+| `pasang-f-kecil` | Ini huruf ef kecil. | Sulafat |  |
+| `tanya-f-besar` | Mana huruf ef besar? | Sulafat |  |
+| `pasang-g-besar` | Ini huruf ge besar. | Sulafat |  |
+| `tanya-g-kecil` | Mana huruf ge kecil? | Sulafat |  |
+| `pasang-g-kecil` | Ini huruf ge kecil. | Sulafat |  |
+| `tanya-g-besar` | Mana huruf ge besar? | Sulafat |  |
+| `pasang-h-besar` | Ini huruf ha besar. | Sulafat |  |
+| `tanya-h-kecil` | Mana huruf ha kecil? | Sulafat |  |
+| `pasang-h-kecil` | Ini huruf ha kecil. | Sulafat |  |
+| `tanya-h-besar` | Mana huruf ha besar? | Sulafat |  |
+| `pasang-i-besar` | Ini huruf i besar. | Sulafat |  |
+| `tanya-i-kecil` | Mana huruf i kecil? | Sulafat |  |
+| `pasang-i-kecil` | Ini huruf i kecil. | Sulafat |  |
+| `tanya-i-besar` | Mana huruf i besar? | Sulafat |  |
+| `pasang-j-besar` | Ini huruf je besar. | Sulafat |  |
+| `tanya-j-kecil` | Mana huruf je kecil? | Sulafat |  |
+| `pasang-j-kecil` | Ini huruf je kecil. | Sulafat |  |
+| `tanya-j-besar` | Mana huruf je besar? | Sulafat |  |
+| `pasang-k-besar` | Ini huruf ka besar. | Sulafat |  |
+| `tanya-k-kecil` | Mana huruf ka kecil? | Sulafat |  |
+| `pasang-k-kecil` | Ini huruf ka kecil. | Sulafat |  |
+| `tanya-k-besar` | Mana huruf ka besar? | Sulafat |  |
+| `pasang-l-besar` | Ini huruf el besar. | Sulafat |  |
+| `tanya-l-kecil` | Mana huruf el kecil? | Sulafat |  |
+| `pasang-l-kecil` | Ini huruf el kecil. | Sulafat |  |
+| `tanya-l-besar` | Mana huruf el besar? | Sulafat |  |
+| `pasang-m-besar` | Ini huruf em besar. | Sulafat |  |
+| `tanya-m-kecil` | Mana huruf em kecil? | Sulafat |  |
+| `pasang-m-kecil` | Ini huruf em kecil. | Sulafat |  |
+| `tanya-m-besar` | Mana huruf em besar? | Sulafat |  |
+| `pasang-n-besar` | Ini huruf en besar. | Sulafat |  |
+| `tanya-n-kecil` | Mana huruf en kecil? | Sulafat |  |
+| `pasang-n-kecil` | Ini huruf en kecil. | Sulafat |  |
+| `tanya-n-besar` | Mana huruf en besar? | Sulafat |  |
+| `pasang-o-besar` | Ini huruf o besar. | Sulafat |  |
+| `tanya-o-kecil` | Mana huruf o kecil? | Sulafat |  |
+| `pasang-o-kecil` | Ini huruf o kecil. | Sulafat |  |
+| `tanya-o-besar` | Mana huruf o besar? | Sulafat |  |
+| `pasang-p-besar` | Ini huruf pe besar. | Sulafat |  |
+| `tanya-p-kecil` | Mana huruf pe kecil? | Sulafat |  |
+| `pasang-p-kecil` | Ini huruf pe kecil. | Sulafat |  |
+| `tanya-p-besar` | Mana huruf pe besar? | Sulafat |  |
+| `pasang-r-besar` | Ini huruf er besar. | Sulafat |  |
+| `tanya-r-kecil` | Mana huruf er kecil? | Sulafat |  |
+| `pasang-r-kecil` | Ini huruf er kecil. | Sulafat |  |
+| `tanya-r-besar` | Mana huruf er besar? | Sulafat |  |
+| `pasang-s-besar` | Ini huruf es besar. | Sulafat |  |
+| `tanya-s-kecil` | Mana huruf es kecil? | Sulafat |  |
+| `pasang-s-kecil` | Ini huruf es kecil. | Sulafat |  |
+| `tanya-s-besar` | Mana huruf es besar? | Sulafat |  |
+| `pasang-t-besar` | Ini huruf te besar. | Sulafat |  |
+| `tanya-t-kecil` | Mana huruf te kecil? | Sulafat |  |
+| `pasang-t-kecil` | Ini huruf te kecil. | Sulafat |  |
+| `tanya-t-besar` | Mana huruf te besar? | Sulafat |  |
+| `pasang-u-besar` | Ini huruf u besar. | Sulafat |  |
+| `tanya-u-kecil` | Mana huruf u kecil? | Sulafat |  |
+| `pasang-u-kecil` | Ini huruf u kecil. | Sulafat |  |
+| `tanya-u-besar` | Mana huruf u besar? | Sulafat |  |
+| `pasang-w-besar` | Ini huruf we besar. | Sulafat |  |
+| `tanya-w-kecil` | Mana huruf we kecil? | Sulafat |  |
+| `pasang-w-kecil` | Ini huruf we kecil. | Sulafat |  |
+| `tanya-w-besar` | Mana huruf we besar? | Sulafat |  |
+| `pasang-y-besar` | Ini huruf ye besar. | Sulafat |  |
+| `tanya-y-kecil` | Mana huruf ye kecil? | Sulafat |  |
+| `pasang-y-kecil` | Ini huruf ye kecil. | Sulafat |  |
+| `tanya-y-besar` | Mana huruf ye besar? | Sulafat |  |
+| `pasang-z-besar` | Ini huruf zet besar. | Sulafat |  |
+| `tanya-z-kecil` | Mana huruf zet kecil? | Sulafat |  |
+| `pasang-z-kecil` | Ini huruf zet kecil. | Sulafat |  |
+| `tanya-z-besar` | Mana huruf zet besar? | Sulafat |  |
+
+### Taman Huruf: suku kata (tulis huruf kecil, baca sebagai satu bunyi)
+
+Gaya: **Huruf & suku kata** (`huruf`)
+
+| ID | Teks | Suara | |
+|---|---|---|---|
+| `suku-ba` | ba | Sulafat |  |
+| `suku-bi` | bi | Sulafat |  |
+| `suku-bu` | bu | Sulafat |  |
+| `suku-bo` | bo | Sulafat |  |
+| `suku-ku` | ku | Sulafat |  |
+| `suku-ke` | ke | Sulafat |  |
+| `suku-ko` | ko | Sulafat |  |
+| `suku-ma` | ma | Sulafat |  |
+| `suku-mi` | mi | Sulafat |  |
+| `suku-mu` | mu | Sulafat |  |
+| `suku-me` | me | Sulafat |  |
+| `suku-mo` | mo | Sulafat |  |
+| `suku-sa` | sa | Sulafat |  |
+| `suku-si` | si | Sulafat |  |
+| `suku-su` | su | Sulafat |  |
+| `suku-se` | se | Sulafat |  |
+| `suku-so` | so | Sulafat |  |
+| `suku-pa` | pa | Sulafat |  |
+| `suku-pi` | pi | Sulafat |  |
+| `suku-pu` | pu | Sulafat |  |
+| `suku-po` | po | Sulafat |  |
+| `suku-ta` | ta | Sulafat |  |
+| `suku-ti` | ti | Sulafat |  |
+| `suku-tu` | tu | Sulafat |  |
+| `suku-to` | to | Sulafat |  |
+| `suku-da` | da | Sulafat |  |
+| `suku-di` | di | Sulafat |  |
+| `suku-du` | du | Sulafat |  |
+| `suku-do` | do | Sulafat |  |
+| `suku-la` | la | Sulafat |  |
+| `suku-li` | li | Sulafat |  |
+| `suku-lu` | lu | Sulafat |  |
+| `suku-le` | le | Sulafat |  |
+| `suku-lo` | lo | Sulafat |  |
+| `suku-ra` | ra | Sulafat |  |
+| `suku-ri` | ri | Sulafat |  |
+| `suku-ru` | ru | Sulafat |  |
+| `suku-re` | re | Sulafat |  |
+| `suku-ro` | ro | Sulafat |  |
+| `suku-na` | na | Sulafat |  |
+| `suku-ni` | ni | Sulafat |  |
+| `suku-nu` | nu | Sulafat |  |
+| `suku-ne` | ne | Sulafat |  |
+| `suku-no` | no | Sulafat |  |
+| `suku-gi` | gi | Sulafat |  |
+| `suku-ju` | ju | Sulafat |  |
+| `suku-kan` | kan | Sulafat |  |
+| `suku-lan` | lan | Sulafat |  |
+| `suku-pal` | pal | Sulafat |  |
+| `suku-bil` | bil | Sulafat |  |
+| `suku-pel` | pel | Sulafat |  |
+| `suku-ruk` | ruk | Sulafat |  |
+| `suku-lur` | lur | Sulafat |  |
+| `suku-ga` | ga | Sulafat |  |
+| `suku-jah` | jah | Sulafat |  |
+| `suku-hu` | hu | Sulafat |  |
+| `suku-jan` | jan | Sulafat |  |
+| `suku-mat` | mat | Sulafat |  |
+| `suku-nas` | nas | Sulafat |  |
+| `suku-mut` | mut | Sulafat |  |
+| `suku-tak` | tak | Sulafat |  |
+| `suku-lin` | lin | Sulafat |  |
+| `suku-ci` | ci | Sulafat |  |
+| `suku-wat` | wat | Sulafat |  |
+
+### Taman Huruf: kata dan kalimat
+
+Gaya: **Huruf & suku kata** (`huruf`)
+
+| ID | Teks | Suara | |
+|---|---|---|---|
+| `kata-bola` | bola | Sulafat |  |
+| `gambar-bola` | Ini gambar bola. | Sulafat |  |
+| `kata-buku` | buku | Sulafat |  |
+| `gambar-buku` | Ini gambar buku. | Sulafat |  |
+| `kata-sapi` | sapi | Sulafat |  |
+| `gambar-sapi` | Ini gambar sapi. | Sulafat |  |
+| `kata-roti` | roti | Sulafat |  |
+| `gambar-roti` | Ini gambar roti. | Sulafat |  |
+| `kata-topi` | topi | Sulafat |  |
+| `gambar-topi` | Ini gambar topi. | Sulafat |  |
+| `kata-kuda` | kuda | Sulafat |  |
+| `gambar-kuda` | Ini gambar kuda. | Sulafat |  |
+| `kata-susu` | susu | Sulafat |  |
+| `gambar-susu` | Ini gambar susu. | Sulafat |  |
+| `kata-gigi` | gigi | Sulafat |  |
+| `gambar-gigi` | Ini gambar gigi. | Sulafat |  |
+| `kata-rusa` | rusa | Sulafat |  |
+| `gambar-rusa` | Ini gambar rusa. | Sulafat |  |
+| `kata-kopi` | kopi | Sulafat |  |
+| `gambar-kopi` | Ini gambar kopi. | Sulafat |  |
+| `kata-sapu` | sapu | Sulafat |  |
+| `gambar-sapu` | Ini gambar sapu. | Sulafat |  |
+| `kata-baju` | baju | Sulafat |  |
+| `gambar-baju` | Ini gambar baju. | Sulafat |  |
+| `kata-dadu` | dadu | Sulafat |  |
+| `gambar-dadu` | Ini gambar dadu. | Sulafat |  |
+| `kata-keju` | keju | Sulafat |  |
+| `gambar-keju` | Ini gambar keju. | Sulafat |  |
+| `kata-ikan` | ikan | Sulafat |  |
+| `gambar-ikan` | Ini gambar ikan. | Sulafat |  |
+| `kata-bulan` | bulan | Sulafat |  |
+| `gambar-bulan` | Ini gambar bulan. | Sulafat |  |
+| `kata-kapal` | kapal | Sulafat |  |
+| `gambar-kapal` | Ini gambar kapal. | Sulafat |  |
+| `kata-mobil` | mobil | Sulafat |  |
+| `gambar-mobil` | Ini gambar mobil. | Sulafat |  |
+| `kata-apel` | apel | Sulafat |  |
+| `gambar-apel` | Ini gambar apel. | Sulafat |  |
+| `kata-jeruk` | jeruk | Sulafat |  |
+| `gambar-jeruk` | Ini gambar jeruk. | Sulafat |  |
+| `kata-telur` | telur | Sulafat |  |
+| `gambar-telur` | Ini gambar telur. | Sulafat |  |
+| `kata-gajah` | gajah | Sulafat |  |
+| `gambar-gajah` | Ini gambar gajah. | Sulafat |  |
+| `kata-hujan` | hujan | Sulafat |  |
+| `gambar-hujan` | Ini gambar hujan. | Sulafat |  |
+| `kata-tomat` | tomat | Sulafat |  |
+| `gambar-tomat` | Ini gambar tomat. | Sulafat |  |
+| `kata-nanas` | nanas | Sulafat |  |
+| `gambar-nanas` | Ini gambar nanas. | Sulafat |  |
+| `kata-semut` | semut | Sulafat |  |
+| `gambar-semut` | Ini gambar semut. | Sulafat |  |
+| `kata-kotak` | kotak | Sulafat |  |
+| `gambar-kotak` | Ini gambar kotak. | Sulafat |  |
+| `kata-sepatu` | sepatu | Sulafat |  |
+| `gambar-sepatu` | Ini gambar sepatu. | Sulafat |  |
+| `kata-kelinci` | kelinci | Sulafat |  |
+| `gambar-kelinci` | Ini gambar kelinci. | Sulafat |  |
+| `kata-sepeda` | sepeda | Sulafat |  |
+| `gambar-sepeda` | Ini gambar sepeda. | Sulafat |  |
+| `kata-kereta` | kereta | Sulafat |  |
+| `gambar-kereta` | Ini gambar kereta. | Sulafat |  |
+| `kata-kelapa` | kelapa | Sulafat |  |
+| `gambar-kelapa` | Ini gambar kelapa. | Sulafat |  |
+| `kata-pesawat` | pesawat | Sulafat |  |
+| `gambar-pesawat` | Ini gambar pesawat. | Sulafat |  |
+| `kata-boneka` | boneka | Sulafat |  |
+| `gambar-boneka` | Ini gambar boneka. | Sulafat |  |
+| `kata-bus` | bus | Sulafat |  |
+| `gambar-bus` | Ini gambar bus. | Sulafat |  |
+| `kata-sayur` | sayur | Sulafat |  |
+| `gambar-sayur` | Ini gambar sayur. | Sulafat |  |
+| `kata-tenda` | tenda | Sulafat |  |
+| `gambar-tenda` | Ini gambar tenda. | Sulafat |  |
+| `kata-raja` | raja | Sulafat |  |
+| `gambar-raja` | Ini gambar raja. | Sulafat |  |
+| `susun-bola` | Ayo susun kata bola! | Sulafat |  |
+| `susun-buku` | Ayo susun kata buku! | Sulafat |  |
+| `susun-sapi` | Ayo susun kata sapi! | Sulafat |  |
+| `susun-roti` | Ayo susun kata roti! | Sulafat |  |
+| `susun-topi` | Ayo susun kata topi! | Sulafat |  |
+| `susun-kuda` | Ayo susun kata kuda! | Sulafat |  |
+| `susun-susu` | Ayo susun kata susu! | Sulafat |  |
+| `susun-gigi` | Ayo susun kata gigi! | Sulafat |  |
+| `susun-rusa` | Ayo susun kata rusa! | Sulafat |  |
+| `susun-kopi` | Ayo susun kata kopi! | Sulafat |  |
+| `susun-sapu` | Ayo susun kata sapu! | Sulafat |  |
+| `susun-baju` | Ayo susun kata baju! | Sulafat |  |
+| `susun-dadu` | Ayo susun kata dadu! | Sulafat |  |
+| `susun-keju` | Ayo susun kata keju! | Sulafat |  |
+| `susun-ikan` | Ayo susun kata ikan! | Sulafat |  |
+| `susun-bulan` | Ayo susun kata bulan! | Sulafat |  |
+| `susun-kapal` | Ayo susun kata kapal! | Sulafat |  |
+| `susun-mobil` | Ayo susun kata mobil! | Sulafat |  |
+| `susun-apel` | Ayo susun kata apel! | Sulafat |  |
+| `susun-jeruk` | Ayo susun kata jeruk! | Sulafat |  |
+| `susun-telur` | Ayo susun kata telur! | Sulafat |  |
+| `susun-gajah` | Ayo susun kata gajah! | Sulafat |  |
+| `susun-hujan` | Ayo susun kata hujan! | Sulafat |  |
+| `susun-tomat` | Ayo susun kata tomat! | Sulafat |  |
+| `susun-nanas` | Ayo susun kata nanas! | Sulafat |  |
+| `susun-semut` | Ayo susun kata semut! | Sulafat |  |
+| `susun-kotak` | Ayo susun kata kotak! | Sulafat |  |
+| `susun-sepatu` | Ayo susun kata sepatu! | Sulafat |  |
+| `susun-kelinci` | Ayo susun kata kelinci! | Sulafat |  |
+| `susun-sepeda` | Ayo susun kata sepeda! | Sulafat |  |
+| `susun-kereta` | Ayo susun kata kereta! | Sulafat |  |
+| `susun-kelapa` | Ayo susun kata kelapa! | Sulafat |  |
+| `susun-pesawat` | Ayo susun kata pesawat! | Sulafat |  |
+| `susun-boneka` | Ayo susun kata boneka! | Sulafat |  |
+| `susun-bus` | Ayo susun kata bus! | Sulafat |  |
+| `susun-sayur` | Ayo susun kata sayur! | Sulafat |  |
+| `susun-tenda` | Ayo susun kata tenda! | Sulafat |  |
+| `susun-raja` | Ayo susun kata raja! | Sulafat |  |
+| `hurufnya-sapi` | Susun hurufnya menjadi kata sapi. | Sulafat |  |
+| `hurufnya-rusa` | Susun hurufnya menjadi kata rusa. | Sulafat |  |
+| `hurufnya-ikan` | Susun hurufnya menjadi kata ikan. | Sulafat |  |
+| `hurufnya-bola` | Susun hurufnya menjadi kata bola. | Sulafat |  |
+| `hurufnya-bus` | Susun hurufnya menjadi kata bus. | Sulafat |  |
+| `hurufnya-kereta` | Susun hurufnya menjadi kata kereta. | Sulafat |  |
+| `hurufnya-sayur` | Susun hurufnya menjadi kata sayur. | Sulafat |  |
+| `hurufnya-gajah` | Susun hurufnya menjadi kata gajah. | Sulafat |  |
+| `hurufnya-tenda` | Susun hurufnya menjadi kata tenda. | Sulafat |  |
+| `hurufnya-raja` | Susun hurufnya menjadi kata raja. | Sulafat |  |
+| `kalimat-1` | ini bola. | Sulafat |  |
+| `kata-ini` | ini | Sulafat |  |
+| `kalimat-2` | aku minum susu. | Sulafat |  |
+| `kata-aku` | aku | Sulafat |  |
+| `kata-minum` | minum | Sulafat |  |
+| `kalimat-3` | kio main bola. | Sulafat |  |
+| `kata-kio` | kio | Sulafat |  |
+| `kata-main` | main | Sulafat |  |
+| `kalimat-4` | papap baca buku. | Sulafat |  |
+| `kata-papap` | papap | Sulafat |  |
+| `kata-baca` | baca | Sulafat |  |
+| `kalimat-5` | kaka el naik sepeda. | Sulafat |  |
+| `kata-kaka` | kaka | Sulafat |  |
+| `kata-naik` | naik | Sulafat |  |
 
