@@ -15,8 +15,8 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `index.html`, `style.css`: layar menu, HUD, dialog, panel misi
 - `js/main.js`: renderer, kontrol (keyboard, joystick sentuh), kamera, alur game, simpanan (localStorage)
 - `js/character.js`: model 3D prosedural Kaka El, Kio dan NPC, beserta animasinya
-- `js/world.js`: pembangun dunia 3D tiap level (desa, hutan & sungai, pantai, lapangan 17-an), sepeda dan hewan yang bisa diberi makan
-- `js/world2.js`: suasana level 5-10 (kota, stasiun kereta, pasar, kebun binatang, perkemahan, candi)
+- `js/world.js`: pembangun dunia 3D tiap level (desa, hutan & sungai, pantai, lomba 17-an di dek kapal pesiar), sepeda dan hewan yang bisa diberi makan
+- `js/world2.js`: kapal pesiar level 4 (dek, kolam & seluncuran, taman bermain, lapangan basket, pancuran air) dan suasana level 5-10 (kota, stasiun kereta, pasar, kebun binatang, perkemahan, candi)
 - `js/fauna.js`: model hewan (rusa, kambing, gajah, jerapah, harimau, dll) dan sepeda yang bisa dinaiki
 - `js/levels.js`: data 10 level × 5 pos, NPC, dialog. Level berikutnya terbuka setelah 3 pos selesai. **Ubah teks dan dialog di sini.**
 - `js/questions.js`: bank soal per mapel dan tingkat, lengkap dengan penjelasan "kenapa" (`why`). **Tambah atau ubah soal di sini.**
@@ -36,7 +36,7 @@ Kontrol: tombol E / Enter atau tombol bicara di layar untuk bicara dengan NPC, m
 Mode debug: tambahkan `?debug` di URL untuk membuka `window.__g` di konsol.
 
 ### Suara lewat AI Studio + Claude di browser
-- `node tools/vo-batch.mjs` membuat `tools/vo-batches.json` (61 batch, kode tetap) dan `naskah-browser.md` (perintah untuk Claude di browser + daftar kalimat per batch).
+- `node tools/vo-batch.mjs` membuat `tools/vo-batches.json` (batch per pengisi suara: N narator Leda, G Bu Guru Sulafat, L tokoh laki-laki Puck, P tokoh perempuan Aoede; kode tetap) dan `naskah-browser.md` (perintah untuk Claude di browser + daftar kalimat per batch).
 - File unduhan AI Studio bernama acak, jadi dicocokkan menurut urutan unduh:
   `node tools/vo.mjs import-order <folder> B01,B02 --dry [--skip=ID,..] [--redo=ID,..]`, lalu jalankan lagi tanpa `--dry`.
   `--skip` dan `--redo` diisi dari laporan Claude browser; durasi dipakai sebagai cek tambahan.

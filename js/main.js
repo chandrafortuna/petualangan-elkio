@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612201447';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612201447';
-import { buildWorld } from './world.js?v=202612201447';
-import { LEVELS, TAMAN } from './levels.js?v=202612201447';
+import { buildCharacter, HEROES } from './character.js?v=202612201536';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612201536';
+import { buildWorld } from './world.js?v=202612201536';
+import { LEVELS, TAMAN } from './levels.js?v=202612201536';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612201447';
-import { nama } from './huruf.js?v=202612201447';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612201447';
+import { runMission, Ctx } from './missions.js?v=202612201536';
+import { nama } from './huruf.js?v=202612201536';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612201536';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -112,7 +112,7 @@ function loadWorld(i) {
   levelIdx = i; const L = ALL[i];
   world = buildWorld(L);
   scene.add(world.root);
-  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2', taman: '#fde8f0' }[L.theme];
+  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kapal: '#dcefff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2', taman: '#fde8f0' }[L.theme];
   scene.fog.color.set(fogC);
   // koin & bintang dari simpanan
   const got = save.coins[L.id] || [];
@@ -208,13 +208,14 @@ function getOn(b) {
   riding = b; b.ride(); sfx('hop'); hero.root.add(b.root); b.root.position.set(0, 0, 0); b.root.rotation.set(0, 0, 0);
   b.root.scale.setScalar(0.82 / hero.root.scale.x);
   if (!save.badges.includes('sepeda')) hint('Kring kring! Kamu naik sepeda. Tekan tombol lagi untuk turun.', 4000); else hint('Kring kring!', 1500);
-  speak('Kring kring! Ayo bersepeda.');
+  speak('Kring kring! Ayo bonceng, kita bersepeda!');
 }
 function getOff() {
   const b = riding; if (!b) return; riding = null;
   hero.root.remove(b.root); world.root.add(b.root); b.root.scale.setScalar(0.82);
   b.lay(player.pos.x + Math.cos(player.yaw) * 0.9, player.pos.z - Math.sin(player.yaw) * 0.9, player.yaw);
   player.pos.y = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
+  bud.pos.set(player.pos.x - Math.sin(player.yaw) * 1.1 - Math.cos(player.yaw) * 0.5, player.pos.y, player.pos.z - Math.cos(player.yaw) * 1.1 + Math.sin(player.yaw) * 0.5);
   sfx('click');
 }
 function feedPet(pet) {
@@ -240,6 +241,12 @@ function collide(p, r) {
     if (c.t === 'c') {
       const dx = p.x - c.x, dz = p.z - c.z, d = Math.hypot(dx, dz), m = c.r + r;
       if (d < m && d > 1e-4) { p.x = c.x + dx / d * m; p.z = c.z + dz / d * m; }
+    } else if (c.t === 's') {
+      // segmen garis (pagar): dorong keluar tegak lurus dari garis
+      const ex = c.x1 - c.x0, ez = c.z1 - c.z0, L2 = ex * ex + ez * ez || 1;
+      const t = Math.max(0, Math.min(1, ((p.x - c.x0) * ex + (p.z - c.z0) * ez) / L2));
+      const qx = c.x0 + ex * t, qz = c.z0 + ez * t, dx = p.x - qx, dz = p.z - qz, d = Math.hypot(dx, dz), m = c.r + r;
+      if (d < m) { if (d > 1e-4) { p.x = qx + dx / d * m; p.z = qz + dz / d * m; } else { const l = Math.sqrt(L2); p.x = qx - ez / l * m; p.z = qz + ex / l * m; } }
     } else if (p.x > c.x0 - r && p.x < c.x1 + r && p.z > c.z0 - r && p.z < c.z1 + r) {
       const push = [[p.x - (c.x0 - r), 'x', c.x0 - r], [(c.x1 + r) - p.x, 'x', c.x1 + r], [p.z - (c.z0 - r), 'z', c.z0 - r], [(c.z1 + r) - p.z, 'z', c.z1 + r]].sort((a, b) => a[0] - b[0])[0];
       p[push[1]] = push[2];
@@ -288,6 +295,13 @@ function updatePlay(dt) {
   // langkah
   if (!riding && player.ground && player.speed > 1) { stepAcc += dt * player.speed; if (stepAcc > 1.6) { stepAcc = 0; sfx('step'); } }
 
+  // teman dibonceng saat pemain naik sepeda
+  if (riding) {
+    const yaw = player.yaw, back = 0.5;
+    bud.pos.set(player.pos.x - Math.sin(yaw) * back, player.pos.y, player.pos.z - Math.cos(yaw) * back); bud.yaw = yaw; bud.speed = 0;
+    buddy.root.position.copy(bud.pos); buddy.root.rotation.set(0, yaw, hero.root.rotation.z);
+    buddy.update(dt, player.speed, false, 'back');
+  } else {
   // teman mengikuti
   const behind = tmpV.set(player.pos.x - Math.sin(player.yaw) * 0.3 - Math.cos(player.yaw) * 1.3, 0, player.pos.z - Math.cos(player.yaw) * 0.3 + Math.sin(player.yaw) * 1.3);
   const bx = behind.x - bud.pos.x, bz = behind.z - bud.pos.z, bd = Math.hypot(bx, bz);
@@ -301,7 +315,8 @@ function updatePlay(dt) {
   // hindari tumpang tindih dengan pemain
   const ox = bud.pos.x - player.pos.x, oz = bud.pos.z - player.pos.z, od = Math.hypot(ox, oz); if (od < 0.8 && od > 0) { bud.pos.x = player.pos.x + ox / od * 0.8; bud.pos.z = player.pos.z + oz / od * 0.8; }
   bud.pos.y = world.groundAt ? world.groundAt(bud.pos.x, bud.pos.z) : 0;
-  buddy.root.position.copy(bud.pos); buddy.root.rotation.y = bud.yaw; buddy.update(dt, bud.speed);
+  buddy.root.position.copy(bud.pos); buddy.root.rotation.set(0, bud.yaw, 0); buddy.update(dt, bud.speed);
+  }
 
   // koin
   const L = ALL[levelIdx];
@@ -326,14 +341,15 @@ function updatePlay(dt) {
     }
   }
   // pos terdekat
-  nearPost = null; nearAct = null; let best = 3.4;
+  const prevPost = nearPost; nearPost = null; nearAct = null; let best = 3.4;
   for (const p of world.posts) {
     const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z);
     const npc = p.npc; // NPC menoleh ke pemain jika dekat
     if (d < 8) { const a = Math.atan2(player.pos.x - p.x, player.pos.z - p.z); npc.root.rotation.y += Math.atan2(Math.sin(a - npc.root.rotation.y), Math.cos(a - npc.root.rotation.y)) * Math.min(1, dt * 4); }
     npc.update(dt, 0);
-    if (d < best) { best = d; nearPost = p; }
+    if (d < (p === prevPost ? 3.9 : best)) { best = Math.min(best, d); nearPost = p; } // sedikit lebih longgar supaya tombol tidak berkedip di tepi
   }
+  for (const p of world.posts) p.near = p === nearPost;
   const tb = $('btn-talk');
   const E = isTouch ? '' : ' (E)';
   if (nearPost) { nearAct = { type: 'post', post: nearPost }; tb.textContent = `Bicara dengan ${nearPost.npc.opts.name}${E}`; }

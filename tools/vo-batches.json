@@ -2,7 +2,6 @@
  "B01": [
   "intro-L2",
   "intro-L3",
-  "intro-L4",
   "intro-L5",
   "intro-L6",
   "intro-L7",
@@ -11,189 +10,245 @@
   "intro-L10",
   "intro-taman"
  ],
- "B02": [
+ "N01": [
+  "intro-L4",
+  "buka-L2",
+  "buka-L3",
+  "buka-L4",
+  "buka-L5",
+  "buka-L6",
+  "buka-L7",
+  "buka-L8",
+  "buka-L9",
+  "buka-L10",
+  "lencana-anak-desa-hebat",
+  "lencana-penjelajah-hutan",
+  "lencana-pelaut-cilik",
+  "lencana-pahlawan-kemerdekaan",
+  "lencana-warga-kota-tertib",
+  "lencana-masinis-cilik",
+  "lencana-pembeli-cerdas",
+  "lencana-sahabat-satwa",
+  "lencana-pramuka-teladan",
+  "lencana-penjaga-warisan-budaya"
+ ],
+ "N02": [
+  "lencana-pemburu-koin",
+  "lencana-bintang-sempurna",
+  "lencana-sayang-hewan",
+  "lencana-pesepeda-cilik",
+  "lencana-pintar-membaca",
+  "lencana-pemburu-huruf",
+  "lencana-juara-petualang",
+  "sistem-1",
+  "sistem-2",
+  "sistem-4",
+  "sistem-5",
+  "sistem-6",
+  "sistem-7",
+  "pilih-el",
+  "pilih-kio",
+  "makan-kerbau",
+  "makan-ayam",
+  "makan-rusa",
+  "makan-kambing",
+  "makan-kucing"
+ ],
+ "N03": [
+  "makan-gajah",
+  "makan-jerapah",
+  "makan-kelinci",
+  "makan-kuda",
+  "makan-burung-merpati",
+  "makan-nyam-nyam",
+  "makan-enak-sekali",
+  "makan-terima-kasih"
+ ],
+ "L01": [
   "L1-P1-1",
   "L1-P1-2",
   "L1-P1-win",
-  "L1-P2-1",
-  "L1-P2-2",
-  "L1-P2-win",
   "L1-P3-1",
   "L1-P3-2",
   "L1-P3-win",
   "L1-P4-1",
   "L1-P4-2",
   "L1-P4-win",
-  "L1-P5-1",
-  "L1-P5-2",
-  "L1-P5-win",
   "L2-P1-1",
   "L2-P1-2",
   "L2-P1-win",
   "L2-P2-1",
-  "L2-P2-2"
- ],
- "B03": [
+  "L2-P2-2",
   "L2-P2-win",
-  "L2-P3-1",
-  "L2-P3-2",
-  "L2-P3-win",
-  "L2-P4-1",
-  "L2-P4-2",
-  "L2-P4-win",
   "L2-P5-1",
   "L2-P5-2",
   "L2-P5-win",
   "L3-P1-1",
-  "L3-P1-2",
+  "L3-P1-2"
+ ],
+ "L02": [
   "L3-P1-win",
-  "L3-P2-1",
-  "L3-P2-2",
-  "L3-P2-win",
   "L3-P3-1",
   "L3-P3-2",
   "L3-P3-win",
-  "L3-P4-1"
- ],
- "B04": [
+  "L3-P4-1",
   "L3-P4-2",
   "L3-P4-win",
-  "L3-P5-1",
-  "L3-P5-2",
-  "L3-P5-win",
   "L4-P1-1",
   "L4-P1-2",
   "L4-P1-win",
-  "L4-P2-1",
-  "L4-P2-2",
-  "L4-P2-win",
   "L4-P3-1",
   "L4-P3-2",
   "L4-P3-win",
-  "L4-P4-1",
-  "L4-P4-2",
-  "L4-P4-win",
   "L4-P5-1",
   "L4-P5-2",
-  "L4-P5-win"
- ],
- "B05": [
+  "L4-P5-win",
   "L5-P1-1",
   "L5-P1-2",
   "L5-P1-win",
-  "L5-P2-1",
+  "L5-P2-1"
+ ],
+ "L03": [
   "L5-P2-2",
   "L5-P2-win",
-  "L5-P3-1",
-  "L5-P3-2",
-  "L5-P3-win",
-  "L5-P4-1",
-  "L5-P4-2",
-  "L5-P4-win",
   "L5-P5-1",
   "L5-P5-2",
   "L5-P5-win",
   "L6-P1-1",
   "L6-P1-2",
   "L6-P1-win",
-  "L6-P2-1",
-  "L6-P2-2"
- ],
- "B06": [
-  "L6-P2-win",
   "L6-P3-1",
   "L6-P3-2",
   "L6-P3-win",
   "L6-P4-1",
   "L6-P4-2",
   "L6-P4-win",
-  "L6-P5-1",
-  "L6-P5-2",
-  "L6-P5-win",
-  "L7-P1-1",
-  "L7-P1-2",
-  "L7-P1-win",
   "L7-P2-1",
   "L7-P2-2",
   "L7-P2-win",
-  "L7-P3-1",
-  "L7-P3-2",
-  "L7-P3-win",
-  "L7-P4-1"
- ],
- "B07": [
+  "L7-P4-1",
   "L7-P4-2",
-  "L7-P4-win",
+  "L7-P4-win"
+ ],
+ "L04": [
   "L7-P5-1",
   "L7-P5-2",
   "L7-P5-win",
   "L8-P1-1",
   "L8-P1-2",
   "L8-P1-win",
-  "L8-P2-1",
-  "L8-P2-2",
-  "L8-P2-win",
   "L8-P3-1",
   "L8-P3-2",
   "L8-P3-win",
+  "L8-P5-1",
+  "L8-P5-2",
+  "L8-P5-win",
+  "L9-P3-1",
+  "L9-P3-win",
+  "L9-P4-1",
+  "L9-P4-2",
+  "L9-P4-win",
+  "L10-P1-1",
+  "L10-P1-2",
+  "L10-P1-win"
+ ],
+ "L05": [
+  "L10-P5-1",
+  "L10-P5-2",
+  "L10-P5-win",
+  "T-P3-1",
+  "T-P3-2",
+  "T-P3-win",
+  "T-P4-1",
+  "T-P4-2",
+  "T-P4-win"
+ ],
+ "G01": [
+  "L1-P2-1",
+  "L1-P2-2",
+  "L1-P2-win",
+  "T-P1-1",
+  "T-P1-2",
+  "T-P1-win"
+ ],
+ "P01": [
+  "L1-P5-1",
+  "L1-P5-2",
+  "L1-P5-win",
+  "L2-P3-1",
+  "L2-P3-2",
+  "L2-P3-win",
+  "L2-P4-1",
+  "L2-P4-2",
+  "L2-P4-win",
+  "L3-P2-1",
+  "L3-P2-2",
+  "L3-P2-win",
+  "L3-P5-1",
+  "L3-P5-2",
+  "L3-P5-win",
+  "L4-P2-1",
+  "L4-P2-2",
+  "L4-P2-win",
+  "L4-P4-1",
+  "L4-P4-2"
+ ],
+ "P02": [
+  "L4-P4-win",
+  "L5-P3-1",
+  "L5-P3-2",
+  "L5-P3-win",
+  "L5-P4-1",
+  "L5-P4-2",
+  "L5-P4-win",
+  "L6-P2-1",
+  "L6-P2-2",
+  "L6-P2-win",
+  "L6-P5-1",
+  "L6-P5-2",
+  "L6-P5-win",
+  "L7-P1-1",
+  "L7-P1-2",
+  "L7-P1-win",
+  "L7-P3-1",
+  "L7-P3-2",
+  "L7-P3-win",
+  "L8-P2-1"
+ ],
+ "P03": [
+  "L8-P2-2",
+  "L8-P2-win",
   "L8-P4-1",
   "L8-P4-2",
   "L8-P4-win",
-  "L8-P5-1",
-  "L8-P5-2",
-  "L8-P5-win"
- ],
- "B08": [
   "L9-P1-1",
   "L9-P1-2",
   "L9-P1-win",
   "L9-P2-1",
   "L9-P2-2",
   "L9-P2-win",
-  "L9-P3-1",
-  "L9-P3-win",
-  "L9-P4-1",
-  "L9-P4-2",
-  "L9-P4-win",
   "L9-P5-1",
   "L9-P5-2",
   "L9-P5-win",
-  "L10-P1-1",
-  "L10-P1-2",
-  "L10-P1-win",
   "L10-P2-1",
   "L10-P2-2",
-  "L10-P2-win"
- ],
- "B09": [
+  "L10-P2-win",
   "L10-P3-1",
   "L10-P3-2",
-  "L10-P3-win",
+  "L10-P3-win"
+ ],
+ "P04": [
   "L10-P4-1",
   "L10-P4-2",
   "L10-P4-win",
-  "L10-P5-1",
-  "L10-P5-2",
-  "L10-P5-win"
- ],
- "B10": [
-  "T-P1-1",
-  "T-P1-2",
-  "T-P1-win",
   "T-P2-1",
   "T-P2-2",
   "T-P2-win",
-  "T-P3-1",
-  "T-P3-2",
-  "T-P3-win",
-  "T-P4-1",
-  "T-P4-2",
-  "T-P4-win",
   "T-P5-1",
   "T-P5-2",
   "T-P5-win"
  ],
- "B11": [
+ "G02": [
   "tk-baca-katanya-lalu-ketuk-gamb",
   "tk-lihat-gambarnya",
   "tk-susun-kata-katanya-menjadi-k",
@@ -215,7 +270,7 @@
   "puji-betul",
   "puji-keren"
  ],
- "B12": [
+ "G03": [
   "puji-bagus-sekali",
   "tk-masih-1",
   "tk-masih-2",
@@ -223,7 +278,7 @@
   "tk-masih-4",
   "tk-masih-5"
  ],
- "B13": [
+ "G04": [
   "huruf-a",
   "huruf-b",
   "huruf-c",
@@ -245,7 +300,7 @@
   "huruf-s",
   "huruf-t"
  ],
- "B14": [
+ "G05": [
   "huruf-u",
   "huruf-v",
   "huruf-w",
@@ -267,7 +322,7 @@
   "nama-m",
   "nama-n"
  ],
- "B15": [
+ "G06": [
   "nama-o",
   "nama-p",
   "nama-q",
@@ -289,7 +344,7 @@
   "pasang-b-kecil",
   "tanya-b-besar"
  ],
- "B16": [
+ "G07": [
   "pasang-c-besar",
   "tanya-c-kecil",
   "pasang-c-kecil",
@@ -311,7 +366,7 @@
   "pasang-g-kecil",
   "tanya-g-besar"
  ],
- "B17": [
+ "G08": [
   "pasang-h-besar",
   "tanya-h-kecil",
   "pasang-h-kecil",
@@ -333,7 +388,7 @@
   "pasang-l-kecil",
   "tanya-l-besar"
  ],
- "B18": [
+ "G09": [
   "pasang-m-besar",
   "tanya-m-kecil",
   "pasang-m-kecil",
@@ -355,7 +410,7 @@
   "pasang-r-kecil",
   "tanya-r-besar"
  ],
- "B19": [
+ "G10": [
   "pasang-s-besar",
   "tanya-s-kecil",
   "pasang-s-kecil",
@@ -377,13 +432,11 @@
   "pasang-y-kecil",
   "tanya-y-besar"
  ],
- "B20": [
+ "G11": [
   "pasang-z-besar",
   "tanya-z-kecil",
   "pasang-z-kecil",
-  "tanya-z-besar"
- ],
- "B21": [
+  "tanya-z-besar",
   "suku-ba",
   "suku-bi",
   "suku-bu",
@@ -399,13 +452,13 @@
   "suku-sa",
   "suku-si",
   "suku-su",
-  "suku-se",
+  "suku-se"
+ ],
+ "G12": [
   "suku-so",
   "suku-pa",
   "suku-pi",
-  "suku-pu"
- ],
- "B22": [
+  "suku-pu",
   "suku-po",
   "suku-ta",
   "suku-ti",
@@ -421,13 +474,13 @@
   "suku-le",
   "suku-lo",
   "suku-ra",
-  "suku-ri",
+  "suku-ri"
+ ],
+ "G13": [
   "suku-ru",
   "suku-re",
   "suku-ro",
-  "suku-na"
- ],
- "B23": [
+  "suku-na",
   "suku-ni",
   "suku-nu",
   "suku-ne",
@@ -443,19 +496,17 @@
   "suku-lur",
   "suku-ga",
   "suku-jah",
-  "suku-hu",
+  "suku-hu"
+ ],
+ "G14": [
   "suku-jan",
   "suku-mat",
   "suku-nas",
-  "suku-mut"
- ],
- "B24": [
+  "suku-mut",
   "suku-tak",
   "suku-lin",
   "suku-ci",
-  "suku-wat"
- ],
- "B25": [
+  "suku-wat",
   "kata-bola",
   "gambar-bola",
   "kata-buku",
@@ -467,7 +518,9 @@
   "kata-topi",
   "gambar-topi",
   "kata-kuda",
-  "gambar-kuda",
+  "gambar-kuda"
+ ],
+ "G15": [
   "kata-susu",
   "gambar-susu",
   "kata-gigi",
@@ -475,9 +528,7 @@
   "kata-rusa",
   "gambar-rusa",
   "kata-kopi",
-  "gambar-kopi"
- ],
- "B26": [
+  "gambar-kopi",
   "kata-sapu",
   "gambar-sapu",
   "kata-baju",
@@ -489,7 +540,9 @@
   "kata-ikan",
   "gambar-ikan",
   "kata-bulan",
-  "gambar-bulan",
+  "gambar-bulan"
+ ],
+ "G16": [
   "kata-kapal",
   "gambar-kapal",
   "kata-mobil",
@@ -497,9 +550,7 @@
   "kata-apel",
   "gambar-apel",
   "kata-jeruk",
-  "gambar-jeruk"
- ],
- "B27": [
+  "gambar-jeruk",
   "kata-telur",
   "gambar-telur",
   "kata-gajah",
@@ -511,7 +562,9 @@
   "kata-nanas",
   "gambar-nanas",
   "kata-semut",
-  "gambar-semut",
+  "gambar-semut"
+ ],
+ "G17": [
   "kata-kotak",
   "gambar-kotak",
   "kata-sepatu",
@@ -519,9 +572,7 @@
   "kata-kelinci",
   "gambar-kelinci",
   "kata-sepeda",
-  "gambar-sepeda"
- ],
- "B28": [
+  "gambar-sepeda",
   "kata-kereta",
   "gambar-kereta",
   "kata-kelapa",
@@ -533,7 +584,9 @@
   "kata-bus",
   "gambar-bus",
   "kata-sayur",
-  "gambar-sayur",
+  "gambar-sayur"
+ ],
+ "G18": [
   "kata-tenda",
   "gambar-tenda",
   "kata-raja",
@@ -541,9 +594,7 @@
   "susun-bola",
   "susun-buku",
   "susun-sapi",
-  "susun-roti"
- ],
- "B29": [
+  "susun-roti",
   "susun-topi",
   "susun-kuda",
   "susun-susu",
@@ -555,7 +606,9 @@
   "susun-dadu",
   "susun-keju",
   "susun-ikan",
-  "susun-bulan",
+  "susun-bulan"
+ ],
+ "G19": [
   "susun-kapal",
   "susun-mobil",
   "susun-apel",
@@ -563,9 +616,7 @@
   "susun-telur",
   "susun-gajah",
   "susun-hujan",
-  "susun-tomat"
- ],
- "B30": [
+  "susun-tomat",
   "susun-nanas",
   "susun-semut",
   "susun-kotak",
@@ -577,7 +628,9 @@
   "susun-pesawat",
   "susun-boneka",
   "susun-bus",
-  "susun-sayur",
+  "susun-sayur"
+ ],
+ "G20": [
   "susun-tenda",
   "susun-raja",
   "hurufnya-sapi",
@@ -585,9 +638,7 @@
   "hurufnya-ikan",
   "hurufnya-bola",
   "hurufnya-bus",
-  "hurufnya-kereta"
- ],
- "B31": [
+  "hurufnya-kereta",
   "hurufnya-sayur",
   "hurufnya-gajah",
   "hurufnya-tenda",
@@ -599,7 +650,9 @@
   "kata-minum",
   "kalimat-3",
   "kata-kio",
-  "kata-main",
+  "kata-main"
+ ],
+ "G21": [
   "kalimat-4",
   "kata-papap",
   "kata-baca",
@@ -607,60 +660,7 @@
   "kata-kaka",
   "kata-naik"
  ],
- "B32": [
-  "buka-L2",
-  "buka-L3",
-  "buka-L4",
-  "buka-L5",
-  "buka-L6",
-  "buka-L7",
-  "buka-L8",
-  "buka-L9",
-  "buka-L10",
-  "lencana-anak-desa-hebat",
-  "lencana-penjelajah-hutan",
-  "lencana-pelaut-cilik",
-  "lencana-pahlawan-kemerdekaan",
-  "lencana-warga-kota-tertib",
-  "lencana-masinis-cilik",
-  "lencana-pembeli-cerdas",
-  "lencana-sahabat-satwa",
-  "lencana-pramuka-teladan",
-  "lencana-penjaga-warisan-budaya",
-  "lencana-pemburu-koin"
- ],
- "B33": [
-  "lencana-bintang-sempurna",
-  "lencana-sayang-hewan",
-  "lencana-pesepeda-cilik",
-  "lencana-pintar-membaca",
-  "lencana-pemburu-huruf",
-  "lencana-juara-petualang",
-  "sistem-1",
-  "sistem-2",
-  "sistem-4",
-  "sistem-5",
-  "sistem-6",
-  "sistem-7",
-  "pilih-el",
-  "pilih-kio",
-  "makan-kerbau",
-  "makan-ayam",
-  "makan-rusa",
-  "makan-kambing",
-  "makan-kucing",
-  "makan-gajah"
- ],
- "B34": [
-  "makan-jerapah",
-  "makan-kelinci",
-  "makan-kuda",
-  "makan-burung-merpati",
-  "makan-nyam-nyam",
-  "makan-enak-sekali",
-  "makan-terima-kasih"
- ],
- "B35": [
+ "N04": [
   "info-1",
   "info-2",
   "info-3",
@@ -682,7 +682,7 @@
   "mini-10",
   "mini-11"
  ],
- "B36": [
+ "N05": [
   "mini-12",
   "mini-14",
   "mini-15",
@@ -704,12 +704,12 @@
   "umpan-pilihannya",
   "umpan-benar-hebat-kamu-tidak-m"
  ],
- "B37": [
+ "N06": [
   "umpan-ups-bukan-itu",
   "umpan-lumayan",
   "umpan-ups-tersandung"
  ],
- "B38": [
+ "N07": [
   "soal-ipa-mudah-1",
   "soal-ipa-mudah-2",
   "soal-ipa-mudah-3",
@@ -731,7 +731,7 @@
   "soal-ipa-sedang-7",
   "soal-ipa-sedang-8"
  ],
- "B39": [
+ "N08": [
   "soal-ipa-sedang-9",
   "soal-ipa-sedang-10",
   "soal-ipa-sedang-11",
@@ -747,13 +747,13 @@
   "soal-ipa-sulit-9",
   "soal-ipa-sulit-10",
   "soal-ipa-sulit-11",
-  "soal-ipa-sulit-12"
- ],
- "B40": [
+  "soal-ipa-sulit-12",
   "soal-pkn-mudah-1",
   "soal-pkn-mudah-2",
   "soal-pkn-mudah-3",
-  "soal-pkn-mudah-4",
+  "soal-pkn-mudah-4"
+ ],
+ "N09": [
   "soal-pkn-mudah-5",
   "soal-pkn-mudah-6",
   "soal-pkn-mudah-7",
@@ -769,22 +769,20 @@
   "soal-pkn-sedang-9",
   "soal-pkn-sedang-10",
   "soal-pkn-sedang-11",
-  "soal-pkn-sedang-12"
- ],
- "B41": [
+  "soal-pkn-sedang-12",
   "soal-pkn-sulit-1",
   "soal-pkn-sulit-2",
   "soal-pkn-sulit-3",
-  "soal-pkn-sulit-4",
+  "soal-pkn-sulit-4"
+ ],
+ "N10": [
   "soal-pkn-sulit-5",
   "soal-pkn-sulit-6",
   "soal-pkn-sulit-7",
   "soal-pkn-sulit-8",
   "soal-pkn-sulit-9",
   "soal-pkn-sulit-10",
-  "soal-pkn-sulit-11"
- ],
- "B42": [
+  "soal-pkn-sulit-11",
   "soal-sejarah-mudah-1",
   "soal-sejarah-mudah-2",
   "soal-sejarah-mudah-3",
@@ -797,19 +795,17 @@
   "soal-sejarah-sedang-3",
   "soal-sejarah-sedang-4",
   "soal-sejarah-sedang-5",
-  "soal-sejarah-sedang-6",
+  "soal-sejarah-sedang-6"
+ ],
+ "N11": [
   "soal-sejarah-sedang-7",
   "soal-sejarah-sulit-1",
   "soal-sejarah-sulit-2",
   "soal-sejarah-sulit-3",
   "soal-sejarah-sulit-4",
   "soal-sejarah-sulit-5",
-  "soal-sejarah-sulit-6"
- ],
- "B43": [
-  "soal-sejarah-sulit-7"
- ],
- "B44": [
+  "soal-sejarah-sulit-6",
+  "soal-sejarah-sulit-7",
   "soal-desa-mudah-1",
   "soal-desa-mudah-2",
   "soal-desa-mudah-3",
@@ -821,14 +817,14 @@
   "soal-desa-sedang-3",
   "soal-desa-sedang-4",
   "soal-desa-sedang-5",
-  "soal-desa-sedang-6",
+  "soal-desa-sedang-6"
+ ],
+ "N12": [
   "soal-desa-sulit-2",
   "soal-desa-sulit-3",
   "soal-desa-sulit-4",
   "soal-desa-sulit-5",
-  "soal-desa-sulit-6"
- ],
- "B45": [
+  "soal-desa-sulit-6",
   "soal-lingkungan-mudah-1",
   "soal-lingkungan-mudah-2",
   "soal-lingkungan-mudah-3",
@@ -843,12 +839,12 @@
   "soal-lingkungan-sedang-6",
   "soal-lingkungan-sulit-1",
   "soal-lingkungan-sulit-2",
-  "soal-lingkungan-sulit-3",
+  "soal-lingkungan-sulit-3"
+ ],
+ "N13": [
   "soal-lingkungan-sulit-4",
   "soal-lingkungan-sulit-5",
-  "soal-lingkungan-sulit-6"
- ],
- "B46": [
+  "soal-lingkungan-sulit-6",
   "soal-laut-mudah-1",
   "soal-laut-mudah-2",
   "soal-laut-mudah-3",
@@ -865,10 +861,10 @@
   "soal-laut-sulit-2",
   "soal-laut-sulit-3",
   "soal-laut-sulit-4",
-  "soal-laut-sulit-5",
-  "soal-laut-sulit-6"
+  "soal-laut-sulit-5"
  ],
- "B47": [
+ "N14": [
+  "soal-laut-sulit-6",
   "soal-lagu-mudah-4",
   "soal-lagu-mudah-5",
   "soal-lagu-mudah-6",
@@ -883,13 +879,13 @@
   "soal-lagu-sulit-3",
   "soal-lagu-sulit-4",
   "soal-lagu-sulit-5",
-  "soal-lagu-sulit-6"
- ],
- "B48": [
+  "soal-lagu-sulit-6",
   "soal-profesi-mudah-1",
   "soal-profesi-mudah-2",
   "soal-profesi-mudah-3",
-  "soal-profesi-mudah-4",
+  "soal-profesi-mudah-4"
+ ],
+ "N15": [
   "soal-profesi-mudah-5",
   "soal-profesi-mudah-6",
   "soal-profesi-sedang-1",
@@ -903,15 +899,15 @@
   "soal-profesi-sulit-3",
   "soal-profesi-sulit-4",
   "soal-profesi-sulit-5",
-  "soal-profesi-sulit-6"
- ],
- "B49": [
+  "soal-profesi-sulit-6",
   "soal-bahasa-mudah-1",
   "soal-bahasa-mudah-2",
   "soal-bahasa-mudah-3",
   "soal-bahasa-mudah-4",
   "soal-bahasa-mudah-5",
-  "soal-bahasa-mudah-6",
+  "soal-bahasa-mudah-6"
+ ],
+ "N16": [
   "soal-bahasa-sedang-1",
   "soal-bahasa-sedang-2",
   "soal-bahasa-sedang-3",
@@ -921,9 +917,7 @@
   "soal-bahasa-sulit-3",
   "soal-bahasa-sulit-4",
   "soal-bahasa-sulit-5",
-  "soal-bahasa-sulit-6"
- ],
- "B50": [
+  "soal-bahasa-sulit-6",
   "soal-transport-mudah-1",
   "soal-transport-mudah-2",
   "soal-transport-mudah-3",
@@ -933,7 +927,9 @@
   "soal-transport-sedang-1",
   "soal-transport-sedang-2",
   "soal-transport-sedang-3",
-  "soal-transport-sedang-4",
+  "soal-transport-sedang-4"
+ ],
+ "N17": [
   "soal-transport-sedang-5",
   "soal-transport-sedang-6",
   "soal-transport-sulit-1",
@@ -941,9 +937,7 @@
   "soal-transport-sulit-3",
   "soal-transport-sulit-4",
   "soal-transport-sulit-5",
-  "soal-transport-sulit-6"
- ],
- "B51": [
+  "soal-transport-sulit-6",
   "soal-peta-mudah-1",
   "soal-peta-mudah-2",
   "soal-peta-mudah-3",
@@ -955,13 +949,13 @@
   "soal-peta-sedang-4",
   "soal-peta-sedang-5",
   "soal-peta-sedang-6",
-  "soal-peta-sulit-1",
+  "soal-peta-sulit-1"
+ ],
+ "N18": [
   "soal-peta-sulit-2",
   "soal-peta-sulit-3",
   "soal-peta-sulit-4",
-  "soal-peta-sulit-6"
- ],
- "B52": [
+  "soal-peta-sulit-6",
   "soal-gizi-mudah-1",
   "soal-gizi-mudah-2",
   "soal-gizi-mudah-3",
@@ -977,11 +971,11 @@
   "soal-gizi-sulit-1",
   "soal-gizi-sulit-2",
   "soal-gizi-sulit-3",
-  "soal-gizi-sulit-4",
-  "soal-gizi-sulit-5",
-  "soal-gizi-sulit-6"
+  "soal-gizi-sulit-4"
  ],
- "B53": [
+ "N19": [
+  "soal-gizi-sulit-5",
+  "soal-gizi-sulit-6",
   "soal-timbang-mudah-1",
   "soal-timbang-mudah-2",
   "soal-timbang-mudah-3",
@@ -1001,7 +995,7 @@
   "soal-timbang-sulit-5",
   "soal-timbang-sulit-6"
  ],
- "B54": [
+ "N20": [
   "soal-hewan-mudah-1",
   "soal-hewan-mudah-2",
   "soal-hewan-mudah-3",
@@ -1019,11 +1013,11 @@
   "soal-hewan-sulit-3",
   "soal-hewan-sulit-4",
   "soal-hewan-sulit-5",
-  "soal-hewan-sulit-6"
- ],
- "B55": [
+  "soal-hewan-sulit-6",
   "soal-langka-mudah-1",
-  "soal-langka-mudah-2",
+  "soal-langka-mudah-2"
+ ],
+ "N21": [
   "soal-langka-mudah-3",
   "soal-langka-mudah-4",
   "soal-langka-mudah-5",
@@ -1039,13 +1033,13 @@
   "soal-langka-sulit-3",
   "soal-langka-sulit-4",
   "soal-langka-sulit-5",
-  "soal-langka-sulit-6"
- ],
- "B56": [
+  "soal-langka-sulit-6",
   "soal-pramuka-mudah-1",
   "soal-pramuka-mudah-2",
   "soal-pramuka-mudah-3",
-  "soal-pramuka-mudah-4",
+  "soal-pramuka-mudah-4"
+ ],
+ "N22": [
   "soal-pramuka-mudah-5",
   "soal-pramuka-mudah-6",
   "soal-pramuka-sedang-1",
@@ -1059,15 +1053,15 @@
   "soal-pramuka-sulit-3",
   "soal-pramuka-sulit-4",
   "soal-pramuka-sulit-5",
-  "soal-pramuka-sulit-6"
- ],
- "B57": [
+  "soal-pramuka-sulit-6",
   "soal-bumi-mudah-1",
   "soal-bumi-mudah-2",
   "soal-bumi-mudah-3",
   "soal-bumi-mudah-4",
   "soal-bumi-mudah-5",
-  "soal-bumi-mudah-6",
+  "soal-bumi-mudah-6"
+ ],
+ "N23": [
   "soal-bumi-sedang-1",
   "soal-bumi-sedang-2",
   "soal-bumi-sedang-3",
@@ -1079,9 +1073,7 @@
   "soal-bumi-sulit-3",
   "soal-bumi-sulit-4",
   "soal-bumi-sulit-5",
-  "soal-bumi-sulit-6"
- ],
- "B58": [
+  "soal-bumi-sulit-6",
   "soal-candi-mudah-1",
   "soal-candi-mudah-2",
   "soal-candi-mudah-3",
@@ -1089,7 +1081,9 @@
   "soal-candi-mudah-5",
   "soal-candi-mudah-6",
   "soal-candi-sedang-1",
-  "soal-candi-sedang-2",
+  "soal-candi-sedang-2"
+ ],
+ "N24": [
   "soal-candi-sedang-3",
   "soal-candi-sedang-4",
   "soal-candi-sedang-5",
@@ -1099,9 +1093,7 @@
   "soal-candi-sulit-3",
   "soal-candi-sulit-4",
   "soal-candi-sulit-5",
-  "soal-candi-sulit-6"
- ],
- "B59": [
+  "soal-candi-sulit-6",
   "urut-tanam-1",
   "urut-tanam-2",
   "urut-tanam-3",
@@ -1111,7 +1103,9 @@
   "urut-kereta-7",
   "urut-kereta-8",
   "urut-daur-9",
-  "urut-daur-10",
+  "urut-daur-10"
+ ],
+ "N25": [
   "urut-daur-11",
   "urut-kemah-12",
   "urut-kemah-13",
@@ -1121,9 +1115,7 @@
   "tebak-2",
   "tebak-3",
   "tebak-4",
-  "tebak-5"
- ],
- "B60": [
+  "tebak-5",
   "tebak-6",
   "tebak-7",
   "tebak-8",
@@ -1133,7 +1125,9 @@
   "tebak-12",
   "tebak-13",
   "tebak-14",
-  "tebak-15",
+  "tebak-15"
+ ],
+ "N26": [
   "tebak-16",
   "tebak-18",
   "tebak-19",
@@ -1143,9 +1137,7 @@
   "jam-1",
   "jam-2",
   "rumah-rumah-gadang",
-  "rumah-rumah-joglo"
- ],
- "B61": [
+  "rumah-rumah-joglo",
   "rumah-honai",
   "rumah-tongkonan"
  ]

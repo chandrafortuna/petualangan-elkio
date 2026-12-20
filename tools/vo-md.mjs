@@ -27,10 +27,10 @@ Sudah bersuara: **${done} dari ${all.length} kalimat**.
 |---|---|
 | Mode | Single-speaker |
 | Model | TTS terbaru (misalnya \`gemini-3.1-flash-tts-preview\`), pakai model yang sama untuk semua file |
-| Voice | **Leda** (sudah diuji di \`intro-L1\`, hasilnya cocok) |
+| Voice | Narator **Leda**, Bu Guru **Sulafat**, tokoh laki-laki **Puck**, tokoh perempuan **Aoede** (lihat kolom Suara) |
 | Temperature | 0,7 |
 
-Pakai voice dan model yang sama untuk semua kalimat supaya suaranya konsisten.
+Pakai model yang sama untuk semua kalimat, dan voice yang sama untuk setiap pengisi suara, supaya suaranya konsisten. Pembagian batch per suara ada di naskah-browser.md.
 
 ## 2. Gaya suara (kolom Style instructions)
 
@@ -79,8 +79,8 @@ Catatan: langkah 4 (mengganti nama file unduhan) sering tidak bisa dilakukan oto
 for (const p of [1, 2, 3]) {
   md += `## Prioritas ${p}\n\n`;
   for (const g of groups.filter(x => x.prio === p)) {
-    md += `### ${g.t}\n\nGaya: **${NAMA_STYLE[g.style]}** (\`${g.style}\`)\n\n| ID | Teks | |\n|---|---|---|\n`;
-    for (const [id, t] of g.rows) md += `| \`${id}\` | ${t.replace(/\|/g, '/')} | ${have.has(id) ? '✅' : ''} |\n`;
+    md += `### ${g.t}\n\nGaya: **${NAMA_STYLE[g.style]}** (\`${g.style}\`)\n\n| ID | Teks | Suara | |\n|---|---|---|---|\n`;
+    for (const [id, t, v] of g.rows) md += `| \`${id}\` | ${t.replace(/\|/g, '/')} | ${{ narator: 'Leda', guru: 'Sulafat', laki: 'Puck', perempuan: 'Aoede' }[v] || 'Leda'} | ${have.has(id) ? '✅' : ''} |\n`;
     md += '\n';
   }
 }

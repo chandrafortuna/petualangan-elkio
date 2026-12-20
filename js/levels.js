@@ -76,9 +76,9 @@ export const LEVELS = [
     ],
   },
   {
-    id: 4, name: 'Lapangan 17 Agustus', short: '17-an', theme: 'merdeka', music: 'merdeka', color: '#e63b2e',
+    id: 4, name: 'Kapal Pesiar 17-an', short: '17-an', theme: 'kapal', music: 'merdeka', color: '#e63b2e',
     badge: { name: 'Pahlawan Kemerdekaan', color: '#e63b2e', mark: '4' },
-    intro: 'Dirgahayu Republik Indonesia! Ikuti lima lomba dan kuis seru di lapangan. Setelah semuanya selesai, kita ikut upacara!',
+    intro: 'Dirgahayu Republik Indonesia! Kita merayakan tujuh belasan di atas kapal pesiar. Ikuti lima lomba dan kuis seru di dek kapal, lalu main di kolam dan taman bermainnya. Setelah semuanya selesai, kita ikut upacara!',
     spawn: [0, 0, 24],
     hunt: { word: 'BOLA', pic: '⚽' },
     posts: [

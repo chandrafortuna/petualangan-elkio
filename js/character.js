@@ -331,8 +331,21 @@ export class Character {
     this.t += dt;
     const k = Math.min(speed / 4.5, 1.6);
     const L = this.legs, K = this.knees, A = this.arms, E = this.elbows;
-    E[0].rotation.z = E[1].rotation.z = 0; this.body.rotation.z = 0;
-    if (ride) {
+    E[0].rotation.z = E[1].rotation.z = 0; L[0].rotation.z = L[1].rotation.z = 0; this.body.rotation.z = 0;
+    if (ride === 'back') {
+      // dibonceng: duduk di boncengan, kaki menggantung, tangan memegang pinggang pengemudi
+      this.idleT = 0; this.cheerT = 0; this.phase += dt * 2;
+      const sw = Math.sin(this.phase) * Math.min(speed, 6) * 0.02;
+      L[0].rotation.x = -1.05 + sw; L[1].rotation.x = -1.05 - sw;
+      K[0].rotation.x = 1.0 - sw; K[1].rotation.x = 1.0 + sw;
+      L[0].rotation.z = 0.12; L[1].rotation.z = -0.12;
+      A[0].rotation.set(-1.15, 0, -0.32); A[1].rotation.set(-1.15, 0, 0.32);
+      E[0].rotation.x = E[1].rotation.x = -0.55;
+      this.body.position.y = 0.6 / (this.root.scale.y || 1) - this.hipY;
+      this.body.rotation.x = 0.1;
+      this.head.rotation.set(-0.1, Math.sin(this.t * 0.7) * 0.35, 0);
+      this.face(speed > 6 ? 'open' : 'grin');
+    } else if (ride) {
       // duduk di sadel & mengayuh
       this.idleT = 0; this.cheerT = 0;
       this.phase += dt * (1.5 + speed * 1.1);

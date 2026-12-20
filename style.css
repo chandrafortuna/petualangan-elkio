@@ -78,7 +78,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .pill{background:rgba(255,255,255,.92);border-radius:14px;padding:4px 12px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .hint{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:rgba(23,50,77,.85);color:#fff;font-weight:700;padding:6px 16px;border-radius:14px;font-size:17px;text-align:center;max-width:90vw;opacity:0;transition:opacity .3s}
 .hint.show{opacity:1}
-.talk{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:10px 30px;border-radius:20px;box-shadow:0 5px 0 #a3241a;display:none;animation:pulse 1s infinite}
+.talk{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:10px 30px;border-radius:20px;box-shadow:0 5px 0 #a3241a;display:none}
 .talk.show{display:block}
 #joy{position:absolute;left:24px;bottom:max(24px,env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.6);display:none;pointer-events:auto;touch-action:none}
 #joy-knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 3px 8px rgba(0,0,0,.3)}

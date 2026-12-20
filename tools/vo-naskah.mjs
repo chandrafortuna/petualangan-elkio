@@ -10,18 +10,24 @@ const H = await import('data:text/javascript,' + encodeURIComponent(hur.replace(
 const noEmo = s => s.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
 const clean = s => noEmo(s.replace(/…/g, '...'));
 const key = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// suara per tokoh: Bu Guru → 'guru', perempuan → 'perempuan', laki-laki → 'laki' (dibaca dari data karakter)
+const chr = fs.readFileSync(R + 'character.js', 'utf8'), NPCV = {};
+for (const [, k, n, rest] of chr.matchAll(/^  (\w+): \{ name: '([^']+)'([^\n]*)\},?$/gm))
+  NPCV[k] = /Bu Guru/.test(n) ? 'guru' : (/^(Bu |Nenek)/.test(n) || /hat: 'hijab'|hair: 'long'|hair: 'bun'/.test(rest) || (/skirt: true/.test(rest) && !/^(Pak|Kakek|Mbah)/.test(n))) ? 'perempuan' : 'laki';
+const STYLE_VOICE = { narator: 'narator', instruksi: 'narator', soal: 'narator', tk: 'guru', huruf: 'guru' };
+let who = null; // tokoh yang sedang bicara (untuk gaya 'tokoh')
 const seen = new Map(); const groups = []; let cur;
 const grp = (prio, t, style) => { cur = { prio, t, style, rows: [] }; groups.push(cur); };
-const add = (id, s) => { s = clean(s); const k = key(s); if (!k || seen.has(k)) return; seen.set(k, id); cur.rows.push([id, s]); };
+const add = (id, s) => { s = clean(s); const k = key(s); if (!k || seen.has(k)) return; seen.set(k, id); cur.rows.push([id, s, cur.style === 'tokoh' ? NPCV[who] || 'laki' : STYLE_VOICE[cur.style] || 'narator']); };
 const slug = s => key(s).replace(/ /g, '-');
 
 // ---- PRIORITAS 1 ----
 grp(1, 'Pembuka level', 'narator');
 LEVELS.forEach(L => add(`intro-L${L.id}`, L.intro)); add('intro-taman', TAMAN.intro);
 grp(1, 'Dialog tokoh: 10 level', 'tokoh');
-for (const L of LEVELS) for (const p of L.posts) { [].concat(p.say).forEach((s, i) => add(`L${L.id}-P${p.n}-${i + 1}`, s)); add(`L${L.id}-P${p.n}-win`, p.win); }
+for (const L of LEVELS) for (const p of L.posts) { who = p.npc; [].concat(p.say).forEach((s, i) => add(`L${L.id}-P${p.n}-${i + 1}`, s)); add(`L${L.id}-P${p.n}-win`, p.win); }
 grp(1, 'Taman Huruf: dialog tokoh', 'tokoh');
-for (const p of TAMAN.posts) { p.say.forEach((s, i) => add(`T-P${p.n}-${i + 1}`, s)); add(`T-P${p.n}-win`, p.win); }
+for (const p of TAMAN.posts) { who = p.npc; p.say.forEach((s, i) => add(`T-P${p.n}-${i + 1}`, s)); add(`T-P${p.n}-win`, p.win); }
 grp(1, 'Taman Huruf: petunjuk dan pujian', 'tk');
 for (const s of ['Baca katanya, lalu ketuk gambar yang cocok.', 'Lihat gambarnya.', 'Susun kata-katanya menjadi kalimat, mulai dari kata pertama.', 'Ayo susun kalimat berikutnya!', 'Ketuk tulisan yang bunyinya', 'Kamu menemukan semua balon huruf!', 'Ada balon huruf tersembunyi di sini!', 'Kumpulkan semuanya, lalu susun menjadi kata.', 'Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!', 'Huruf besar dan kecil', 'Huruf besar saja', 'Huruf kecil saja']) add('tk-' + slug(s).slice(0, 28), s);
 for (const s of ['Coba lagi, yuk!', 'Hampir!', 'Coba lagi, ya.', 'Belum, ayo coba yang lain.', 'Pintar!', 'Hebat!', 'Betul!', 'Keren!', 'Bagus sekali!']) add('puji-' + slug(s), s);
