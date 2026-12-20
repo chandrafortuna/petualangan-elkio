@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612201536';
+import * as P from './props.js?v=202612201542';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -293,7 +293,7 @@ const BUILD = {
     // kereta barang di jalur 2
     const freight = new THREE.Group(); root.add(freight);
     const fl = makeCar(true, '#1f3b8a'); freight.add(fl);
-    for (let i = 1; i <= 6; i++) { const w = mesh(box(2.8, 2.2, 12), mat(['#8a5a32', '#5d6b7a', '#2fa36a'][i % 3]), -i * 13, 1.8, 0); w.rotation.y = Math.PI / 2; freight.add(w); for (const x of [-4, 4]) { const _o = mesh(cyl(0.45, 0.45, 2.4, 12), mat('#1d1d1f'), -i * 13 + x, 0.5, 0); _o.rotation.x = Math.PI / 2; freight.add(_o); } }
+    for (let i = 1; i <= 6; i++) { const w = makeWagon(['#8a5a32', '#5d6b7a', '#2fa36a'][i % 3]); w.position.x = -i * 13; freight.add(w); }
     freight.position.set(220, 0.42, -20); freight.rotation.y = Math.PI;
     updaters.push((dt) => { freight.position.x -= dt * 11; if (freight.position.x < -320) freight.position.x = 320; });
     // sinyal
@@ -311,16 +311,73 @@ const BUILD = {
     K.addPet('kucing', -14, 3, 1.4, { color: '#dcdcdc' }); K.addPet('merpati', 12, 16, 0, { wander: 1.2 });
     K.addBike(6, 22, 1.2, '#f08a24'); K.addBike(-16, 22, -0.8, '#2e86c1');
     K.walkers([['warga1', -30, 18, 20, 18], ['warga2', 20, 2, -20, 2]]);
+    // ---------- kereta yang lebih realistis ----------
+    function bogie(g, x, axles) {
+      const fr = mat('#2b2e33', { metalness: 0.5, roughness: 0.5 }), wh = mat('#3a3d42', { metalness: 0.7, roughness: 0.35 });
+      const span = axles === 3 ? 1.25 : 1.1;
+      g.add(mesh(box(axles === 3 ? 3.4 : 2.6, 0.35, 2.3), fr, x, 0.62, 0));
+      for (const z of [-1.18, 1.18]) g.add(mesh(box(axles === 3 ? 3.5 : 2.7, 0.22, 0.12), fr, x, 0.5, z));
+      for (let k = 0; k < axles; k++) { const ax = x + (k - (axles - 1) / 2) * span; for (const z of [-0.72, 0.72]) { const w = mesh(cyl(0.42, 0.42, 0.14, 18), wh, ax, 0.42, z); w.rotation.x = Math.PI / 2; g.add(w); } const a2 = mesh(cyl(0.07, 0.07, 1.6, 6), fr, ax, 0.42, 0); a2.rotation.x = Math.PI / 2; g.add(a2); }
+      for (const z of [-1.25, 1.25]) g.add(mesh(cyl(0.14, 0.14, 0.4, 8), mat('#d6a21f'), x, 0.72, z)); // pegas kuning
+    }
+    function coachMats() { if (coachMats.c) return coachMats.c; const coachSide = tex('sisiKereta', 1024, 256, (g, w, h) => {
+      g.fillStyle = '#f5f6f7'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#1f3b8a'; g.fillRect(0, h * 0.72, w, h * 0.09); g.fillStyle = '#f08a24'; g.fillRect(0, h * 0.82, w, h * 0.05);
+      g.fillStyle = '#d9dcdf'; g.fillRect(0, h * 0.93, w, h * 0.07);
+      // pintu di kedua ujung
+      for (const x of [22, w - 86]) { g.fillStyle = '#c9cdd2'; g.fillRect(x, 30, 64, h - 50); g.fillStyle = '#2a3d52'; g.fillRect(x + 12, 46, 40, 70); g.fillStyle = '#ffd23f'; g.fillRect(x + 52, 130, 5, 50); }
+      // jendela berjajar
+      for (let i = 0; i < 9; i++) { const x = 120 + i * 88; g.fillStyle = '#1b2430'; g.beginPath(); g.roundRect(x, 46, 70, 82, 10); g.fill(); g.fillStyle = 'rgba(160,210,240,.55)'; g.beginPath(); g.roundRect(x + 5, 51, 60, 72, 8); g.fill(); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(x + 10, 56, 10, 60); }
+      g.fillStyle = '#1f3b8a'; g.font = 'bold 26px sans-serif'; g.fillText('EKSEKUTIF', 450, 165);
+    }, '');
+    return (coachMats.c = { coachMat: new THREE.MeshStandardMaterial({ map: coachSide, roughness: 0.45, metalness: 0.15 }), shell: mat('#f5f6f7', { roughness: 0.45, metalness: 0.15 }) }); }
     function makeCar(isLoco, col = '#f08a24') {
       const g = new THREE.Group();
-      const body = isLoco ? col : '#f2f2f2';
-      g.add(mesh(box(12.6, 2.8, 2.9), mat(body, { roughness: 0.45, metalness: 0.2 }), 0, 2.0, 0));
-      g.add(mesh(box(12.62, 0.45, 2.92), mat(isLoco ? '#1f3b8a' : '#1f3b8a'), 0, 1.0, 0));
-      g.add(mesh(box(12.62, 0.25, 2.92), mat('#f08a24'), 0, 2.55, 0));
-      const wins = mesh(box(isLoco ? 3 : 11, 0.8, 2.94), mat('#2a3d52', { roughness: 0.1, metalness: 0.5 }), isLoco ? 4.5 : 0, 2.35, 0); g.add(wins);
-      g.add(mesh(box(12.4, 0.3, 2.6), mat('#9aa1a8'), 0, 3.5, 0));
-      for (const x of [-4.5, -3.3, 3.3, 4.5]) for (const z of [-1, 1]) { const w = mesh(cyl(0.45, 0.45, 0.2, 14), mat('#2b2b2b'), x, 0.45, z); w.rotation.x = Math.PI / 2; g.add(w); }
-      if (isLoco) { g.add(mesh(box(0.2, 1.0, 2.2), mat('#2a3d52'), 6.31, 2.4, 0)); for (const z of [-0.8, 0.8]) { const _o = mesh(cyl(0.16, 0.16, 0.1, 10), mat('#fff6c8', { emissive: '#ffe9a0', emissiveIntensity: 1 }), 6.33, 1.5, z); _o.rotation.z = Math.PI / 2; g.add(_o); } }
+      const dark = mat('#2b2e33', { metalness: 0.4, roughness: 0.6 });
+      g.add(mesh(box(12.4, 0.35, 2.7), dark, 0, 1.05, 0)); // rangka bawah
+      if (!isLoco) {
+        // badan gerbong (sisi bertekstur), atap melengkung, sambungan antar gerbong
+        const { coachMat, shell } = coachMats();
+        g.add(mesh(box(12.6, 2.5, 2.9), [shell, shell, shell, shell, coachMat, coachMat], 0, 2.45, 0));
+        const roof = mesh(new THREE.CylinderGeometry(1.45, 1.45, 12.6, 24), mat('#cfd3d8', { roughness: 0.5, metalness: 0.3 }), 0, 3.7, 0);
+        roof.rotation.z = Math.PI / 2; roof.scale.set(0.32, 1, 1); g.add(roof);
+        for (const x of [-2.5, 2.5]) g.add(mesh(box(1.4, 0.25, 0.9), mat('#9aa1a8', { metalness: 0.5 }), x, 4.12, 0)); // unit AC
+        for (const x of [-6.45, 6.45]) g.add(mesh(box(0.35, 2.3, 1.6), mat('#1d1f22'), x, 2.35, 0)); // bordes
+        bogie(g, -4.5, 2); bogie(g, 4.5, 2);
+        return g;
+      }
+      // ---- lokomotif: kabin di depan (+x), kap mesin panjang di belakang ----
+      const body = mat('#f5f6f7', { roughness: 0.4, metalness: 0.2 }), blue = mat('#1f3b8a'), orange = mat(col);
+      g.add(mesh(box(12.6, 0.12, 2.9), mat('#3a3d42'), 0, 1.28, 0)); // lantai jalan (walkway)
+      // kap mesin
+      g.add(mesh(box(8.6, 2.2, 2.1), body, -1.8, 2.4, 0));
+      for (const z of [-1.06, 1.06]) { g.add(mesh(box(8.6, 0.35, 0.02), blue, -1.8, 1.75, z)); g.add(mesh(box(8.6, 0.16, 0.02), orange, -1.8, 2.05, z)); for (let i = 0; i < 7; i++) g.add(mesh(box(0.7, 0.9, 0.03), mat('#c2c7cc', { metalness: 0.4 }), -5.4 + i * 1.15, 2.85, z)); } // garis & kisi-kisi
+      for (const x of [-5, -3.2, -1.4]) { g.add(mesh(cyl(0.55, 0.55, 0.12, 18), mat('#3a3d42'), x, 3.55, 0)); g.add(mesh(cyl(0.45, 0.45, 0.13, 6), mat('#1d1f22'), x, 3.56, 0)); } // kipas radiator
+      // pegangan tangan di sepanjang walkway
+      for (const z of [-1.4, 1.4]) { g.add(mesh(box(8.8, 0.05, 0.05), mat('#ffd23f'), -1.8, 2.25, z)); for (let i = 0; i <= 6; i++) g.add(mesh(box(0.05, 0.95, 0.05), mat('#ffd23f'), -6 + i * 1.45, 1.8, z)); }
+      // kabin masinis
+      g.add(mesh(box(3.2, 2.7, 2.9), body, 4.4, 2.7, 0));
+      g.add(mesh(box(3.22, 0.45, 2.92), blue, 4.4, 1.6, 0)); g.add(mesh(box(3.22, 0.2, 2.92), orange, 4.4, 1.92, 0));
+      g.add(mesh(box(3.3, 0.18, 3.0), mat('#cfd3d8'), 4.4, 4.12, 0)); // atap kabin
+      for (const z of [-1.46, 1.46]) g.add(mesh(box(1.4, 0.8, 0.03), mat('#2a3d52', { roughness: 0.1, metalness: 0.5 }), 4.3, 3.2, z)); // jendela samping
+      const ws = mesh(box(0.08, 0.95, 2.5), mat('#2a3d52', { roughness: 0.05, metalness: 0.6 }), 6.05, 3.35, 0); ws.rotation.z = -0.2; g.add(ws); // kaca depan miring
+      g.add(mesh(box(0.25, 1.1, 2.9), body, 6.1, 2.15, 0)); // hidung depan
+      g.add(mesh(box(0.27, 0.35, 2.9), orange, 6.12, 1.75, 0));
+      for (const z of [-0.95, 0.95]) { const l = mesh(cyl(0.15, 0.15, 0.1, 12), mat('#fff6c8', { emissive: '#ffe9a0', emissiveIntensity: 1 }), 6.26, 2.45, z); l.rotation.z = Math.PI / 2; g.add(l); }
+      { const l = mesh(cyl(0.18, 0.18, 0.1, 12), mat('#fff6c8', { emissive: '#ffe9a0', emissiveIntensity: 1.2 }), 6.02, 4.0, 0); l.rotation.z = Math.PI / 2; g.add(l); }
+      g.add(mesh(box(0.3, 0.25, 0.5), mat('#3a3d42'), 6.35, 1.0, 0)); // kopel
+      g.add(mesh(box(0.5, 0.3, 2.6), mat('#ffd23f'), 6.4, 0.85, 0)); // bemper (cowcatcher)
+      g.add(mesh(cyl(0.06, 0.06, 0.5, 6), mat('#9aa1a8'), 5.2, 4.45, 0.6)); // klakson
+      bogie(g, -3.8, 3); bogie(g, 3.6, 3);
+      return g;
+    }
+    function makeWagon(color) {
+      const g = new THREE.Group();
+      const side = tex('gerbongBarang' + color, 512, 128, (c, w, h) => { c.fillStyle = color; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(0,0,0,.18)'; for (let x = 8; x < w; x += 32) c.fillRect(x, 0, 5, h); c.fillStyle = 'rgba(255,255,255,.75)'; c.font = 'bold 22px sans-serif'; c.fillText('GB 30 21', 20, 28); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(w / 2 - 50, 14, 100, h - 20); }, '');
+      const sm = new THREE.MeshStandardMaterial({ map: side, roughness: 0.8 }), plain = mat(color, { roughness: 0.8 });
+      g.add(mesh(box(12, 0.35, 2.6), mat('#2b2e33'), 0, 1.05, 0));
+      g.add(mesh(box(11.6, 2.4, 2.8), [plain, plain, mat('#7a7f86'), plain, sm, sm], 0, 2.45, 0));
+      bogie(g, -4, 2); bogie(g, 4, 2);
       return g;
     }
   },

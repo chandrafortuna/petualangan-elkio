@@ -1,9 +1,9 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612201536';
-import * as P from './props.js?v=202612201536';
-import { buildTheme } from './world2.js?v=202612201536';
-import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612201536';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612201542';
+import * as P from './props.js?v=202612201542';
+import { buildTheme } from './world2.js?v=202612201542';
+import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612201542';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -617,6 +617,23 @@ export function buildWorld(level, opts = {}) {
     return post;
   });
 
+  // ---------- area yang bisa dicapai pemain dari titik mulai (supaya koin & balon tidak jatuh di tempat terkurung) ----------
+  const RS = 1, RN = 112, ROFF = 56, PR = 0.42, reach = new Uint8Array(RN * RN);
+  {
+    const blocked = (x, z) => {
+      if (Math.hypot(x, z) > 54) return true;
+      for (const c of colliders) {
+        if (c.t === 'c') { if (Math.hypot(x - c.x, z - c.z) < c.r + PR) return true; }
+        else if (c.t === 's') { if (segDist(x, z, [c.x0, c.z0, c.x1, c.z1]) < c.r + PR) return true; }
+        else if (x > c.x0 - PR && x < c.x1 + PR && z > c.z0 - PR && z < c.z1 + PR) return true;
+      }
+      return false;
+    };
+    const st = [[Math.round((level.spawn[0] + ROFF) / RS), Math.round((level.spawn[2] + ROFF) / RS)]]; reach[st[0][0] * RN + st[0][1]] = 1;
+    while (st.length) { const [i, j] = st.pop(); for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { if (a < 0 || b < 0 || a >= RN || b >= RN || reach[a * RN + b]) continue; if (blocked(a * RS - ROFF, b * RS - ROFF)) { reach[a * RN + b] = 2; continue; } reach[a * RN + b] = 1; st.push([a, b]); } }
+  }
+  const canReach = (x, z) => { const i = Math.round((x + ROFF) / RS), j = Math.round((z + ROFF) / RS); return i >= 0 && j >= 0 && i < RN && j < RN && reach[i * RN + j] === 1; };
+
   // ---------- koin ----------
   const coinGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.08, 20); coinGeo.rotateX(Math.PI / 2);
   const coinMat = new THREE.MeshStandardMaterial({ color: '#ffcc33', metalness: 0.7, roughness: 0.25, emissive: '#7a5a00', emissiveIntensity: 0.35 });
@@ -626,7 +643,7 @@ export function buildWorld(level, opts = {}) {
   while (coins.length < 12 && tries++ < 400) {
     const a = crand() * 6.28, d = 6 + crand() * 44, x = Math.cos(a) * d, z = Math.sin(a) * d;
     if (theme === 'pantai' && z < -17) continue;
-    if (!isFree(x, z, 1.2) || !onDeck(x, z, 2)) continue;
+    if (!isFree(x, z, 1.2) || !onDeck(x, z, 2) || !canReach(x, z)) continue;
     if (coins.some(c => Math.hypot(c.x - x, c.z - z) < 6)) continue;
     const m = new THREE.Mesh(coinGeo, coinMat); m.position.set(x, 0.8, z); m.castShadow = true; root.add(m);
     coins.push({ id: coins.length, x, z, mesh: m, taken: false });
@@ -643,7 +660,7 @@ export function buildWorld(level, opts = {}) {
       while (ht++ < 600) {
         const a = hrand() * 6.28, d = 10 + hrand() * 36; x = Math.cos(a) * d; z = Math.sin(a) * d;
         if (theme === 'pantai' && z < -17) continue;
-        if (!isFree(x, z, 1.2) || !onDeck(x, z, 2.5) || coins.some(c => Math.hypot(c.x - x, c.z - z) < 3) || hunt.some(h => Math.hypot(h.x - x, h.z - z) < 10)) continue;
+        if (!isFree(x, z, 1.2) || !onDeck(x, z, 2.5) || !canReach(x, z) || coins.some(c => Math.hypot(c.x - x, c.z - z) < 3) || hunt.some(h => Math.hypot(h.x - x, h.z - z) < 10)) continue;
         break;
       }
       const g = new THREE.Group(); g.position.set(x, 0, z); g.visible = false; root.add(g);
