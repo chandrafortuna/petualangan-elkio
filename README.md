@@ -34,3 +34,9 @@ Taman Huruf: pulau di pojok kiri atas peta, selalu terbuka dan tidak memengaruhi
 Kontrol: tombol E / Enter atau tombol bicara di layar untuk bicara dengan NPC, memberi makan hewan, naik dan turun sepeda.
 
 Mode debug: tambahkan `?debug` di URL untuk membuka `window.__g` di konsol.
+
+### Suara lewat AI Studio + Claude di browser
+- `node tools/vo-batch.mjs` membuat `tools/vo-batches.json` (61 batch, kode tetap) dan `naskah-browser.md` (perintah untuk Claude di browser + daftar kalimat per batch).
+- File unduhan AI Studio bernama acak, jadi dicocokkan menurut urutan unduh:
+  `node tools/vo.mjs import-order <folder> B01,B02 --dry [--skip=ID,..] [--redo=ID,..]`, lalu jalankan lagi tanpa `--dry`.
+  `--skip` dan `--redo` diisi dari laporan Claude browser; durasi dipakai sebagai cek tambahan.
