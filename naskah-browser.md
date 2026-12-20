@@ -113,7 +113,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | G19 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
 | G20 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
 | G21 | Sulafat (Bu Guru) | huruf | P1 | 6 | belum |
-| L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
+| L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | 4/20 |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
@@ -1015,13 +1015,13 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### L01 (voice: Puck, gaya: tokoh)
 
 1. Halo, anak pintar! Panen tahun ini melimpah sekali.  
-   <sub>L1-P1-1</sub>
+   <sub>L1-P1-1 ✅</sub>
 2. Bantu Bapak menghitung hasil panen, ya. Jawab dengan teliti!  
-   <sub>L1-P1-2</sub>
+   <sub>L1-P1-2 ✅</sub>
 3. Wah, hitunganmu tepat semua. Terima kasih, Nak!  
-   <sub>L1-P1-win</sub>
+   <sub>L1-P1-win ✅</sub>
 4. Kakek punya gambar rumah adat, tapi potongannya teracak.  
-   <sub>L1-P3-1</sub>
+   <sub>L1-P3-1 ✅</sub>
 5. Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu.  
    <sub>L1-P3-2</sub>
 6. Bagus sekali! Kita harus bangga pada budaya Indonesia.  

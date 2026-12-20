@@ -1,6 +1,6 @@
 // Pengisi suara (voice over) untuk narasi game.
 //   node tools/vo.mjs import <folder-wav>  : ubah <ID>.wav menjadi audio/vo/<ID>.mp3, lalu perbarui js/vo.js
-//   node tools/vo.mjs import-order <folder> <B01,B02|all> [--dry] [--skip=ID,..] [--redo=ID,..] : file AI Studio (nama acak) dicocokkan menurut urutan unduh
+//   node tools/vo.mjs import-order <folder> <B01,B02|all> [--dry] [--skip=ID,..] [--redo=ID,..] [--ids=ID,..] : file AI Studio (nama acak) dicocokkan menurut urutan unduh
 //   node tools/vo.mjs build                : perbarui js/vo.js dari file yang ada di audio/vo/
 // Game memutar file suara bila kalimatnya punya file; bila belum, memakai suara HP.
 import fs from 'fs';
@@ -29,7 +29,8 @@ if (cmd === 'import-order') {
   // --skip=ID,ID : baris yang dilewati Claude browser (tidak ada file). --redo=ID,ID : baris yang diunduh ulang langsung (2 file, yang terakhir dipakai).
   const opt = k => (process.argv.find(a => a.startsWith(`--${k}=`)) || '').slice(k.length + 3).split(',').filter(Boolean);
   const skip = new Set(opt('skip')), redo = new Set(opt('redo'));
-  const exp = want.flatMap(b => batches[b] || []).filter(id => !fs.existsSync(ROOT + 'audio/vo/' + id + '.mp3') && !skip.has(id))
+  const only = opt('ids'); // --ids=A,B : hanya kalimat ini, sesuai urutan (untuk batch yang baru dikerjakan sebagian)
+  const exp = (only.length ? only : want.flatMap(b => batches[b] || [])).filter(id => !fs.existsSync(ROOT + 'audio/vo/' + id + '.mp3') && !skip.has(id))
     .flatMap(id => redo.has(id) ? [id, id] : [id]);
   const files = fs.readdirSync(dir).filter(f => /\.(wav|mp3|m4a|ogg)$/i.test(f)).map(f => ({ f, t: fs.statSync(dir + '/' + f).mtimeMs }))
     .sort((a, b) => a.t - b.t || a.f.localeCompare(b.f, 'en', { numeric: true }));
