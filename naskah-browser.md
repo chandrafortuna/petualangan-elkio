@@ -113,7 +113,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | G19 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
 | G20 | Sulafat (Bu Guru) | huruf | P1 | 20 | belum |
 | G21 | Sulafat (Bu Guru) | huruf | P1 | 6 | belum |
-| L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | 4/20 |
+| L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
 | L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
@@ -1023,37 +1023,37 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 4. Kakek punya gambar rumah adat, tapi potongannya teracak.  
    <sub>L1-P3-1 ✅</sub>
 5. Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu.  
-   <sub>L1-P3-2</sub>
+   <sub>L1-P3-2 ✅</sub>
 6. Bagus sekali! Kita harus bangga pada budaya Indonesia.  
-   <sub>L1-P3-win</sub>
+   <sub>L1-P3-win ✅</sub>
 7. Halo! Aku mengurus sapi, kambing, dan ayam di desa ini.  
-   <sub>L1-P4-1</sub>
+   <sub>L1-P4-1 ✅</sub>
 8. Seberapa banyak yang kamu tahu tentang hewan ternak dan sawah?  
-   <sub>L1-P4-2</sub>
+   <sub>L1-P4-2 ✅</sub>
 9. Pintar! Kamu cocok jadi peternak cilik.  
-   <sub>L1-P4-win</sub>
+   <sub>L1-P4-win ✅</sub>
 10. Halo, penjelajah cilik! Aku penjaga hutan ini.  
-   <sub>L2-P1-1</sub>
+   <sub>L2-P1-1 ✅</sub>
 11. Di hutan banyak hewan dan tumbuhan. Seberapa banyak yang kamu tahu?  
-   <sub>L2-P1-2</sub>
+   <sub>L2-P1-2 ✅</sub>
 12. Luar biasa! Kamu pantas jadi ranger cilik.  
-   <sub>L2-P1-win</sub>
+   <sub>L2-P1-win ✅</sub>
 13. Ada sungai kecil di belakang Bapak. Batu-batunya licin!  
-   <sub>L2-P2-1</sub>
+   <sub>L2-P2-1 ✅</sub>
 14. Setiap batu punya soal hitungan. Jawab benar supaya bisa melompat ke batu berikutnya.  
-   <sub>L2-P2-2</sub>
+   <sub>L2-P2-2 ✅</sub>
 15. Hap! Kamu berhasil menyeberang tanpa basah. Keren!  
-   <sub>L2-P2-win</sub>
+   <sub>L2-P2-win ✅</sub>
 16. Hutan adalah rumah bagi banyak makhluk hidup.  
-   <sub>L2-P5-1</sub>
+   <sub>L2-P5-1 ✅</sub>
 17. Jawab kuis tentang cara menjaga lingkungan, ya!  
-   <sub>L2-P5-2</sub>
+   <sub>L2-P5-2 ✅</sub>
 18. Hebat! Kamu sahabat bumi sejati.  
-   <sub>L2-P5-win</sub>
+   <sub>L2-P5-win ✅</sub>
 19. Bapak menemukan pesan rahasia di dalam botol!  
-   <sub>L3-P1-1</sub>
+   <sub>L3-P1-1 ✅</sub>
 20. Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya.  
-   <sub>L3-P1-2</sub>
+   <sub>L3-P1-2 ✅</sub>
 
 ### L02 (voice: Puck, gaya: tokoh)
 

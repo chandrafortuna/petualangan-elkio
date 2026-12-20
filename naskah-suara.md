@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **14 dari 1029 kalimat**.
+Sudah bersuara: **30 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -120,31 +120,31 @@ Gaya: **Tokoh** (`tokoh`)
 | `L1-P2-2` | Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar! | Sulafat |  |
 | `L1-P2-win` | Hebat! Kamu pandai berbahasa Indonesia. | Sulafat |  |
 | `L1-P3-1` | Kakek punya gambar rumah adat, tapi potongannya teracak. | Puck | ✅ |
-| `L1-P3-2` | Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu. | Puck |  |
-| `L1-P3-win` | Bagus sekali! Kita harus bangga pada budaya Indonesia. | Puck |  |
-| `L1-P4-1` | Halo! Aku mengurus sapi, kambing, dan ayam di desa ini. | Puck |  |
-| `L1-P4-2` | Seberapa banyak yang kamu tahu tentang hewan ternak dan sawah? | Puck |  |
-| `L1-P4-win` | Pintar! Kamu cocok jadi peternak cilik. | Puck |  |
+| `L1-P3-2` | Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu. | Puck | ✅ |
+| `L1-P3-win` | Bagus sekali! Kita harus bangga pada budaya Indonesia. | Puck | ✅ |
+| `L1-P4-1` | Halo! Aku mengurus sapi, kambing, dan ayam di desa ini. | Puck | ✅ |
+| `L1-P4-2` | Seberapa banyak yang kamu tahu tentang hewan ternak dan sawah? | Puck | ✅ |
+| `L1-P4-win` | Pintar! Kamu cocok jadi peternak cilik. | Puck | ✅ |
 | `L1-P5-1` | Nak, Ibu sedang mengajari cara menanam padi. | Aoede |  |
 | `L1-P5-2` | Susun langkah-langkahnya dari yang pertama sampai terakhir, ya. | Aoede |  |
 | `L1-P5-win` | Betul semua! Sekarang kamu tahu dari mana nasi berasal. | Aoede |  |
-| `L2-P1-1` | Halo, penjelajah cilik! Aku penjaga hutan ini. | Puck |  |
-| `L2-P1-2` | Di hutan banyak hewan dan tumbuhan. Seberapa banyak yang kamu tahu? | Puck |  |
-| `L2-P1-win` | Luar biasa! Kamu pantas jadi ranger cilik. | Puck |  |
-| `L2-P2-1` | Ada sungai kecil di belakang Bapak. Batu-batunya licin! | Puck |  |
-| `L2-P2-2` | Setiap batu punya soal hitungan. Jawab benar supaya bisa melompat ke batu berikutnya. | Puck |  |
-| `L2-P2-win` | Hap! Kamu berhasil menyeberang tanpa basah. Keren! | Puck |  |
+| `L2-P1-1` | Halo, penjelajah cilik! Aku penjaga hutan ini. | Puck | ✅ |
+| `L2-P1-2` | Di hutan banyak hewan dan tumbuhan. Seberapa banyak yang kamu tahu? | Puck | ✅ |
+| `L2-P1-win` | Luar biasa! Kamu pantas jadi ranger cilik. | Puck | ✅ |
+| `L2-P2-1` | Ada sungai kecil di belakang Bapak. Batu-batunya licin! | Puck | ✅ |
+| `L2-P2-2` | Setiap batu punya soal hitungan. Jawab benar supaya bisa melompat ke batu berikutnya. | Puck | ✅ |
+| `L2-P2-win` | Hap! Kamu berhasil menyeberang tanpa basah. Keren! | Puck | ✅ |
 | `L2-P3-1` | Ada orang yang membuang sampah di labirin hutan. Sedih sekali. | Aoede |  |
 | `L2-P3-2` | Masuk ke labirin, pungut semua sampahnya, lalu cari jalan keluar! | Aoede |  |
 | `L2-P3-win` | Hutan jadi bersih lagi. Terima kasih, pahlawan lingkungan! | Aoede |  |
 | `L2-P4-1` | Aku sedang meneliti makanan satwa hutan. | Aoede |  |
 | `L2-P4-2` | Bantu aku memasangkan setiap hewan dengan makanan kesukaannya. | Aoede |  |
 | `L2-P4-win` | Tepat sekali! Catatan penelitianku jadi lengkap. | Aoede |  |
-| `L2-P5-1` | Hutan adalah rumah bagi banyak makhluk hidup. | Puck |  |
-| `L2-P5-2` | Jawab kuis tentang cara menjaga lingkungan, ya! | Puck |  |
-| `L2-P5-win` | Hebat! Kamu sahabat bumi sejati. | Puck |  |
-| `L3-P1-1` | Bapak menemukan pesan rahasia di dalam botol! | Puck |  |
-| `L3-P1-2` | Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya. | Puck |  |
+| `L2-P5-1` | Hutan adalah rumah bagi banyak makhluk hidup. | Puck | ✅ |
+| `L2-P5-2` | Jawab kuis tentang cara menjaga lingkungan, ya! | Puck | ✅ |
+| `L2-P5-win` | Hebat! Kamu sahabat bumi sejati. | Puck | ✅ |
+| `L3-P1-1` | Bapak menemukan pesan rahasia di dalam botol! | Puck | ✅ |
+| `L3-P1-2` | Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya. | Puck | ✅ |
 | `L3-P1-win` | Pesannya terbaca! Kamu detektif yang hebat. | Puck |  |
 | `L3-P2-1` | Selamat datang di Pondok Sejarah Pantai! | Aoede |  |
 | `L3-P2-2` | Cocokkan kartu nama pahlawan dengan jasanya. Ingat-ingat letak kartunya! | Aoede |  |
