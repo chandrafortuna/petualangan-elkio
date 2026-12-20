@@ -9,7 +9,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PRIO = arg('prio') ? arg('prio').split(',').map(Number) : [1, 2, 3];
 const LIMIT = +arg('limit', 1e9), ONLY = arg('only')?.split(','), VOICE = arg('voice', 'Leda'), CONC = +arg('conc', 2);
-const MODELS = arg('model') ? [arg('model')] : ['gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts'];
+const MODELS = arg('model') ? [arg('model')] : ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts'];
 const KEY = process.env.GEMINI_API_KEY || 'dummy-key-diganti-proxy';
 
 const STYLE = {
