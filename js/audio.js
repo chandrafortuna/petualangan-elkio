@@ -1,10 +1,14 @@
-// Musik latar & efek suara sintetis (Web Audio) + narasi suara (speechSynthesis)
+// Musik latar & efek suara sintetis (Web Audio) + narasi suara (file suara bila ada, selain itu speechSynthesis)
+import { VO } from './vo.js?v=202612201447';
 let ctx = null, master = null, musicGain = null, sfxGain = null;
 let musicOn = true, voiceOn = true;
 let seqTimer = null, song = null, step = 0, nextTime = 0;
 
 // iPhone: tanpa ini, tombol senyap (silent) ikut mematikan suara Web Audio
-let unlockEl = null;
+let unlockEl = null, voEl = null;
+const voKey = s => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const noEmo = s => String(s).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, ' ');
+const voFile = s => VO[voKey(noEmo(s))];
 function silentWav() {
   const n = 2205, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
   const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
@@ -17,6 +21,8 @@ function unlockMedia() {
   try {
     if (!unlockEl) { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute('playsinline', ''); unlockEl.volume = 0.01; }
     if (unlockEl.paused) unlockEl.play().catch(() => { });
+    // pemutar file suara: dibuka sekali lewat sentuhan supaya HP mengizinkan memutar otomatis sesudahnya
+    if (!voEl) { voEl = new Audio(); voEl.setAttribute('playsinline', ''); voEl.preload = 'auto'; voEl.src = silentWav(); voEl.play().then(() => voEl.pause()).catch(() => { }); }
   } catch (e) { }
 }
 // hidupkan lagi suara setelah pindah aplikasi / layar terkunci
@@ -157,12 +163,25 @@ export function speak(parts, rate = 1) {
     const queue = [];
     for (const p of Array.isArray(parts) ? parts : [parts]) {
       if (typeof p === 'number') { queue.push(p); continue; }
-      const ss = sentences(clean(p)); ss.forEach((x, i) => { if (i) queue.push(260); queue.push(x); });
+      // utuh punya file suara? putar itu. Kalau tidak, cek per kalimat; sisanya dibacakan suara HP.
+      const f = voFile(p); if (f) { queue.push({ f, t: clean(p) }); continue; }
+      const ss = sentences(noEmo(p)); ss.forEach((x, i) => { if (i) queue.push(260); const g = voFile(x); queue.push(g ? { f: g, t: clean(x) } : clean(x)); });
     }
     const next = () => {
       if (id !== speakId || !queue.length) return;
       const item = queue.shift();
       if (typeof item === 'number') { setTimeout(next, item); return; }
+      if (typeof item === 'object') {
+        let done = false; const go = () => { if (done) return; done = true; clearTimeout(guard); next(); };
+        const fallback = () => { if (done) return; done = true; clearTimeout(guard); queue.unshift(item.t); next(); };
+        const guard = setTimeout(go, 20000);
+        if (!voEl) { voEl = new Audio(); voEl.setAttribute('playsinline', ''); }
+        voEl.onended = go; voEl.onerror = fallback;
+        voEl.src = 'audio/vo/' + item.f + '.mp3'; voEl.currentTime = 0;
+        voEl.play().catch(fallback);
+        return;
+      }
+      if (!item) { next(); return; }
       const u = new SpeechSynthesisUtterance(item);
       u.lang = idVoice ? idVoice.lang : 'id-ID'; if (idVoice) u.voice = idVoice;
       u.rate = rate; u.pitch = 1; u.volume = 1;
@@ -174,6 +193,6 @@ export function speak(parts, rate = 1) {
     next();
   } catch (e) { }
 }
-export function stopSpeak() { speakId++; try { speechSynthesis.cancel(); } catch (e) { } }
+export function stopSpeak() { speakId++; try { speechSynthesis.cancel(); } catch (e) { } try { if (voEl && !voEl.paused) voEl.pause(); } catch (e) { } }
 export function setVoice(on) { voiceOn = on; if (!on) stopSpeak(); }
 export function isVoice() { return voiceOn; }

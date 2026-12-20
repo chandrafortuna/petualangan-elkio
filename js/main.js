@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612190212';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612190212';
-import { buildWorld } from './world.js?v=202612190212';
-import { LEVELS, TAMAN } from './levels.js?v=202612190212';
+import { buildCharacter, HEROES } from './character.js?v=202612201447';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612201447';
+import { buildWorld } from './world.js?v=202612201447';
+import { LEVELS, TAMAN } from './levels.js?v=202612201447';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612190212';
-import { nama } from './huruf.js?v=202612190212';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612190212';
+import { runMission, Ctx } from './missions.js?v=202612201447';
+import { nama } from './huruf.js?v=202612201447';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612201447';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

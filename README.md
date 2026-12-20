@@ -22,6 +22,7 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `js/questions.js`: bank soal per mapel dan tingkat, lengkap dengan penjelasan "kenapa" (`why`). **Tambah atau ubah soal di sini.**
 - `js/missions.js`: 19 mini game (kuis, jodohkan, urutkan, belanja di pasar, baca jam, tangkap jawaban, tarik tambang, dll)
 - `js/huruf.js`: Taman Huruf, mini game belajar membaca untuk anak TK (pasangan huruf, suku kata, gabung suku kata, baca kata, susun kalimat) dan Berburu Huruf
+- `js/vo.js` dan `audio/vo/`: file suara narasi. Panduan dan daftar ID ada di `naskah-suara.md`; impor file dengan `node tools/vo.mjs import <folder>`
 - `js/bank.js`: bank soal untuk level 5-10 dan pos tambahan
 - `js/audio.js`: musik dan efek suara sintetis, narasi suara (speechSynthesis)
 - `js/wardrobe.js`: barang Lemari Gaya (baju, topi, tas), harga, dan hitungan saldo koin. **Ubah harga atau tambah barang di sini.**
