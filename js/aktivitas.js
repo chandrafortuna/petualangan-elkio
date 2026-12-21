@@ -171,3 +171,65 @@ export function playBasket(api) {
   ov.querySelector('.act-close').onclick = close;
   return finished;
 }
+
+// ---------------- KOPDES (Koperasi Desa): belanja pakai koin ----------------
+const BARANG = [
+  { id: 'beras', ico: '🍚', name: 'Beras', price: 3, info: 'Beras dimasak menjadi nasi.' },
+  { id: 'telur', ico: '🥚', name: 'Telur', price: 2, info: 'Telur membuat badan kuat.' },
+  { id: 'minyak', ico: '🛢️', name: 'Minyak Goreng', price: 2, info: 'Minyak goreng untuk menggoreng tempe dan tahu.' },
+  { id: 'gula', ico: '🍬', name: 'Gula', price: 2, info: 'Gula membuat teh menjadi manis.' },
+  { id: 'garam', ico: '🧂', name: 'Garam', price: 1, info: 'Garam membuat masakan terasa asin dan gurih.' },
+  { id: 'susu', ico: '🥛', name: 'Susu', price: 2, info: 'Susu baik untuk tulang dan gigi.' },
+  { id: 'gas', ico: '🔥', name: 'Tabung Gas', price: 4, info: 'Gas dipakai untuk menyalakan kompor.' },
+  { id: 'sabun', ico: '🧼', name: 'Sabun', price: 1, info: 'Cuci tangan pakai sabun supaya bersih.' },
+  { id: 'buku', ico: '📒', name: 'Buku Tulis', price: 1, info: 'Buku tulis untuk belajar menulis.' },
+  { id: 'pensil', ico: '✏️', name: 'Pensil', price: 1, info: 'Pensil untuk menulis dan menggambar.' },
+  { id: 'pupuk', ico: '🌱', name: 'Pupuk', price: 3, info: 'Pupuk membuat padi di sawah tumbuh subur.' },
+];
+export function playKopdes(api) {
+  const { act, player, hero, buddy, cam, sfx, speak, confetti, save, persist, balance } = api;
+  player.yaw = act.face; hero.root.rotation.y = act.face; cam.yaw = act.face; cam.pitch = 0.3; cam.dist = 5.5;
+  save.belanja ||= {};
+  const ov = el('div', 'act-panel kopdes');
+  ov.innerHTML = `<div class="act-top"><b>🛒 Kopdes</b><span class="act-msg">Selamat datang di Koperasi Desa! Pilih barang, lalu bayar dengan koin.</span><span class="kd-saldo pill"><span class="ico coin"></span><b></b></span><button class="btn act-close">Selesai</button></div>
+    <div class="kd-items">${BARANG.map(b => `<button class="kd-item" data-id="${b.id}"><span class="kd-ico">${b.ico}</span><span class="kd-nm">${b.name}</span><span class="kd-pr"><span class="ico coin"></span>${b.price}</span></button>`).join('')}</div>
+    <div class="kd-cart"><div class="kd-list"></div><div class="kd-sum"></div><button class="btn green kd-pay">Bayar</button></div>
+    <div class="kd-bag"></div>`;
+  document.body.appendChild(ov); document.body.classList.add('acting');
+  const msg = ov.querySelector('.act-msg'), list = ov.querySelector('.kd-list'), sum = ov.querySelector('.kd-sum'), pay = ov.querySelector('.kd-pay'), bag = ov.querySelector('.kd-bag'), saldo = ov.querySelector('.kd-saldo b');
+  const cart = [];
+  const find = id => BARANG.find(b => b.id === id);
+  const render = () => {
+    const bal = balance(save), tot = cart.reduce((a, b) => a + b.price, 0);
+    saldo.textContent = bal;
+    list.innerHTML = cart.length ? cart.map((b, i) => `<button class="kd-c" data-i="${i}" title="Keluarkan">${b.ico}<small>${b.price}</small><i>×</i></button>`).join('') : '<span class="kd-empty">Keranjang masih kosong</span>';
+    sum.innerHTML = cart.length ? `${cart.map(b => b.price).join(' + ')} = <b>${tot}</b> koin` : '';
+    pay.disabled = !cart.length;
+    const own = Object.entries(save.belanja).filter(([, n]) => n > 0);
+    bag.innerHTML = own.length ? `<b>Tas belanjamu:</b> ${own.map(([id, n]) => `<span>${find(id)?.ico || ''}×${n}</span>`).join(' ')}` : '';
+  };
+  ov.querySelectorAll('.kd-item').forEach(btn => btn.onclick = () => {
+    const b = find(btn.dataset.id);
+    if (cart.length >= 8) { msg.textContent = 'Keranjang sudah penuh. Bayar dulu, ya.'; sfx('bad'); return; }
+    cart.push(b); sfx('click'); msg.textContent = `${b.ico} ${b.name}: ${b.info}`; render();
+  });
+  list.addEventListener('click', e => { const c = e.target.closest('.kd-c'); if (!c) return; cart.splice(+c.dataset.i, 1); sfx('click'); render(); });
+  pay.onclick = () => {
+    const tot = cart.reduce((a, b) => a + b.price, 0), bal = balance(save);
+    if (tot > bal) { sfx('bad'); msg.textContent = `Koinmu ${bal}, belanjaannya ${tot} koin. Koinnya kurang ${tot - bal}. Keluarkan barang atau kumpulkan koin lagi, ya!`; return; }
+    save.spent = (save.spent || 0) + tot;
+    for (const b of cart) save.belanja[b.id] = (save.belanja[b.id] || 0) + 1;
+    persist();
+    msg.textContent = `Terima kasih! Kamu membayar ${tot} koin. Sisa koinmu ${bal - tot}.`;
+    cart.length = 0; render();
+    sfx('coin'); setTimeout(() => sfx('star'), 200); hero.cheer(1.5); buddy.cheer(1.5); confetti(30);
+    speak('Terima kasih sudah belanja di Kopdes!');
+  };
+  render();
+  let close;
+  const kd = e => { if (e.code === 'Escape') close(); };
+  addEventListener('keydown', kd);
+  const finished = new Promise(r => { close = () => { sfx('click'); removeEventListener('keydown', kd); ov.remove(); document.body.classList.remove('acting'); r(); }; });
+  ov.querySelector('.act-close').onclick = close;
+  return finished;
+}

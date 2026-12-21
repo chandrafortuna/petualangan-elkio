@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210418';
+import * as P from './props.js?v=202612210433';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);

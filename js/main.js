@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612210418';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210418';
-import { buildWorld } from './world.js?v=202612210418';
-import { LEVELS, TAMAN } from './levels.js?v=202612210418';
+import { buildCharacter, HEROES } from './character.js?v=202612210433';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210433';
+import { buildWorld } from './world.js?v=202612210433';
+import { LEVELS, TAMAN } from './levels.js?v=202612210433';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612210418';
-import { nama } from './huruf.js?v=202612210418';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210418';
-import { playPianika, playBasket } from './aktivitas.js?v=202612210418';
+import { runMission, Ctx } from './missions.js?v=202612210433';
+import { nama } from './huruf.js?v=202612210433';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210433';
+import { playPianika, playBasket, playKopdes } from './aktivitas.js?v=202612210433';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -210,8 +210,8 @@ function doAction() {
 async function startAct(act) {
   mode = 'busy'; keys.clear(); player.speed = 0; $('btn-talk').classList.remove('show'); arrow.visible = false;
   clearTimeout(hintTimer); $('hint').classList.remove('show'); stopSpeak();
-  const api = { THREE, act, player, hero, buddy, cam, camera, diff: save.diff, sfx, speak, noteOn, confetti, setCine: f => { cine = f; } };
-  if (act.type === 'pianika') await playPianika(api); else if (act.type === 'basket') await playBasket(api);
+  const api = { THREE, act, player, hero, buddy, cam, camera, diff: save.diff, sfx, speak, noteOn, confetti, setCine: f => { cine = f; }, save, persist, balance };
+  if (act.type === 'pianika') await playPianika(api); else if (act.type === 'basket') await playBasket(api); else if (act.type === 'kopdes') await playKopdes(api);
   cine = null; stopSpeak(); cam.dist = Math.max(cam.dist, 6);
   if (mode === 'busy') mode = 'play';
 }

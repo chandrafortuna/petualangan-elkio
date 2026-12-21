@@ -1,9 +1,9 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612210418';
-import * as P from './props.js?v=202612210418';
-import { buildTheme } from './world2.js?v=202612210418';
-import { makePet, makeBike, makeVehicle, MODELS, propGroup } from './fauna.js?v=202612210418';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612210433';
+import * as P from './props.js?v=202612210433';
+import { buildTheme } from './world2.js?v=202612210433';
+import { makePet, makeBike, makeVehicle, MODELS, propGroup } from './fauna.js?v=202612210433';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -356,6 +356,7 @@ export function buildWorld(level, opts = {}) {
       for (let i = 0; i < 4; i++) { kd.add(mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.42, 10), gas, 1.4 + (i % 2) * 0.4, 0.21, 3.35 + Math.floor(i / 2) * 0.4)); kd.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 6), mat('#c62828'), 1.4 + (i % 2) * 0.4, 0.48, 3.35 + Math.floor(i / 2) * 0.4)); }
       for (let i = 0; i < 2; i++) { kd.add(mesh(new THREE.BoxGeometry(0.6, 0.35, 0.45), crate, 2.6, 0.18 + i * 0.36, 3.5)); for (let e = 0; e < 6; e++) kd.add(mesh(new THREE.SphereGeometry(0.06, 6, 5), egg, 2.42 + (e % 3) * 0.18, 0.38 + i * 0.36, 3.4 + Math.floor(e / 3) * 0.18)); }
       rect(-15.6, -13.9, 13, 19); keep.push([-12, 16, 3.5]);
+      acts.push({ type: 'kopdes', x: -12.6, z: 16, r: 2.3, label: '🛒 Belanja di Kopdes', face: -Math.PI / 2 });
       const st = textPlane('SEMBAKO\nMURAH', { w: 1.1, h: 0.8, bg: '#ffd23f', fg: '#c62828', border: '#c62828', font: 'bold 52px "Baloo 2", sans-serif' }); st.position.set(-13.3, 0.75, 20.6); st.rotation.y = Math.PI / 2; root.add(st); circle(-13.3, 20.6, 0.4);
       addFlagPole(-13.4, 11.4, 5.5);
       const kp = buildCharacter(NPCS.pedagang2); kp.root.position.set(-14.6, 0, 16); kp.root.rotation.y = Math.PI / 2; root.add(kp.root); circle(-14.6, 16, 0.45); updaters.push(dt => kp.update(dt, 0));
