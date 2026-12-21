@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210331';
+import * as P from './props.js?v=202612210359';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -136,7 +136,8 @@ const BUILD = {
     // trotoar
     for (const z of [10.9, 20.1]) { const c = mesh(box(240, 0.16, 0.5), mat('#d9d4c8'), 0, 0.08, z, false); root.add(c); }
     // zebra cross
-    for (let i = 0; i < 8; i++) { const s = mesh(box(4.4, 0.02, 0.5), mat('#f5f5f5'), 0, 0.035, 12.2 + i * 0.95, false); root.add(s); }
+    { const zm = new THREE.MeshStandardMaterial({ color: '#f5f5f5', roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+      for (let i = 0; i < 8; i++) { const s = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.5), zm); s.rotation.x = -Math.PI / 2; s.position.set(0, 0.05, 12.2 + i * 0.95); s.receiveShadow = true; root.add(s); } }
     // lampu lalu lintas (berganti warna)
     put(trafficLight(), -3.4, 10.4, 0, 1, 0.25); put(trafficLight(), 3.4, 20.6, Math.PI, 1, 0.25);
     put(roadSign('stop', SIGNS.stop), -5.2, 10.5, 0, 1, 0.2); put(roadSign('school', SIGNS.school), 22, 10.4, 0, 1, 0.2);
@@ -197,7 +198,7 @@ const BUILD = {
       circle(fx, fz, 3.9);
       for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; H.bench(fx + Math.cos(a) * 6.2, fz + Math.sin(a) * 6.2, -a - Math.PI / 2); }
       K.addFlowers(fx, fz, 8, 50);
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.5; K.addRoundTree(fx + Math.cos(a) * 9.5, fz + Math.sin(a) * 9.5, 1); }
+      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.5, x = fx + Math.cos(a) * 9.5, z = fz + Math.sin(a) * 9.5; if (x > -29.5) K.addRoundTree(x, z, 1); } // jangan ke jalan samping (x -39.5..-32.5)
       K.addPet('merpati', fx + 5, fz + 3, 0.4, { wander: 1.2 });
     }
     // lampu jalan & pohon di pot sepanjang trotoar
@@ -208,9 +209,7 @@ const BUILD = {
     for (const [x, z] of [[-8, 9], [9, 9], [-20, -10], [20, -14], [8, -32]]) put(bin, x, z, 0, 1, 0.6);
     for (const [x, z, r] of [[-30, -8, 1.5], [10, -20, 0], [-8, -20, 0], [30, 14.5, 0]]) if (isFree(x, z, 1)) H.bench(x, z, r);
     // motor parkir di depan ruko
-    const mR = P.motor('#c62828'), mB = P.motor('#1f4e8c');
-    for (let i = 0; i < 5; i++) put(i % 2 ? mR : mB, -28 + i * 1.3, 24.5, Math.PI, 1, 0);
-    rect(-28.6, -22.2, 23.8, 25.4);
+    for (let i = 0; i < 5; i++) K.addVehicle('motor', -28 + i * 1.3, 24.5, Math.PI, { color: i % 2 ? '#c62828' : '#1f4e8c' });
     scatter(treePot(), 6, 20, 40, 0.8, 0.9, 1.1);
     for (let i = 0; i < 40; i++) { const a = rand() * 6.28, d = 44 + rand() * 14, x = Math.cos(a) * d, z = Math.sin(a) * d; if (isFree(x, z, 2)) K.addRoundTree(x, z, 1 + rand() * 0.4); }
     K.addPet('kucing', -26, 4.5, 2.4, { color: '#f29a3a' }); K.addPet('kucing', 18, 24, 0.5, { color: '#3a3a3a' });
@@ -269,7 +268,7 @@ const BUILD = {
     for (const x of [-6, -3, 3, 6]) { root.add(mesh(box(0.4, 1.0, 1.2), mat('#9aa1a8', { metalness: 0.5 }), x, 0.5, -4.4)); circle(x, -4.4, 0.45); }
     // parkir kendaraan
     for (let i = 0; i < 4; i++) { const g = P_group(carProp(['#e63b2e', '#f2f2f2', '#2e86c1', '#3a3a3a'][i])); g.position.set(30, 0, 14 + i * 4.2); g.rotation.y = -Math.PI / 2; root.add(g); rect(28, 32, 12.2 + i * 4.2, 15.8 + i * 4.2); }
-    put(P.motor('#1f4e8c'), 25, 26, 0.2, 1, 0.6); put(P.motor('#2fa36a'), 26.5, 26, 0.2, 1, 0.6);
+    K.addVehicle('motor', 25, 26, 0.2, { color: '#1f4e8c' }); K.addVehicle('motor', 26.5, 26, 0.2, { color: '#2fa36a' });
     put(roadSign('parkir', SIGNS.parkir), 26, 11, -Math.PI / 2, 1, 0.2);
     put(P.warung(P.signMat('KOPI & ROTI', '#6b4226')), 36, 1, -Math.PI / 2, 1, 2);
     for (const [x, z] of [[-12, 4], [12, 4], [-30, 22], [30, 30]]) put(treePot(), x, z, 0, 1, 0.75);
@@ -394,17 +393,32 @@ const BUILD = {
       g.add(mesh(box(43, 3.4, 0.4), mat('#f6efe0'), 0, 1.7, -4.6));
       const s = K.textPlane('PASAR RAKYAT', { w: 10, h: 1.6, bg: '#2fa36a', border: '#ffffff', font: 'bold 64px "Baloo 2", sans-serif' }); s.position.set(0, 6.4, 4.75); g.add(s);
       rect(-22, 22, -47, -37); }
-    // lapak-lapak
-    const goodsSets = [['#e63b2e', '#3cb44b', '#f2b632'], ['#ff8a3d', '#f2d27a', '#9acd32'], ['#c77dff', '#e63b2e', '#ffffff'], ['#8a5a32', '#f2d27a', '#e6e6e6'], ['#3cb44b', '#2e8b57', '#9acd32']];
-    const roofs = ['#2e86c1', '#e63b2e', '#f2b632', '#2fa36a', '#ff8a3d', '#7b3fa0'];
-    const lapaks = roofs.map((r, i) => lapakProp(r, goodsSets[i % goodsSets.length]));
-    let n = 0;
-    for (let z = -30; z <= 18; z += 8) for (let x = -40; x <= 40; x += 6.5) {
-      const jx = x + (rand() - 0.5) * 0.6, jz = z + (rand() - 0.5) * 0.6;
-      if (Math.abs(jx) < 5 && jz > -2) continue;
-      if (!isFree(jx, jz, 2.4)) continue;
-      put(lapaks[n++ % lapaks.length], jx, jz, (Math.floor(z / 8) % 2 ? 0 : Math.PI), 1, 0); rect(jx - 1.6, jx + 1.6, jz - 1.2, jz + 1.2);
-    }
+    // lapak berderet menyambung per los seperti pasar sungguhan, dipisah lorong:
+    // los basah (ikan, daging) dekat gedung pasar, bumbu & sembako, sayur & buah di tengah, kue, lalu kain, gerabah, bunga, mainan di depan
+    const ROWS = [
+      [-32, ['ikan', 'ikan', 'ikan', 'daging', 'daging', 'tempe', 'tempe'], ['daging', 'daging', 'ikan', 'ikan', 'ikan', 'telur', 'telur']],
+      [-21, ['bumbu', 'bumbu', 'sembako', 'sembako', 'telur', 'bumbu'], ['sembako', 'sembako', 'bumbu', 'bumbu', 'tempe', 'sembako']],
+      [-7, ['sayur', 'sayur', 'sayur', 'buah', 'buah', 'sayur'], ['buah', 'buah', 'buah', 'sayur', 'sayur', 'buah']],
+      [1, ['buah', 'buah', 'sayur', 'kue', 'kue', 'telur'], ['sayur', 'sayur', 'buah', 'kue', 'kue', 'tempe']],
+      [13, ['kue', 'kue', 'sembako', 'kain', 'kain', 'kain'], ['gerabah', 'gerabah', 'gerabah', 'kain', 'kain', 'bunga']],
+      [20, ['bunga', 'bunga', 'mainan', 'mainan', 'gerabah'], ['mainan', 'mainan', 'bunga', 'bunga', 'kain']],
+    ];
+    const SELLERS = ['pedagang1', 'pedagang2', 'pedagang3', 'pedagang4', 'pedagang5', 'pedagang6'];
+    const stallCache = {}; let sn = 0;
+    ROWS.forEach(([z, left, right], ri) => {
+      const ry = ri % 2 ? Math.PI : 0; // baris berselang menghadap lorong yang sama
+      for (const [side, list] of [[-1, left], [1, right]]) {
+        let x = side * 6.4, k = 0;
+        while (k < list.length && Math.abs(x) < 43) {
+          if (isFree(x, z, 1.9)) {
+            const type = list[k++];
+            put(stallCache[type] ||= stallProp(type), x, z, ry, 1, 0); rect(x - 1.65, x + 1.65, z - 1.25, z + 1.25);
+            if (sn++ % 3 === 0) { const c = Math.cos(ry); K.addPerson(SELLERS[(sn / 3 | 0) % SELLERS.length], x + ((sn / 3 | 0) % 2 ? 0.6 : -0.6), z - 0.65 * c, ry); }
+          }
+          x += side * 3.35;
+        }
+      }
+    });
     // timbangan, karung, keranjang
     put(timbanganProp(), -12.5, -15.5, 0.3, 1, 0.5);
     const karung = cached('karung', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#e8dcc0', roughness: 1 }); add(cyl(0.35, 0.42, 0.8, 10), m, [0, 0.4, 0]); add(sph(0.36, 10, 6), m, [0, 0.8, 0], [0, 0, 0], [1, 0.4, 1]); }));
@@ -412,14 +426,12 @@ const BUILD = {
     const keranjang = cached('keranjang', () => P.makeProp(add => { const m = new THREE.MeshStandardMaterial({ color: '#b8864a', roughness: 1 }); add(cyl(0.45, 0.32, 0.45, 12, 1, true), m, [0, 0.22, 0]); add(cyl(0.4, 0.4, 0.05, 12), new THREE.MeshStandardMaterial({ color: '#ff8a3d' }), [0, 0.38, 0]); }));
     for (let i = 0; i < 10; i++) { const x = -40 + rand() * 80, z = -32 + rand() * 60; if (isFree(x, z, 0.8)) put(keranjang, x, z, 0, 0.9 + rand() * 0.3, 0.5); }
     // becak & gerobak
-    const becak = becakProp();
-    put(becak, 8, 26, -0.6, 1, 1); put(becak, -9, 26.5, 0.5, 1, 1); put(becak, 31, 24, -1.2, 1, 1);
-    put(P.gerobak(P.signMat('ES DAWET', '#2fa36a'), '#f2b632'), -26, 25, 0.2, 1, 1);
+    for (const [x, z, r] of [[8, 26, -0.6], [-9, 26.5, 0.5], [31, 24, -1.2]]) K.addVehicle('becak', x - Math.sin(r) * 0.9, z - Math.cos(r) * 0.9, r);
+    K.addGerobak(-26, 25, 0.2, { signText: 'ES DAWET', signBg: '#2fa36a', color: '#f2b632' });
     put(P.gerobak(P.signMat('JERUK MANIS', '#ff8a3d'), '#e63b2e'), 6, -24, 0.4, 1, 1);
-    put(P.gerobak(P.signMat('BAKSO', '#c62828'), '#2e86c1'), 26, 24.5, -0.2, 1, 1);
+    K.addGerobak(26, 24.5, -0.2, { signText: 'BAKSO', signBg: '#c62828', color: '#2e86c1' });
     // motor parkir
-    for (let i = 0; i < 6; i++) put(i % 2 ? P.motor('#c62828') : P.motor('#1f4e8c'), -40 + i * 1.3, 28, Math.PI, 1, 0);
-    rect(-40.6, -32.8, 27.2, 28.9);
+    for (let i = 0; i < 6; i++) K.addVehicle('motor', -40 + i * 1.3, 28, Math.PI, { color: i % 2 ? '#c62828' : '#1f4e8c' });
     put(roadSign('parkir', SIGNS.parkir), -30, 30, Math.PI, 1, 0.2);
     // kandang ayam
     { const g = new THREE.Group(); g.position.set(30, 0, -20); root.add(g); g.add(mesh(box(2.4, 1.2, 1.4), mat('#c9a46a', { wireframe: false, transparent: true, opacity: 0.35 }), 0, 0.8, 0)); g.add(mesh(box(2.5, 0.1, 1.5), mat('#8a5a32'), 0, 1.45, 0)); g.add(mesh(box(2.5, 0.2, 1.5), mat('#8a5a32'), 0, 0.2, 0)); circle(30, -20, 1.4);
@@ -830,14 +842,128 @@ const BUILD = {
 
 function P_group(prop) { const g = new THREE.Group(); for (const { material, geo } of prop) { const m = new THREE.Mesh(geo, material); m.castShadow = true; g.add(m); } return g; }
 function scatter2(K, prop, n, r0, r1, col) { for (let i = 0, k = 0; i < n && k < n * 8; k++) { const a = K.rand() * 6.28, d = r0 + K.rand() * (r1 - r0), x = Math.cos(a) * d, z = Math.sin(a) * d; if (!K.isFree(x, z, Math.max(col, 0.6))) continue; K.put(prop, x, z, K.rand() * 6.28, 0.9 + K.rand() * 0.3, col); i++; } }
-function lapakProp(roofC, goods) {
+// lapak pasar per jenis dagangan; depan lapak menghadap +z, meja di z 0..0.8, pedagang di belakang (z -0.6)
+const LAPAK = {
+  sayur: { label: 'SAYUR SEGAR', roof: '#2fa36a', sign: '#2f8f4e' },
+  buah: { label: 'BUAH', roof: '#ff8a3d', sign: '#e0662a' },
+  ikan: { label: 'IKAN SEGAR', roof: '#2e86c1', sign: '#1f5fa8' },
+  daging: { label: 'DAGING & AYAM', roof: '#c62828', sign: '#a52020' },
+  bumbu: { label: 'BUMBU DAPUR', roof: '#b5652f', sign: '#8a4b2a' },
+  sembako: { label: 'SEMBAKO', roof: '#f2b632', sign: '#c98a12' },
+  telur: { label: 'TELUR', roof: '#e9d9a8', sign: '#b8964a' },
+  kue: { label: 'KUE BASAH', roof: '#e86aa6', sign: '#c94b88' },
+  kain: { label: 'KAIN & BAJU', roof: '#7b3fa0', sign: '#5b2f80' },
+  gerabah: { label: 'GERABAH', roof: '#a0522d', sign: '#7a3e22' },
+  bunga: { label: 'BUNGA', roof: '#ff6fa8', sign: '#d94c86' },
+  mainan: { label: 'MAINAN', roof: '#3fb0ee', sign: '#2b86c4' },
+  tempe: { label: 'TAHU TEMPE', roof: '#9acd32', sign: '#6f9e1f' },
+};
+function stallProp(type) {
+  const T = LAPAK[type];
   return P.makeProp(add => {
-    const wood = new THREE.MeshStandardMaterial({ color: '#9a6a3e', roughness: 0.9 }), roof = new THREE.MeshStandardMaterial({ color: roofC, roughness: 0.7, side: THREE.DoubleSide }), table = new THREE.MeshStandardMaterial({ color: '#c79a5a' });
+    const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, ...o });
+    const wood = M('#9a6a3e'), roof = M(T.roof, { side: THREE.DoubleSide }), table = M('#c79a5a');
     for (const [x, z] of [[-1.4, -1], [1.4, -1], [-1.4, 1], [1.4, 1]]) add(cyl(0.05, 0.05, 2.4, 6), wood, [x, 1.2, z]);
     add(box(3.2, 0.06, 2.6), roof, [0, 2.45, 0], [0.15, 0, 0]);
-    add(box(3.0, 0.1, 1.4), table, [0, 0.8, 0.4]);
-    add(box(2.9, 0.75, 0.05), wood, [0, 0.4, 1.1]);
-    goods.forEach((c, i) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }); for (let k = 0; k < 5; k++) add(new THREE.SphereGeometry(0.13, 8, 6), m, [-1 + i * 1 + (k % 3 - 1) * 0.2, 0.95 + (k > 2 ? 0.18 : 0), 0.4 + (k % 2) * 0.22 - 0.1]); });
+    add(box(3.0, 0.1, 1.2), table, [0, 0.8, 0.45]);
+    add(box(2.9, 0.75, 0.05), wood, [0, 0.4, 1.05]);
+    const sm = P.signMat(T.label, T.sign); sm.side = THREE.FrontSide; // papan nama di depan & belakang, supaya terbaca dari dua lorong
+    add(new THREE.PlaneGeometry(2.4, 0.45), sm, [0, 2.05, 1.16], [0.15, 0, 0]);
+    add(new THREE.PlaneGeometry(2.4, 0.45), sm, [0, 2.05, 1.13], [0.15, Math.PI, 0]);
+    const Y = 0.85; // permukaan meja
+    const g = goods => goods(add, M, Y);
+    ({
+      sayur: (add, M, Y) => {
+        for (let i = 0; i < 4; i++) add(sph(0.2, 8, 6), M('#4caf50'), [-1.1 + i * 0.25, Y + 0.12, 0.3], [0, 0, 0], [1, 0.8, 1]); // kubis/sawi
+        const wortel = M('#ff7f1f'); for (let i = 0; i < 6; i++) add(new THREE.ConeGeometry(0.05, 0.32, 6), wortel, [-0.05 + (i % 3) * 0.12, Y + 0.05, 0.25 + Math.floor(i / 3) * 0.12], [Math.PI / 2, 0, 0]);
+        const cabai = M('#e02020'); for (let i = 0; i < 10; i++) add(cyl(0.02, 0.012, 0.14, 5), cabai, [0.5 + (i % 5) * 0.07, Y + 0.03, 0.3 + Math.floor(i / 5) * 0.1], [Math.PI / 2, 0, 0.3]);
+        const terong = M('#6a2c8c'); for (let i = 0; i < 4; i++) add(sph(0.07, 8, 6), terong, [0.95 + (i % 2) * 0.16, Y + 0.07, 0.3 + Math.floor(i / 2) * 0.18], [0, 0, 0], [1, 1, 2.2]);
+        const tomat = M('#d93025'); for (let i = 0; i < 6; i++) add(sph(0.07, 8, 6), tomat, [-0.9 + (i % 3) * 0.15, Y + 0.07, 0.75 + Math.floor(i / 3) * 0.14]);
+        const kacang = M('#7cb342'); for (let i = 0; i < 8; i++) add(cyl(0.015, 0.015, 0.4, 4), kacang, [0.1 + i * 0.05, Y + 0.02, 0.75], [Math.PI / 2, 0, 0]);
+        add(box(0.5, 0.05, 0.4), M('#b8864a'), [0.9, Y + 0.02, 0.8]); for (let i = 0; i < 3; i++) add(cyl(0.06, 0.06, 0.35, 6), M('#8bc34a'), [0.78 + i * 0.12, Y + 0.08, 0.8], [Math.PI / 2, 0, 0]); // daun bawang
+      },
+      buah: (add, M, Y) => {
+        add(sph(0.26, 12, 8), M('#2e7d32'), [-1.0, Y + 0.2, 0.4], [0, 0.3, 0], [1.25, 0.9, 0.9]); // semangka
+        add(sph(0.22, 12, 8), M('#33691e'), [-0.95, Y + 0.17, 0.85], [0, 0.8, 0], [1.25, 0.9, 0.9]);
+        const pisang = M('#ffd54f'); for (let k = 0; k < 2; k++) for (let i = 0; i < 5; i++) add(new THREE.TorusGeometry(0.16, 0.035, 5, 10, 1.6), pisang, [-0.45 + i * 0.05, Y + 0.08 + k * 0.05, 0.3 + k * 0.4], [Math.PI / 2, 0, 0.6]);
+        const jeruk = M('#ff9800'); for (let i = 0; i < 7; i++) add(sph(0.075, 8, 6), jeruk, [0.15 + (i % 4) * 0.15, Y + 0.07 + (i > 3 ? 0.1 : 0), 0.3 + (i > 3 ? 0.07 : 0)]);
+        add(cyl(0.09, 0.1, 0.26, 8), M('#c8922a'), [0.95, Y + 0.13, 0.35]); add(new THREE.ConeGeometry(0.1, 0.22, 6), M('#4caf50'), [0.95, Y + 0.37, 0.35]); // nanas
+        add(cyl(0.09, 0.1, 0.26, 8), M('#c8922a'), [1.15, Y + 0.13, 0.5]); add(new THREE.ConeGeometry(0.1, 0.22, 6), M('#4caf50'), [1.15, Y + 0.37, 0.5]);
+        const anggur = M('#7b1fa2'); for (let i = 0; i < 9; i++) add(sph(0.04, 6, 5), anggur, [0.3 + (i % 3) * 0.06, Y + 0.05 + Math.floor(i / 3) * 0.05, 0.8 - Math.floor(i / 3) * 0.02]);
+        const rambutan = M('#e53935'); for (let i = 0; i < 8; i++) add(new THREE.IcosahedronGeometry(0.05, 0), rambutan, [0.7 + (i % 4) * 0.1, Y + 0.05, 0.85 + Math.floor(i / 4) * 0.1]);
+      },
+      ikan: (add, M, Y) => {
+        add(box(2.6, 0.08, 1.0), M('#8ec9ee', { roughness: 0.2 }), [0, Y + 0.04, 0.45]); // es
+        const sisik = [M('#b0bec5', { metalness: 0.4, roughness: 0.35 }), M('#ef9a9a', { metalness: 0.3, roughness: 0.4 }), M('#90a4ae', { metalness: 0.4, roughness: 0.35 })];
+        for (let i = 0; i < 9; i++) { const x = -1.05 + (i % 5) * 0.5, z = 0.25 + Math.floor(i / 5) * 0.4, m = sisik[i % 3]; add(sph(0.1, 8, 6), m, [x, Y + 0.12, z], [0, 0.2, 0], [2.4, 0.7, 1]); add(new THREE.ConeGeometry(0.08, 0.14, 4), m, [x - 0.3, Y + 0.12, z], [0, 0, Math.PI / 2]); }
+        add(cyl(0.3, 0.25, 0.35, 12), M('#1f5fa8'), [1.85, 0.18, 0.6]); // ember
+        for (let i = 0; i < 3; i++) add(sph(0.08, 6, 5), M('#e57373'), [1.8 + (i - 1) * 0.12, 0.33, 0.6], [0, 0, 0], [1, 0.6, 1.6]); // udang
+      },
+      daging: (add, M, Y) => {
+        add(box(2.8, 0.05, 0.06), M('#9e9e9e', { metalness: 0.6 }), [0, 1.95, 0.9]); // gantungan
+        const dg = M('#c0504d'); for (let i = 0; i < 4; i++) { add(cyl(0.008, 0.008, 0.25, 4), M('#9e9e9e'), [-1 + i * 0.6, 1.82, 0.9]); add(sph(0.13, 8, 6), dg, [-1 + i * 0.6, 1.58, 0.9], [0, 0, 0], [0.9, 1.6, 0.6]); }
+        add(cyl(0.35, 0.35, 0.08, 14), M('#8d6e63'), [-0.8, Y + 0.04, 0.45]); // talenan
+        const ayam = M('#f6d7a7'); for (let i = 0; i < 4; i++) add(sph(0.13, 8, 6), ayam, [0.1 + (i % 2) * 0.35, Y + 0.1, 0.3 + Math.floor(i / 2) * 0.35], [0, 0, 0], [1.2, 0.8, 0.9]);
+        for (let i = 0; i < 5; i++) add(box(0.18, 0.06, 0.12), dg, [0.95 + (i % 2) * 0.22, Y + 0.04, 0.25 + Math.floor(i / 2) * 0.2]);
+      },
+      bumbu: (add, M, Y) => {
+        const cols = ['#e53935', '#fbc02d', '#795548', '#f5f5f5', '#ff7043', '#6d4c41', '#c0ca33'];
+        cols.forEach((c, i) => { const x = -1.1 + (i % 4) * 0.6, z = 0.3 + Math.floor(i / 4) * 0.5; add(cyl(0.2, 0.18, 0.18, 10), M('#e8dcc0'), [x, Y + 0.09, z]); add(new THREE.ConeGeometry(0.19, 0.14, 10), M(c), [x, Y + 0.25, z]); });
+        const bawang = M('#c2185b'); for (let i = 0; i < 6; i++) add(sph(0.05, 6, 5), bawang, [0.65 + (i % 3) * 0.1, Y + 0.05, 0.8 + Math.floor(i / 3) * 0.1]);
+        for (let i = 0; i < 3; i++) add(cyl(0.05, 0.05, 0.3, 6), M('#a1887f'), [1.1, Y + 0.04 + i * 0.05, 0.8], [0, 0, Math.PI / 2]); // kayu manis/serai
+      },
+      sembako: (add, M, Y) => {
+        const karung = M('#f0e6cc'); for (let i = 0; i < 3; i++) { add(cyl(0.22, 0.25, 0.55, 10), karung, [-1.7 + 0, 0.28, -0.4 + i * 0.5]); add(new THREE.PlaneGeometry(0.3, 0.18), P.signMat('BERAS', '#2e7d32'), [-1.7, 0.35, -0.15 + i * 0.5]); }
+        const minyak = M('#fbc02d', { roughness: 0.3, transparent: true, opacity: 0.9 }); for (let i = 0; i < 6; i++) add(cyl(0.06, 0.06, 0.3, 8), minyak, [-1.1 + i * 0.14, Y + 0.15, 0.3]);
+        const gula = M('#ffffff'); for (let i = 0; i < 6; i++) add(box(0.2, 0.12, 0.14), gula, [-0.1 + (i % 3) * 0.22, Y + 0.06 + Math.floor(i / 3) * 0.12, 0.3]);
+        const mie = [M('#e53935'), M('#fdd835')]; for (let i = 0; i < 8; i++) add(box(0.18, 0.05, 0.14), mie[i % 2], [0.7 + (i % 4) * 0.2, Y + 0.03 + Math.floor(i / 4) * 0.05, 0.75]);
+        for (let i = 0; i < 4; i++) add(box(0.14, 0.22, 0.1), M(['#1e88e5', '#43a047', '#fb8c00', '#8e24aa'][i]), [-0.9 + i * 0.2, Y + 0.11, 0.8]);
+      },
+      telur: (add, M, Y) => {
+        const tray = M('#bcaaa4'), egg = [M('#f3e5ab'), M('#d7a86e'), M('#ffffff')];
+        for (let t = 0; t < 6; t++) { const x = -1.0 + (t % 3) * 0.75, z = 0.3 + Math.floor(t / 3) * 0.45; add(box(0.55, 0.04, 0.4), tray, [x, Y + 0.02, z]); for (let i = 0; i < 12; i++) add(sph(0.035, 6, 5), egg[t % 3], [x - 0.2 + (i % 4) * 0.13, Y + 0.07, z - 0.12 + Math.floor(i / 4) * 0.12], [0, 0, 0], [1, 1.3, 1]); }
+        for (let k = 0; k < 4; k++) add(box(0.55, 0.04, 0.4), tray, [1.85, 0.1 + k * 0.08, 0.4]); // tumpukan rak telur
+      },
+      kue: (add, M, Y) => {
+        const cols = ['#e91e63', '#4caf50', '#ffeb3b', '#8d6e63', '#ffffff', '#ff9800'];
+        for (let t = 0; t < 4; t++) { const x = -0.95 + t * 0.62, c1 = M(cols[t]), c2 = M(cols[(t + 2) % 6]); add(cyl(0.26, 0.26, 0.03, 14), M('#cfd8dc', { metalness: 0.4 }), [x, Y + 0.015, 0.4]); for (let i = 0; i < 6; i++) add(i % 2 ? box(0.1, 0.07, 0.1) : cyl(0.05, 0.05, 0.07, 8), i % 3 ? c1 : c2, [x - 0.14 + (i % 3) * 0.14, Y + 0.06, 0.32 + Math.floor(i / 3) * 0.16]); }
+        for (let i = 0; i < 3; i++) add(cyl(0.1, 0.1, 0.22, 10), M('#e3f2fd', { transparent: true, opacity: 0.6 }), [-0.7 + i * 0.6, Y + 0.11, 0.85]);
+        add(box(0.4, 0.05, 0.3), M('#4caf50'), [1.1, Y + 0.025, 0.85]); // daun pisang
+      },
+      kain: (add, M, Y) => {
+        add(cyl(0.03, 0.03, 2.8, 6), M('#795548'), [0, 1.95, 0.9], [0, 0, Math.PI / 2]);
+        const cols = ['#c62828', '#1565c0', '#2e7d32', '#f9a825', '#6a1b9a', '#ef6c00'];
+        cols.forEach((c, i) => add(new THREE.PlaneGeometry(0.4, 0.9), M(c, { side: THREE.DoubleSide }), [-1.15 + i * 0.46, 1.48, 0.92]));
+        for (let i = 0; i < 6; i++) add(box(0.4, 0.06, 0.3), M(cols[(i + 3) % 6]), [-0.9 + (i % 3) * 0.45, Y + 0.03 + Math.floor(i / 3) * 0.06, 0.4]); // lipatan kain
+        for (let i = 0; i < 3; i++) add(box(0.3, 0.05, 0.25), M(cols[i]), [0.75 + i * 0.25, Y + 0.025, 0.75]);
+      },
+      gerabah: (add, M, Y) => {
+        const tanah = M('#b0603a'), tanah2 = M('#8d4a2a');
+        for (let i = 0; i < 4; i++) { add(sph(0.18, 10, 8), i % 2 ? tanah : tanah2, [-1.1 + i * 0.4, Y + 0.16, 0.35], [0, 0, 0], [1, 0.85, 1]); add(cyl(0.08, 0.1, 0.1, 8), i % 2 ? tanah : tanah2, [-1.1 + i * 0.4, Y + 0.32, 0.35]); }
+        for (let i = 0; i < 3; i++) add(cyl(0.18, 0.12, 0.08, 10), M('#5d4037'), [0.5 + i * 0.35, Y + 0.04, 0.35]); // cobek
+        for (let i = 0; i < 3; i++) add(cyl(0.22, 0.16, 0.2, 10, 1, true), M('#c8a165', { side: THREE.DoubleSide }), [-0.6 + i * 0.5, Y + 0.1, 0.85]); // bakul anyaman
+        for (const x of [-1.75, 1.75]) add(sph(0.3, 10, 8), tanah2, [x, 0.3, 0.6], [0, 0, 0], [1, 1.1, 1]); // gentong
+      },
+      bunga: (add, M, Y) => {
+        const cols = ['#e91e63', '#ffeb3b', '#ffffff', '#ff5722', '#9c27b0', '#f44336'];
+        for (let b = 0; b < 5; b++) { const x = -1.1 + b * 0.55; add(cyl(0.15, 0.12, 0.25, 10), M('#607d8b', { metalness: 0.4 }), [x, Y + 0.12, 0.45]); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; add(cyl(0.008, 0.008, 0.4, 4), M('#388e3c'), [x + Math.cos(a) * 0.06, Y + 0.4, 0.45 + Math.sin(a) * 0.06]); add(sph(0.06, 6, 5), M(cols[(b + i) % 6]), [x + Math.cos(a) * 0.07, Y + 0.62, 0.45 + Math.sin(a) * 0.07]); } }
+        for (let i = 0; i < 4; i++) add(sph(0.09, 6, 5), M('#2e7d32'), [-0.9 + i * 0.6, Y + 0.08, 0.9]); // pot kecil
+      },
+      mainan: (add, M, Y) => {
+        const cols = ['#e53935', '#1e88e5', '#fdd835', '#43a047', '#8e24aa'];
+        for (let i = 0; i < 5; i++) add(sph(0.11, 10, 8), M(cols[i]), [-1.1 + i * 0.26, Y + 0.11, 0.35]); // bola
+        for (let i = 0; i < 3; i++) { add(box(0.24, 0.1, 0.13), M(cols[i + 1]), [0.3 + i * 0.3, Y + 0.08, 0.35]); for (const dx of [-0.07, 0.07]) add(cyl(0.035, 0.035, 0.15, 8), M('#222'), [0.3 + i * 0.3 + dx, Y + 0.035, 0.35], [Math.PI / 2, 0, 0]); } // mobil-mobilan
+        for (let i = 0; i < 4; i++) add(new THREE.PlaneGeometry(0.38, 0.38), M(cols[i], { side: THREE.DoubleSide }), [-1.05 + i * 0.7, 1.65, 0.92], [0, 0, Math.PI / 4]); // layangan
+        for (let i = 0; i < 4; i++) add(cyl(0.06, 0.06, 0.18, 10), M(cols[(i + 2) % 5]), [-0.6 + i * 0.35, Y + 0.09, 0.85]); // gasing
+      },
+      tempe: (add, M, Y) => {
+        const tempe = M('#f5e6c8'), daun = M('#558b2f'), tahu = M('#fff8e1'), goreng = M('#d4a04a');
+        for (let i = 0; i < 6; i++) { add(box(0.3, 0.06, 0.2), daun, [-1.0 + (i % 3) * 0.36, Y + 0.03 + Math.floor(i / 3) * 0.06, 0.3]); add(box(0.26, 0.05, 0.17), tempe, [-1.0 + (i % 3) * 0.36, Y + 0.07 + Math.floor(i / 3) * 0.06, 0.3]); }
+        add(box(0.8, 0.14, 0.45), M('#90caf9', { transparent: true, opacity: 0.6 }), [0.6, Y + 0.07, 0.35]); // bak air tahu
+        for (let i = 0; i < 6; i++) add(box(0.14, 0.1, 0.14), tahu, [0.35 + (i % 3) * 0.24, Y + 0.12, 0.28 + Math.floor(i / 3) * 0.16]);
+        for (let i = 0; i < 8; i++) add(box(0.12, 0.05, 0.12), goreng, [-0.6 + (i % 4) * 0.14, Y + 0.025, 0.85 + Math.floor(i / 4) * 0.14]);
+      },
+    })[type](add, M, Y);
   });
 }
 function timbanganProp() {
@@ -847,19 +973,6 @@ function timbanganProp() {
     add(box(0.3, 0.5, 0.3), r, [0, 1.05, 0]);
     add(cyl(0.4, 0.4, 0.04, 16), m, [0, 1.32, 0]);
     add(new THREE.CylinderGeometry(0.15, 0.15, 0.02, 14), new THREE.MeshStandardMaterial({ color: '#ffffff' }), [0, 1.05, 0.16], [Math.PI / 2, 0, 0]);
-  });
-}
-function becakProp() {
-  return P.makeProp(add => {
-    const body = new THREE.MeshStandardMaterial({ color: '#2e86c1', roughness: 0.5 }), seat = new THREE.MeshStandardMaterial({ color: '#c62828' }), tire = new THREE.MeshStandardMaterial({ color: '#1d1d1f' }), steel = new THREE.MeshStandardMaterial({ color: '#c0c4c8', metalness: 0.6 }), hood = new THREE.MeshStandardMaterial({ color: '#f2b632', side: THREE.DoubleSide });
-    for (const x of [-0.6, 0.6]) add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [x, 0.34, 0.6], [0, Math.PI / 2, 0]);
-    add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [0, 0.34, -1.2], [0, Math.PI / 2, 0]);
-    add(box(1.3, 0.5, 0.9), body, [0, 0.75, 0.6]);
-    add(box(1.1, 0.12, 0.6), seat, [0, 1.02, 0.5]);
-    add(box(1.1, 0.6, 0.1), seat, [0, 1.3, 0.2]);
-    add(new THREE.CylinderGeometry(0.65, 0.65, 1.3, 12, 1, true, 0, Math.PI), hood, [0, 1.35, 0.45], [0, 0, Math.PI / 2]);
-    add(cyl(0.03, 0.03, 1.6), steel, [0, 0.7, -0.4], [Math.PI / 2, 0, 0]);
-    add(box(0.25, 0.06, 0.3), new THREE.MeshStandardMaterial({ color: '#222' }), [0, 1.05, -0.9]);
   });
 }
 function tentProp(c) {

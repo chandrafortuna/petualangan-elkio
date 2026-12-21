@@ -1,9 +1,9 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612210331';
-import * as P from './props.js?v=202612210331';
-import { buildTheme } from './world2.js?v=202612210331';
-import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612210331';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612210359';
+import * as P from './props.js?v=202612210359';
+import { buildTheme } from './world2.js?v=202612210359';
+import { makePet, makeBike, makeVehicle, MODELS, propGroup } from './fauna.js?v=202612210359';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -81,7 +81,10 @@ export function buildWorld(level, opts = {}) {
     for (let i = 0; i < DECK.length; i++) { const a = DECK[i], b = DECK[(i + 1) % DECK.length]; if (segDist(x, z, [a[0], a[1], b[0], b[1]]) < m) return false; }
     return true;
   };
-  const isFree = (x, z, r = 1) => onDeck(x, z, r + 0.6) && segs.every(sg => segDist(x, z, sg) > r + 1.5) && keep.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + r) && colliders.every(c => c.t === 'c' ? Math.hypot(x - c.x, z - c.z) > c.r + r : c.t === 's' ? segDist(x, z, [c.x0, c.z0, c.x1, c.z1]) > c.r + r : !(x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r));
+  // area yang tidak boleh ditanami pohon/benda acak (jalan raya kota)
+  const noGo = theme === 'kota' ? [[-200, 200, 10.4, 20.6], [-40.5, -31.5, -60, 21], [31.5, 40.5, -60, 21]] : [];
+  const inNoGo = (x, z, r = 0) => noGo.some(([x0, x1, z0, z1]) => x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r);
+  const isFree = (x, z, r = 1) => !inNoGo(x, z, r) && onDeck(x, z, r + 0.6) && segs.every(sg => segDist(x, z, sg) > r + 1.5) && keep.every(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) > kr + r) && colliders.every(c => c.t === 'c' ? Math.hypot(x - c.x, z - c.z) > c.r + r : c.t === 's' ? segDist(x, z, [c.x0, c.z0, c.x1, c.z1]) > c.r + r : !(x > c.x0 - r && x < c.x1 + r && z > c.z0 - r && z < c.z1 + r));
   const circle = (x, z, r) => colliders.push({ t: 'c', x, z, r });
   const rect = (x0, x1, z0, z1) => colliders.push({ t: 'r', x0, x1, z0, z1 });
   const wall = (x0, z0, x1, z1, r = 0.2) => colliders.push({ t: 's', x0, z0, x1, z1, r }); // penghalang sepanjang garis (pagar)
@@ -89,6 +92,10 @@ export function buildWorld(level, opts = {}) {
   const pets = [], bikes = [];
   const addPet = (kind, x, z, ry, o = {}) => { const p = makePet(kind, x, z, ry, { ...o, id: pets.length }); root.add(p.root); pets.push(p); updaters.push((dt, t) => p.update(dt, t)); return p; };
   const addBike = (x, z, ry, c) => { const b = makeBike(x, z, ry, c, bikes.length); root.add(b.root); bikes.push(b); return b; };
+  // motor & gerobak dorong yang bisa dinaiki; saat diparkir punya tabrakan supaya tidak bisa ditembus
+  const addVehicle = (kind, x, z, ry, opt = {}) => { const b = makeVehicle(kind, x, z, ry, opt, bikes.length); if (b.V.col) { const [cx, cz] = b.center(); b.col = { t: 'c', x: cx, z: cz, r: b.V.col }; colliders.push(b.col); } root.add(b.root); bikes.push(b); return b; };
+  // gerobak yang dulu diletakkan dengan put(prop, x, z, ry): x,z = tengah gerobak, ry = putaran prop (pegangan di +x)
+  const addGerobak = (x, z, ry, opt) => { const yaw = ry - Math.PI / 2, f = 1.85; return addVehicle('gerobak', x - Math.sin(yaw) * f, z - Math.cos(yaw) * f, yaw, opt); };
 
   // ---------- langit ----------
   const skyCols = { desa: ['#3d9be0', '#cdeeff'], hutan: ['#4aa3c8', '#d9f2e6'], pantai: ['#2f95e8', '#ffeec8'], merdeka: ['#3fa2ea', '#e8f6ff'], kapal: ['#3a9be6', '#dcefff'], kota: ['#4a9be0', '#e6eef7'], stasiun: ['#3d93dc', '#eaf2fb'], pasar: ['#4aa0e6', '#fff3dc'], zoo: ['#46a4dc', '#e2f3d8'], kemah: ['#6aa8cf', '#dfeee6'], candi: ['#e08a4a', '#f6e2c2'], taman: ['#5ab4f0', '#fde8f0'] }[theme];
@@ -268,6 +275,7 @@ export function buildWorld(level, opts = {}) {
   for (let i = 0; i < (theme === 'kapal' ? 0 : 150); i++) {
     const a = rand() * 6.28, d = 62 + rand() * 30, x = Math.cos(a) * d, z = Math.sin(a) * d;
     if (theme === 'pantai' && z < -10) continue;
+    if (inNoGo(x, z, 2.5)) continue;
     const y = hAt(x, z) - 0.3, s = 1.3 + rand() * 1.2;
     if (theme === 'hutan' || rand() < 0.3) { const c = new THREE.Color('#1f6b3a').offsetHSL(0, 0, (rand() - 0.5) * 0.08); batch.add('trunk', G.trunk, trunkMat, tm(x, y + 0.8 * s, z, s * 0.8)); for (let k = 0; k < 3; k++) batch.add('cone', G.cone, leafMat, tm(x, y + (1.8 + k * 0.9) * s, z, (1.5 - k * 0.38) * s, s, (1.5 - k * 0.38) * s, rand() * 3), c); }
     else { batch.add('trunk', G.trunk, trunkMat, tm(x, y + s, z, s)); const c = new THREE.Color(theme === 'pantai' ? '#4f9a3e' : '#3b8f35').offsetHSL(0, 0, (rand() - 0.5) * 0.12); batch.add('blob', G.blob, leafMat, tm(x, y + 2.6 * s, z, 1.5 * s, 1.3 * s, 1.5 * s, rand() * 3), c); }
@@ -342,8 +350,7 @@ export function buildWorld(level, opts = {}) {
     // benda sehari-hari di desa
     poleChain([[-5.5, 46], [-5.5, 36], [-5.5, 26], [-5.5, 17], [-4.6, 10]]); poleChain([[-4.6, 10], [-12, 10.4]]); poleChain([[-4.6, 10], [4.5, 1.2], [11, -2.6]]);
     put(P.warung(P.signMat('WARUNG BU SITI', '#c62828')), 8.5, 13, -Math.PI / 2, 1, 2);
-    const motorR = P.motor('#c62828'), motorB = P.motor('#1f4e8c');
-    put(motorR, 6.2, 15.6, 0.4, 1, 0.6); put(motorB, -9, 34, 2.4, 1, 0.6); put(motorB, 11.5, 20.5, -0.8, 1, 0.6);
+    addVehicle('motor', 6.2, 15.6, 0.4, { color: '#c62828' }); addVehicle('motor', -9, 34, 2.4, { color: '#1f4e8c' }); addVehicle('motor', 11.5, 20.5, -0.8, { color: '#1f4e8c' });
     const bike = P.bicycle('#2e86c1'), bike2 = P.bicycle('#e6a400');
     put(bike, 20.8, -8.4, 0, 1, 0.4); put(bike2, 20.8, -10.4, 0, 1, 0.4); put(bike, -8.6, -16, 1.2, 1, 0.4);
     const jem = P.jemuran(); put(jem, -14.5, -12.2, 0.3, 1, 0.3); put(jem, 21, 26.5, -0.4, 1, 0.3);
@@ -579,7 +586,7 @@ export function buildWorld(level, opts = {}) {
   // ---------- tema level 5–10 ----------
   buildTheme(theme, {
     root, rand, mesh, mat, rect, circle, put, isFree, scatter, updaters, groundFns, batch, G, leafMat, tm, textPlane, canvasTex,
-    addHouse, addRoundTree, addPalm, addPine, addBush, addRock, addFlowers, addGrass, addFence, wall, deck: DECK, onDeck, addGapura, addFlagPole, addBunting, poleChain,
+    addVehicle, addGerobak, addHouse, addRoundTree, addPalm, addPine, addBush, addRock, addFlowers, addGrass, addFence, wall, deck: DECK, onDeck, addGapura, addFlagPole, addBunting, poleChain,
     addPet, addBike, animal: kind => propGroup(MODELS[kind]()), chicken: makeChicken,
     addPerson(key, x, z, ry = 0, y = 0) { const c = buildCharacter(NPCS[key]); c.root.position.set(x, y, z); c.root.rotation.y = ry; root.add(c.root); circle(x, z, 0.45); const ph = rand() * 5; updaters.push((dt, t) => { if (Math.sin(t * 0.4 + ph) > 0.985 && c.cheerT <= 0) c.cheer(1.2); c.update(dt, 0); }); return c; },
     walkers(list) { list.forEach(([key, x0, z0, x1, z1]) => { const c = buildCharacter(NPCS[key]); root.add(c.root); const L = Math.hypot(x1 - x0, z1 - z0); let s = rand() * L, dir = 1; updaters.push((dt) => { s += dir * 1.3 * dt; if (s > L) { s = L; dir = -1; } if (s < 0) { s = 0; dir = 1; } const k = s / L; c.root.position.set(x0 + (x1 - x0) * k, 0, z0 + (z1 - z0) * k); c.root.rotation.y = Math.atan2((x1 - x0) * dir, (z1 - z0) * dir); c.update(dt, 1.3); }); }); },

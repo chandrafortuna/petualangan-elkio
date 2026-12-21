@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612210331';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210331';
-import { buildWorld } from './world.js?v=202612210331';
-import { LEVELS, TAMAN } from './levels.js?v=202612210331';
+import { buildCharacter, HEROES } from './character.js?v=202612210359';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210359';
+import { buildWorld } from './world.js?v=202612210359';
+import { LEVELS, TAMAN } from './levels.js?v=202612210359';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612210331';
-import { nama } from './huruf.js?v=202612210331';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612210331';
+import { runMission, Ctx } from './missions.js?v=202612210359';
+import { nama } from './huruf.js?v=202612210359';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612210359';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -205,15 +205,25 @@ function doAction() {
   else if (a.type === 'hunt') startHunt();
 }
 function getOn(b) {
+  const yaw0 = b.root.rotation.y, x0 = b.x, z0 = b.z;
   riding = b; b.ride(); sfx('hop'); hero.root.add(b.root); b.root.position.set(0, 0, 0); b.root.rotation.set(0, 0, 0);
-  b.root.scale.setScalar(0.82 / hero.root.scale.x);
-  if (!save.badges.includes('sepeda')) hint('Kring kring! Kamu naik sepeda. Tekan tombol lagi untuk turun.', 4000); else hint('Kring kring!', 1500);
-  speak('Kring kring! Ayo bonceng, kita bersepeda!');
+  b.root.scale.setScalar(b.V.scale / hero.root.scale.x);
+  if (b.V.seatY) b.root.position.y = -b.V.seatY / hero.root.scale.x; // pemain duduk lebih tinggi, kendaraan tetap di tanah
+  if (b.kind === 'gerobak' || b.kind === 'becak') { player.pos.set(x0, player.pos.y, z0); player.yaw = yaw0; }
+  if (b.kind === 'motor') { hint('Brum brum! Kamu naik motor. Tekan tombol lagi untuk turun.', 3000); speak('Brum brum! Ayo bonceng, kita naik motor!'); }
+  else if (b.kind === 'becak') { hint('Ayo naik becak! Kamu mengayuh, temanmu duduk di depan. Tekan tombol lagi untuk turun.', 3500); speak('Ayo naik becak! Aku yang mengayuh.'); }
+  else if (b.kind === 'gerobak') { hint('Ayo dorong gerobaknya! Temanmu ikut naik di atas. Tekan tombol lagi untuk melepas.', 3500); speak('Ayo naik, aku dorong gerobaknya!'); }
+  else { if (!save.badges.includes('sepeda')) hint('Kring kring! Kamu naik sepeda. Tekan tombol lagi untuk turun.', 4000); else hint('Kring kring!', 1500); speak('Kring kring! Ayo bonceng, kita bersepeda!'); }
 }
 function getOff() {
   const b = riding; if (!b) return; riding = null;
-  hero.root.remove(b.root); world.root.add(b.root); b.root.scale.setScalar(0.82);
-  b.lay(player.pos.x + Math.cos(player.yaw) * 0.9, player.pos.z - Math.sin(player.yaw) * 0.9, player.yaw);
+  hero.root.remove(b.root); world.root.add(b.root); b.root.scale.setScalar(b.V.scale);
+  if (b.kind === 'gerobak' || b.kind === 'becak') {
+    // gerobak/becak ditinggal di depan pemain, pemain mundur sedikit dari pegangan
+    b.lay(player.pos.x, player.pos.z, player.yaw);
+    if (b.kind === 'becak') { player.pos.x += Math.cos(player.yaw) * 0.9; player.pos.z -= Math.sin(player.yaw) * 0.9; } // turun ke samping
+    else { player.pos.x -= Math.sin(player.yaw) * 0.5; player.pos.z -= Math.cos(player.yaw) * 0.5; }
+  } else b.lay(player.pos.x + Math.cos(player.yaw) * 0.9, player.pos.z - Math.sin(player.yaw) * 0.9, player.yaw);
   player.pos.y = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
   bud.pos.set(player.pos.x - Math.sin(player.yaw) * 1.1 - Math.cos(player.yaw) * 0.5, player.pos.y, player.pos.z - Math.cos(player.yaw) * 1.1 + Math.sin(player.yaw) * 0.5);
   sfx('click');
@@ -272,9 +282,9 @@ function updatePlay(dt) {
     const ang = Math.atan2(-ix, iz); // relatif kamera (kanan layar = -ix pada yaw)
     const worldYaw = cam.yaw + ang;
     const dx = Math.sin(worldYaw), dz = Math.cos(worldYaw);
-    targetSpeed = (riding ? (run ? 11 : 8.5) : (run ? 7.2 : 4.3)) * Math.min(1, mag * 1.2);
+    targetSpeed = (riding ? (run ? riding.V.run : riding.V.speed) : (run ? 7.2 : 4.3)) * Math.min(1, mag * 1.2);
     let diff = Math.atan2(dx, dz) - player.yaw; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-    const turn = diff * Math.min(1, dt * (riding ? 6 : 12)); player.yaw += turn; if (riding) riding.lean = (riding.lean || 0) * 0.85 + Math.max(-0.35, Math.min(0.35, -turn / Math.max(dt, 1e-3) * 0.05)) * 0.15;
+    const turn = diff * Math.min(1, dt * (riding ? riding.V.turn : 12)); player.yaw += turn; if (riding && (riding.kind === 'sepeda' || riding.kind === 'motor')) riding.lean = (riding.lean || 0) * 0.85 + Math.max(-0.35, Math.min(0.35, -turn / Math.max(dt, 1e-3) * 0.05)) * 0.15;
   }
   player.speed += (targetSpeed - player.speed) * Math.min(1, dt * 10);
   player.pos.x += Math.sin(player.yaw) * player.speed * dt;
@@ -283,9 +293,19 @@ function updatePlay(dt) {
   const gy = world.groundAt ? world.groundAt(player.pos.x, player.pos.z) : 0;
   if (player.pos.y <= gy + 0.001 || (player.ground && player.pos.y - gy < 0.25)) { player.pos.y = gy; player.vy = Math.max(0, player.vy); player.ground = player.vy === 0; }
   else player.ground = false;
-  collide(player.pos, riding ? 0.55 : 0.4);
+  collide(player.pos, riding ? riding.V.r : 0.4);
+  if (riding?.V.front) {
+    // badan gerobak/becak di depan pemain juga tidak boleh menembus benda
+    const f = riding.V.front * riding.V.scale, fx = Math.sin(player.yaw) * f, fz = Math.cos(player.yaw) * f;
+    tmpV.set(player.pos.x + fx, 0, player.pos.z + fz); const bx = tmpV.x, bz = tmpV.z;
+    collide(tmpV, riding.V.col); player.pos.x += tmpV.x - bx; player.pos.z += tmpV.z - bz;
+    collide(player.pos, riding.V.r);
+  }
   hero.root.position.copy(player.pos); hero.root.rotation.y = player.yaw;
-  if (riding) {
+  if (riding?.V.seatY) hero.root.position.y += riding.V.seatY;
+  if (riding?.kind === 'gerobak') {
+    hero.update(dt, player.speed, false, 'push'); hero.root.rotation.z = 0;
+  } else if (riding) {
     hero.update(dt, player.speed, false, true);
     riding.holder.rotation.z = riding.lean || 0;
     hero.root.rotation.z = (riding.lean || 0) * 0.8;
@@ -296,8 +316,20 @@ function updatePlay(dt) {
   if (!riding && player.ground && player.speed > 1) { stepAcc += dt * player.speed; if (stepAcc > 1.6) { stepAcc = 0; sfx('step'); } }
 
   // teman dibonceng saat pemain naik sepeda
-  if (riding) {
-    const yaw = player.yaw, back = 0.5;
+  if (riding?.V.pass) {
+    // teman duduk di kursi penumpang becak
+    const yaw = player.yaw, [f, h] = riding.V.pass;
+    bud.pos.set(player.pos.x + Math.sin(yaw) * f, player.pos.y + h, player.pos.z + Math.cos(yaw) * f); bud.yaw = yaw; bud.speed = 0;
+    buddy.root.position.copy(bud.pos); buddy.root.rotation.set(0, yaw, 0);
+    buddy.update(dt, player.speed, false, 'back');
+  } else if (riding?.kind === 'gerobak') {
+    // teman duduk di atas atap gerobak, menghadap ke depan
+    const yaw = player.yaw, f = (riding.V.front + 0.2) * riding.V.scale;
+    bud.pos.set(player.pos.x + Math.sin(yaw) * f, player.pos.y + 1.2, player.pos.z + Math.cos(yaw) * f); bud.yaw = yaw; bud.speed = 0;
+    buddy.root.position.copy(bud.pos); buddy.root.rotation.set(0, yaw, 0);
+    buddy.update(dt, player.speed, false, 'back');
+  } else if (riding) {
+    const yaw = player.yaw, back = riding.V.back;
     bud.pos.set(player.pos.x - Math.sin(yaw) * back, player.pos.y, player.pos.z - Math.cos(yaw) * back); bud.yaw = yaw; bud.speed = 0;
     buddy.root.position.copy(bud.pos); buddy.root.rotation.set(0, yaw, hero.root.rotation.z);
     buddy.update(dt, player.speed, false, 'back');
@@ -357,11 +389,11 @@ function updatePlay(dt) {
     let bp = null, bd = 1e9;
     for (const p of world.pets || []) { const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z); if (d < p.info.r * p.root.scale.x + 0.6 && d < bd) { bd = d; bp = p; } }
     if (bp) { nearAct = { type: 'pet', pet: bp }; tb.textContent = `${bp.info.food} Beri makan ${bp.info.name}${E}`; }
-    else if (riding) { nearAct = { type: 'off' }; tb.textContent = `Turun dari sepeda${E}`; }
+    else if (riding) { nearAct = { type: 'off' }; tb.textContent = `${riding.V.off}${E}`; }
     else if (huntReady()) { nearAct = { type: 'hunt' }; tb.textContent = `🎈 Susun huruf${E}`; }
     else {
       for (const b of world.bikes || []) { if (b.riding) continue; const d = Math.hypot(b.x - player.pos.x, b.z - player.pos.z); if (d < 2 && d < bd) { bd = d; nearAct = { type: 'bike', bike: b }; } }
-      if (nearAct) tb.textContent = `🚲 Naik sepeda${E}`;
+      if (nearAct) tb.textContent = `${nearAct.bike.V.icon} ${nearAct.bike.V.on}${E}`;
     }
   }
   tb.classList.toggle('show', !!nearAct);

@@ -345,7 +345,7 @@ export class Character {
       this.body.rotation.x = 0.1;
       this.head.rotation.set(-0.1, Math.sin(this.t * 0.7) * 0.35, 0);
       this.face(speed > 6 ? 'open' : 'grin');
-    } else if (ride) {
+    } else if (ride && ride !== 'push') {
       // duduk di sadel & mengayuh
       this.idleT = 0; this.cheerT = 0;
       this.phase += dt * (1.5 + speed * 1.1);
@@ -417,6 +417,13 @@ export class Character {
         }
       }
     }
+    if (ride === 'push') {
+      // mendorong gerobak: kaki berjalan biasa, kedua tangan lurus ke depan memegang pegangan
+      this.idleT = 0; this.cheerT = 0;
+      A[0].rotation.set(-1.35, 0, -0.12); A[1].rotation.set(-1.35, 0, 0.12);
+      E[0].rotation.set(-0.15, 0, 0); E[1].rotation.set(-0.15, 0, 0);
+      this.body.rotation.x = 0.16; this.body.rotation.z = 0;
+    }
     // kedip
     this.blinkT -= dt;
     const closed = this.blinkT < 0.12 && this.blinkT > 0;
@@ -447,6 +454,13 @@ export const NPCS = {
   warga1: { kid: true, height: 1.25, skin: '#b67a4c', shirt: '#ffffff', pants: '#c62828', hat: 'none' },
   warga2: { kid: true, height: 1.2, skin: '#c99068', shirt: '#c62828', pants: '#ffffff', skirt: true, hair: 'long', hat: 'none' },
   warga3: { kid: false, height: 1.66, skin: '#a8703f', shirt: '#2f6f9e', pants: '#2b2b2b', longPants: true, hat: 'peci' },
+  // pedagang pasar (tanpa nama, hanya latar)
+  pedagang1: { kid: false, height: 1.6, skin: '#c99068', shirt: '#2fa36a', shirtPattern: 'batik', shirtAccent: '#f2d27a', sleeve: 'long', pants: '#4a3a2a', skirt: true, hat: 'hijab', hatColor: '#f2b632' },
+  pedagang2: { kid: false, height: 1.7, skin: '#a8703f', shirt: '#e8e2d0', shirtPattern: 'stripe', shirtAccent: '#c62828', sleeve: 'short', pants: '#2b2b2b', longPants: true, hat: 'peci', mustache: '#1a1a1a' },
+  pedagang3: { kid: false, height: 1.58, skin: '#b07650', shirt: '#e63b2e', sleeve: 'long', pants: '#30304a', skirt: true, hair: 'bun', hat: 'none' },
+  pedagang4: { kid: false, height: 1.72, skin: '#93602f', shirt: '#f2b632', sleeve: 'short', pants: '#3d4a5c', longPants: true, hat: 'caping' },
+  pedagang5: { kid: false, height: 1.6, skin: '#c68e66', shirt: '#7b3fa0', shirtPattern: 'batik', shirtAccent: '#ffffff', sleeve: 'long', pants: '#2b3d5c', skirt: true, hat: 'hijab', hatColor: '#ffffff' },
+  pedagang6: { kid: false, height: 1.68, skin: '#b67a4c', shirt: '#2e86c1', sleeve: 'short', pants: '#5a4a32', longPants: true, hat: 'cap', hatColor: '#e63b2e' },
   // ---- pos 4–5 & level 5–10 ----
   peternak: { name: 'Pak Peternak Joko', kid: false, height: 1.7, skin: '#a8703f', shirt: '#b5652f', shirtPattern: 'stripe', shirtAccent: '#f2d8a0', sleeve: 'short', pants: '#3d4a5c', longPants: true, hat: 'cap', hatColor: '#3f7d3a', mustache: '#1a1a1a' },
   butani: { name: 'Bu Tani Minah', kid: false, height: 1.58, skin: '#a86c40', shirt: '#c0504d', shirtPattern: 'batik', shirtAccent: '#f2d27a', sleeve: 'long', pants: '#4a3a2a', skirt: true, hat: 'caping' },

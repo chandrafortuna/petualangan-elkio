@@ -17,7 +17,7 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `js/character.js`: model 3D prosedural Kaka El, Kio dan NPC, beserta animasinya
 - `js/world.js`: pembangun dunia 3D tiap level (desa, hutan & sungai, pantai, lomba 17-an di dek kapal pesiar), sepeda dan hewan yang bisa diberi makan
 - `js/world2.js`: kapal pesiar level 4 (dek, kolam & seluncuran, taman bermain, lapangan basket, pancuran air) dan suasana level 5-10 (kota, stasiun kereta, pasar, kebun binatang, perkemahan, candi)
-- `js/fauna.js`: model hewan (rusa, kambing, gajah, jerapah, harimau, dll) dan sepeda yang bisa dinaiki
+- `js/fauna.js`: model hewan (rusa, kambing, gajah, jerapah, harimau, dll) dan kendaraan yang bisa dinaiki: sepeda, motor, becak (teman dibonceng atau duduk di depan), dan gerobak dorong (teman duduk di atasnya)
 - `js/levels.js`: data 10 level × 5 pos, NPC, dialog. Level berikutnya terbuka setelah 3 pos selesai. **Ubah teks dan dialog di sini.**
 - `js/questions.js`: bank soal per mapel dan tingkat, lengkap dengan penjelasan "kenapa" (`why`). **Tambah atau ubah soal di sini.**
 - `js/missions.js`: 19 mini game (kuis, jodohkan, urutkan, belanja di pasar, baca jam, tangkap jawaban, tarik tambang, dll)
@@ -31,7 +31,7 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 
 Taman Huruf: pulau di pojok kiri atas peta, selalu terbuka dan tidak memengaruhi progres 10 level. Di profil Kio, setiap level juga punya balon huruf tersembunyi yang disusun menjadi kata (+3 koin). Tombol **Aa** di mini game membaca mengatur huruf besar, huruf kecil, atau keduanya.
 
-Kontrol: tombol E / Enter atau tombol bicara di layar untuk bicara dengan NPC, memberi makan hewan, naik dan turun sepeda.
+Kontrol: tombol E / Enter atau tombol bicara di layar untuk bicara dengan NPC, memberi makan hewan, naik dan turun sepeda, motor, atau becak, dan mendorong gerobak.
 
 Mode debug: tambahkan `?debug` di URL untuk membuka `window.__g` di konsol.
 

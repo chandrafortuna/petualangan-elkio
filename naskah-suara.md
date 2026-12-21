@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **231 dari 1029 kalimat**.
+Sudah bersuara: **231 dari 1032 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -68,7 +68,7 @@ Perintah ini memotong diam di awal dan akhir, menyamakan volume, mengubah ke mp3
 ## 5. Urutan kerja yang disarankan
 
 1. **Prioritas 1** (160 kalimat, 8.437 karakter): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
-2. **Prioritas 2** (90 kalimat, 3.957 karakter): narasi sistem, instruksi mini game, dan umpan balik.
+2. **Prioritas 2** (93 kalimat, 4.063 karakter): narasi sistem, instruksi mini game, dan umpan balik.
 3. **Prioritas 3** (392 kalimat, 16.768 karakter): pertanyaan soal.
 4. **Prioritas 4** (387 kalimat, 5.683 karakter): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
 
@@ -298,6 +298,9 @@ Gaya: **Narator** (`narator`)
 | `lencana-pintar-membaca` | Kamu mendapat lencana Pintar Membaca | Leda | ✅ |
 | `lencana-pemburu-huruf` | Kamu mendapat lencana Pemburu Huruf | Leda | ✅ |
 | `lencana-juara-petualang` | Kamu mendapat lencana Juara Petualang | Leda | ✅ |
+| `sistem-8` | Brum brum! Ayo bonceng, kita naik motor! | Leda |  |
+| `sistem-9` | Ayo naik becak! Aku yang mengayuh. | Leda |  |
+| `sistem-10` | Ayo naik, aku dorong gerobaknya! | Leda |  |
 | `sistem-1` | Kring kring! Ayo bonceng, kita bersepeda! | Leda | ✅ |
 | `sistem-2` | Selesaikan minimal tiga pos di level sebelumnya dulu, ya! | Leda | ✅ |
 | `sistem-4` | Upacara penaikan bendera Merah Putih. Hormat, grak! | Leda | ✅ |

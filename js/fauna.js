@@ -1,8 +1,8 @@
 // Hewan yang bisa diberi makan + sepeda yang bisa dinaiki.
 // Hewan dibuat dari bentuk sederhana (digabung per bahan), lalu dibungkus Group supaya bisa dianimasikan.
 import * as THREE from 'three';
-import { mat } from './character.js?v=202612210331';
-import * as P from './props.js?v=202612210331';
+import { mat } from './character.js?v=202612210359';
+import * as P from './props.js?v=202612210359';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 8) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -221,19 +221,43 @@ function makeChickenG() {
   return g;
 }
 
-// ---------- sepeda yang bisa dinaiki ----------
-const bikeCache = new Map();
-export function makeBike(x, z, ry = 0, color = '#e63b2e', id) {
-  if (!bikeCache.has(color)) bikeCache.set(color, P.bicycle(color));
-  const g = propGroup(bikeCache.get(color));
-  const holder = new THREE.Group(); holder.add(g); g.rotation.z = -0.1; // batalkan kemiringan bawaan prop
-  const root = new THREE.Group(); root.add(holder); root.scale.setScalar(0.82);
-  const bike = {
-    id, root, holder, riding: false,
+// ---------- kendaraan yang bisa dinaiki: sepeda, motor, gerobak dorong ----------
+// kind: 'sepeda' (dikayuh, teman dibonceng), 'motor' (dikendarai, teman dibonceng), 'gerobak' (didorong, teman duduk di atasnya)
+// x, z = titik tempat pemain berdiri/duduk; yaw = arah hadap kendaraan
+const vehCache = new Map();
+export const VEHICLE = {
+  sepeda: { name: 'sepeda', icon: '🚲', on: 'Naik sepeda', off: 'Turun dari sepeda', speed: 8.5, run: 11, turn: 6, r: 0.55, back: 0.5, scale: 0.82 },
+  motor: { name: 'motor', icon: '🛵', on: 'Naik motor', off: 'Turun dari motor', speed: 9.5, run: 12.5, turn: 5, r: 0.6, back: 0.45, scale: 0.9, col: 0.65 },
+  gerobak: { name: 'gerobak', icon: '🛒', on: 'Dorong gerobak', off: 'Lepas gerobak', speed: 3.6, run: 5.2, turn: 3.5, r: 0.45, scale: 1, col: 0.95, front: 1.85, hold: 1.85 },
+  // becak: pengayuh di sadel belakang (lebih tinggi), teman duduk di kursi penumpang depan
+  becak: { name: 'becak', icon: '🛺', on: 'Naik becak', off: 'Turun dari becak', speed: 6, run: 8, turn: 3.8, r: 0.5, scale: 1, col: 0.95, front: 1.3, hold: 0.9, seatY: 0.38, pass: [1.4, 0.45] },
+};
+export function makeVehicle(kind, x, z, yaw = 0, opt = {}, id) {
+  const V = VEHICLE[kind];
+  const key = kind + (opt.color || '') + (opt.signText || '');
+  if (!vehCache.has(key)) vehCache.set(key, kind === 'becak' ? P.becak() : kind === 'motor' ? P.motor(opt.color || '#c62828') : kind === 'gerobak' ? P.gerobak(opt.signText ? P.signMat(opt.signText, opt.signBg || '#c62828') : null, opt.color || '#2e86c1') : P.bicycle(opt.color || '#e63b2e'));
+  const g = propGroup(vehCache.get(key));
+  const holder = new THREE.Group(); holder.add(g);
+  if (kind === 'sepeda') g.rotation.z = -0.1; // batalkan kemiringan bawaan prop
+  else if (kind === 'motor') g.rotation.z = -0.12;
+  else if (kind === 'gerobak') { g.rotation.y = Math.PI / 2; g.position.z = V.hold; } // gerobak: pegangan menghadap pemain, badan di depan
+  else g.position.z = V.hold; // becak: sadel pengayuh tepat di titik pemain
+  const root = new THREE.Group(); root.add(holder); root.scale.setScalar(V.scale);
+  const fwd = () => [Math.sin(root.rotation.y), Math.cos(root.rotation.y)];
+  const v = {
+    id, kind, V, root, holder, riding: false, col: null,
     get x() { return root.position.x; }, get z() { return root.position.z; },
-    lay(px, pz, yaw) { this.riding = false; root.position.set(px, 0.05, pz); root.rotation.set(0, yaw, 0); holder.rotation.set(0, 0, 1.38); holder.position.set(0, 0.04, 0); },
-    ride() { this.riding = true; holder.rotation.set(0, 0, 0); holder.position.set(0, 0, 0); },
+    // titik pusat badan kendaraan (untuk tabrakan)
+    center() { const [fx, fz] = fwd(); const f = (V.front || 0) * V.scale; return [root.position.x + fx * f, root.position.z + fz * f]; },
+    lay(px, pz, yaw) {
+      this.riding = false; root.position.set(px, kind === 'sepeda' ? 0.05 : 0, pz); root.rotation.set(0, yaw, 0);
+      if (kind === 'sepeda') { holder.rotation.set(0, 0, 1.38); holder.position.set(0, 0.04, 0); } // sepeda direbahkan
+      else holder.rotation.set(0, 0, kind === 'motor' ? 0.1 : 0); // motor berdiri dengan standar samping
+      if (this.col) { const [cx, cz] = this.center(); this.col.x = cx; this.col.z = cz; this.col.r = V.col; }
+    },
+    ride() { this.riding = true; holder.rotation.set(0, 0, 0); holder.position.set(0, 0, 0); if (this.col) this.col.r = 0; },
   };
-  bike.lay(x, z, ry);
-  return bike;
+  v.lay(x, z, yaw);
+  return v;
 }
+export const makeBike = (x, z, ry = 0, color = '#e63b2e', id) => makeVehicle('sepeda', x, z, ry, { color }, id);

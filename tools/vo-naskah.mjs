@@ -53,12 +53,15 @@ grp(2, 'Narasi sistem', 'narator');
 LEVELS.slice(1).forEach(L => add(`buka-L${L.id}`, `Hore! Level ${L.name} sudah terbuka. Kamu boleh lanjut, atau selesaikan pos lain di sini dulu.`));
 const badgeNames = [...LEVELS.map(l => l.badge.name), ...[...main.matchAll(/\{ id: '\w+', name: '([^']+)'/g)].map(m => m[1])];
 badgeNames.forEach(b => add('lencana-' + slug(b), 'Kamu mendapat lencana ' + b));
-let i = 0; for (const m of main.matchAll(/speak\('([^']+)'\)/g)) add(`sistem-${++i}`, m[1]);
+// ID sistem-N harus tetap walau kalimat baru disisipkan di kode: pakai ID lama untuk teks yang sama, kalimat baru dapat nomor berikutnya
+{ const prev = new Map(); let max = 0;
+  try { for (const g of JSON.parse(fs.readFileSync(R + '../tools/vo-naskah.json', 'utf8'))) for (const [id, t] of g.rows) { const m = id.match(/^sistem-(\d+)$/); if (m) { prev.set(t, id); max = Math.max(max, +m[1]); } } } catch (e) {}
+  for (const m of main.matchAll(/speak\('([^']+)'\)/g)) add(prev.get(m[1]) || (prev.set(m[1], `sistem-${++max}`), prev.get(m[1])), m[1]); }
 add('pilih-el', 'Aku Kaka El! Ayo bertualang!'); add('pilih-kio', 'Aku Kio! Ayo kita pergi!');
 for (const m of fauna.matchAll(/name: '([^']+)', food: '[^']+', foodName: '([^']+)'/g)) add('makan-' + slug(m[1]), `${m[1][0].toUpperCase() + m[1].slice(1)} senang makan ${m[2]}.`);
 for (const s of ['Nyam nyam!', 'Enak sekali!', 'Terima kasih!']) add('makan-' + slug(s), s);
 grp(2, 'Instruksi mini game', 'instruksi');
-i = 0; for (const L of LEVELS) for (const p of L.posts) if (p.info) add(`info-${++i}`, p.info);
+let i = 0; for (const L of LEVELS) for (const p of L.posts) if (p.info) add(`info-${++i}`, p.info);
 i = 0; for (const m of mis.matchAll(/speak\('([^']+)'\)/g)) add(`mini-${++i}`, m[1]);
 for (const m of mis.matchAll(/speak\(\[[^,]+, \d+, '([^']+)'\]\)/g)) add(`mini-${++i}`, m[1]);
 for (const m of mis.matchAll(/ctx\.post\.info \|\| '([^']+)'/g)) add(`mini-${++i}`, m[1]);

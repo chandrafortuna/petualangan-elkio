@@ -9,7 +9,7 @@ Ada **4 pengisi suara**. Setiap batch hanya memakai satu suara dan satu gaya:
 | L01, L02, … | Tokoh laki-laki | **Puck** | Pak, Kakek, Mbah, Kak (laki-laki) |
 | P01, P02, … | Tokoh perempuan | **Aoede** | Bu, Nenek, Kak (perempuan) selain Bu Guru |
 
-Total **59 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
+Total **60 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
 Urutan yang disarankan ada di tabel "Ringkasan batch": mulai dari prioritas 1.
 
 ## Cara pakai (untuk Papap)
@@ -107,6 +107,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | N04 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
 | N05 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
 | N06 | Leda (Narator) | instruksi | P2 | 3 | ✅ selesai |
+| N27 | Leda (Narator) | narator | P2 | 3 | belum |
 | N07 | Leda (Narator) | soal | P3 | 20 | belum |
 | N08 | Leda (Narator) | soal | P3 | 20 | belum |
 | N09 | Leda (Narator) | soal | P3 | 20 | belum |
@@ -680,6 +681,15 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>umpan-lumayan ✅</sub>
 3. Ups, tersandung!  
    <sub>umpan-ups-tersandung ✅</sub>
+
+### N27 (voice: Leda, gaya: narator)
+
+1. Brum brum! Ayo bonceng, kita naik motor!  
+   <sub>sistem-8</sub>
+2. Ayo naik becak! Aku yang mengayuh.  
+   <sub>sistem-9</sub>
+3. Ayo naik, aku dorong gerobaknya!  
+   <sub>sistem-10</sub>
 
 ### N07 (voice: Leda, gaya: soal)
 

@@ -2,7 +2,7 @@
 // Setiap jenis benda digabung jadi satu geometri per material, lalu dipasang berulang dengan InstancedMesh
 // supaya tetap ringan di HP.
 import * as THREE from 'three';
-import { mat } from './character.js?v=202612210331';
+import { mat } from './character.js?v=202612210359';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const KEEP = ['position', 'normal', 'uv'];
@@ -306,7 +306,8 @@ export const gerobak = (sign, c = '#2e86c1') => makeProp(add => {
   add(box(1.6, 0.8, 0.8), body, [0, 0.75, 0]);
   add(box(1.5, 0.55, 0.7), glass, [0, 1.43, 0]);
   add(box(1.7, 0.05, 0.9), body, [0, 1.73, 0]);
-  for (const x of [-0.5, 0.5]) add(new THREE.TorusGeometry(0.28, 0.07, 8, 16), tire, [x, 0.3, 0.46]);
+  for (const x of [-0.5, 0.5]) for (const z of [-0.46, 0.46]) { add(new THREE.TorusGeometry(0.28, 0.07, 8, 16), tire, [x, 0.3, z]); add(cyl(0.1, 0.1, 0.06, 10), steel, [x, 0.3, z], [Math.PI / 2, 0, 0]); }
+  add(cyl(0.025, 0.025, 1.0, 6), steel, [-0.5, 0.3, 0], [Math.PI / 2, 0, 0]); add(cyl(0.025, 0.025, 1.0, 6), steel, [0.5, 0.3, 0], [Math.PI / 2, 0, 0]); // as roda
   add(cyl(0.025, 0.025, 1.2, 6), steel, [1.2, 0.9, 0], [0, 0, Math.PI / 2]);
   add(cyl(0.22, 0.22, 0.35, 14), steel, [-0.45, 1.33, 0]); // panci
   for (let i = 0; i < 6; i++) add(sph(0.06, 8, 6), mat('#a0663c'), [0.2 + (i % 3) * 0.15, 1.22, -0.1 + Math.floor(i / 3) * 0.15]);
@@ -349,3 +350,16 @@ export function addMountains(root, rand, ok = () => true, tint = '#6d9a7a') {
     const mm = new THREE.Mesh(g, m); mm.position.set(Math.cos(a) * d, h / 2 - 3, Math.sin(a) * d); root.add(mm);
   }
 }
+
+/** becak: kursi penumpang di depan (+z), sadel pengayuh di belakang (z -0.9) */
+export const becak = () => makeProp(add => {
+    const body = new THREE.MeshStandardMaterial({ color: '#2e86c1', roughness: 0.5 }), seat = new THREE.MeshStandardMaterial({ color: '#c62828' }), tire = new THREE.MeshStandardMaterial({ color: '#1d1d1f' }), steel = new THREE.MeshStandardMaterial({ color: '#c0c4c8', metalness: 0.6 }), hood = new THREE.MeshStandardMaterial({ color: '#f2b632', side: THREE.DoubleSide });
+    for (const x of [-0.6, 0.6]) add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [x, 0.34, 0.6], [0, Math.PI / 2, 0]);
+    add(new THREE.TorusGeometry(0.32, 0.04, 6, 18), tire, [0, 0.34, -1.2], [0, Math.PI / 2, 0]);
+    add(box(1.3, 0.5, 0.9), body, [0, 0.75, 0.6]);
+    add(box(1.1, 0.12, 0.6), seat, [0, 1.02, 0.5]);
+    add(box(1.1, 0.6, 0.1), seat, [0, 1.3, 0.2]);
+    add(new THREE.CylinderGeometry(0.65, 0.65, 1.3, 12, 1, true, 0, Math.PI), hood, [0, 1.35, 0.45], [0, 0, Math.PI / 2]);
+    add(cyl(0.03, 0.03, 1.6), steel, [0, 0.7, -0.4], [Math.PI / 2, 0, 0]);
+    add(box(0.25, 0.06, 0.3), new THREE.MeshStandardMaterial({ color: '#222' }), [0, 1.05, -0.9]);
+  });
