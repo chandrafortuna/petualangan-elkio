@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **51 dari 1029 kalimat**.
+Sudah bersuara: **122 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -291,34 +291,34 @@ Gaya: **Narator** (`narator`)
 | `lencana-sahabat-satwa` | Kamu mendapat lencana Sahabat Satwa | Leda |  |
 | `lencana-pramuka-teladan` | Kamu mendapat lencana Pramuka Teladan | Leda |  |
 | `lencana-penjaga-warisan-budaya` | Kamu mendapat lencana Penjaga Warisan Budaya | Leda |  |
-| `lencana-pemburu-koin` | Kamu mendapat lencana Pemburu Koin | Leda |  |
-| `lencana-bintang-sempurna` | Kamu mendapat lencana Bintang Sempurna | Leda |  |
-| `lencana-sayang-hewan` | Kamu mendapat lencana Sayang Hewan | Leda |  |
-| `lencana-pesepeda-cilik` | Kamu mendapat lencana Pesepeda Cilik | Leda |  |
-| `lencana-pintar-membaca` | Kamu mendapat lencana Pintar Membaca | Leda |  |
-| `lencana-pemburu-huruf` | Kamu mendapat lencana Pemburu Huruf | Leda |  |
-| `lencana-juara-petualang` | Kamu mendapat lencana Juara Petualang | Leda |  |
-| `sistem-1` | Kring kring! Ayo bonceng, kita bersepeda! | Leda |  |
-| `sistem-2` | Selesaikan minimal tiga pos di level sebelumnya dulu, ya! | Leda |  |
-| `sistem-4` | Upacara penaikan bendera Merah Putih. Hormat, grak! | Leda |  |
-| `sistem-5` | Selamat! Kamu resmi menjadi Petualang Cilik Indonesia! | Leda |  |
-| `sistem-6` | Selamat datang di Lemari Gaya! Pilih baju, topi, atau tas yang kamu suka. | Leda |  |
-| `sistem-7` | Narasi menyala | Leda |  |
-| `pilih-el` | Aku Kaka El! Ayo bertualang! | Leda |  |
-| `pilih-kio` | Aku Kio! Ayo kita pergi! | Leda |  |
-| `makan-kerbau` | Kerbau senang makan rumput. | Leda |  |
-| `makan-ayam` | Ayam senang makan jagung. | Leda |  |
-| `makan-rusa` | Rusa senang makan wortel. | Leda |  |
-| `makan-kambing` | Kambing senang makan daun. | Leda |  |
-| `makan-kucing` | Kucing senang makan ikan. | Leda |  |
-| `makan-gajah` | Gajah senang makan pisang. | Leda |  |
-| `makan-jerapah` | Jerapah senang makan daun akasia. | Leda |  |
-| `makan-kelinci` | Kelinci senang makan wortel. | Leda |  |
-| `makan-kuda` | Kuda senang makan wortel. | Leda |  |
-| `makan-burung-merpati` | Burung merpati senang makan biji-bijian. | Leda |  |
-| `makan-nyam-nyam` | Nyam nyam! | Leda |  |
-| `makan-enak-sekali` | Enak sekali! | Leda |  |
-| `makan-terima-kasih` | Terima kasih! | Leda |  |
+| `lencana-pemburu-koin` | Kamu mendapat lencana Pemburu Koin | Leda | ✅ |
+| `lencana-bintang-sempurna` | Kamu mendapat lencana Bintang Sempurna | Leda | ✅ |
+| `lencana-sayang-hewan` | Kamu mendapat lencana Sayang Hewan | Leda | ✅ |
+| `lencana-pesepeda-cilik` | Kamu mendapat lencana Pesepeda Cilik | Leda | ✅ |
+| `lencana-pintar-membaca` | Kamu mendapat lencana Pintar Membaca | Leda | ✅ |
+| `lencana-pemburu-huruf` | Kamu mendapat lencana Pemburu Huruf | Leda | ✅ |
+| `lencana-juara-petualang` | Kamu mendapat lencana Juara Petualang | Leda | ✅ |
+| `sistem-1` | Kring kring! Ayo bonceng, kita bersepeda! | Leda | ✅ |
+| `sistem-2` | Selesaikan minimal tiga pos di level sebelumnya dulu, ya! | Leda | ✅ |
+| `sistem-4` | Upacara penaikan bendera Merah Putih. Hormat, grak! | Leda | ✅ |
+| `sistem-5` | Selamat! Kamu resmi menjadi Petualang Cilik Indonesia! | Leda | ✅ |
+| `sistem-6` | Selamat datang di Lemari Gaya! Pilih baju, topi, atau tas yang kamu suka. | Leda | ✅ |
+| `sistem-7` | Narasi menyala | Leda | ✅ |
+| `pilih-el` | Aku Kaka El! Ayo bertualang! | Leda | ✅ |
+| `pilih-kio` | Aku Kio! Ayo kita pergi! | Leda | ✅ |
+| `makan-kerbau` | Kerbau senang makan rumput. | Leda | ✅ |
+| `makan-ayam` | Ayam senang makan jagung. | Leda | ✅ |
+| `makan-rusa` | Rusa senang makan wortel. | Leda | ✅ |
+| `makan-kambing` | Kambing senang makan daun. | Leda | ✅ |
+| `makan-kucing` | Kucing senang makan ikan. | Leda | ✅ |
+| `makan-gajah` | Gajah senang makan pisang. | Leda | ✅ |
+| `makan-jerapah` | Jerapah senang makan daun akasia. | Leda | ✅ |
+| `makan-kelinci` | Kelinci senang makan wortel. | Leda | ✅ |
+| `makan-kuda` | Kuda senang makan wortel. | Leda | ✅ |
+| `makan-burung-merpati` | Burung merpati senang makan biji-bijian. | Leda | ✅ |
+| `makan-nyam-nyam` | Nyam nyam! | Leda | ✅ |
+| `makan-enak-sekali` | Enak sekali! | Leda | ✅ |
+| `makan-terima-kasih` | Terima kasih! | Leda | ✅ |
 
 ### Instruksi mini game
 
@@ -326,49 +326,49 @@ Gaya: **Instruksi** (`instruksi`)
 
 | ID | Teks | Suara | |
 |---|---|---|---|
-| `info-1` | Pasangkan hewan dengan makanannya. | Leda |  |
-| `info-2` | Geser keranjang dan tangkap ikan yang membawa jawaban benar! | Leda |  |
-| `info-3` | Pasangkan rambu dengan artinya. | Leda |  |
-| `info-4` | Balon-balon lepas! Tangkap balon dengan jawaban benar. | Leda |  |
-| `info-5` | Pasangkan makanan khas dengan daerah asalnya. | Leda |  |
-| `info-6` | Jeruk berjatuhan dari gerobak! Tangkap jeruk dengan jawaban benar. | Leda |  |
-| `info-8` | Cocokkan hewan dengan tempat tinggalnya. Buka dua kartu sekaligus. | Leda |  |
-| `info-9` | Daun teh berterbangan! Tangkap daun dengan jawaban benar. | Leda |  |
-| `info-10` | Pasangkan tarian dengan daerah asalnya. | Leda |  |
-| `mini-1` | Belum tepat. Coba sekali lagi! | Leda |  |
-| `mini-2` | Pilih dulu kartu di sebelah kiri. | Leda |  |
-| `mini-3` | Belum. Langkah mana yang lebih dulu? | Leda |  |
-| `mini-4` | Uangnya pas. Terima kasih! | Leda |  |
-| `mini-5` | Hebat! Semua tertangkap. | Leda |  |
-| `mini-6` | Tarik! Tim kita menang! | Leda |  |
-| `mini-7` | Susun menjadi kalimat yang benar | Leda |  |
-| `mini-8` | Seret potongan gambar ke tempat yang cocok di bingkai! | Leda |  |
-| `mini-9` | Belum cocok, coba tempat lain. | Leda |  |
-| `mini-10` | Ketuk potongan di samping kotak kosong untuk menggesernya. | Leda |  |
-| `mini-11` | Tekan lompat saat penanda ada di warna hijau! | Leda |  |
-| `mini-12` | Lomba satu: tekan gigit saat kerupuk tepat di depan mulut! | Leda |  |
-| `mini-14` | Ketuk langkah pertama. | Leda |  |
-| `mini-15` | Pilih satu kartu di kiri, lalu pasangannya di kanan. | Leda |  |
-| `mini-16` | Geser keranjang untuk menangkap jawaban yang benar! | Leda |  |
-| `mini-17` | Cocokkan pasangan kartunya. Buka dua kartu sekaligus. | Leda |  |
-| `labirin-3` | Pungut 3 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda |  |
-| `labirin-4` | Pungut 4 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda |  |
-| `labirin-5` | Pungut 5 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda |  |
-| `juara-1` | Kamu juara 1! | Leda |  |
-| `juara-2` | Kamu juara 2! | Leda |  |
-| `juara-3` | Kamu juara 3! | Leda |  |
-| `fakta-1` | Sampah plastik butuh ratusan tahun untuk terurai. Ayo pakai botol minum sendiri! | Leda |  |
-| `fakta-2` | Kaleng bisa didaur ulang menjadi barang baru. | Leda |  |
-| `fakta-3` | Bawa tas belanja kain supaya sampah plastik berkurang. | Leda |  |
-| `fakta-4` | Sampah organik seperti kulit pisang bisa dijadikan kompos untuk tanaman. | Leda |  |
-| `fakta-5` | Kertas bekas bisa didaur ulang. Pakai kedua sisi kertas, ya! | Leda |  |
-| `fakta-6` | Sedotan plastik sering mencemari sungai dan laut. | Leda |  |
-| `umpan-benar` | Benar! | Leda |  |
-| `umpan-pilihannya` | Pilihannya: | Leda |  |
-| `umpan-benar-hebat-kamu-tidak-m` | Benar! Hebat, kamu tidak menyerah. | Leda |  |
-| `umpan-ups-bukan-itu` | Ups, bukan itu. | Leda |  |
-| `umpan-lumayan` | Lumayan | Leda |  |
-| `umpan-ups-tersandung` | Ups, tersandung! | Leda |  |
+| `info-1` | Pasangkan hewan dengan makanannya. | Leda | ✅ |
+| `info-2` | Geser keranjang dan tangkap ikan yang membawa jawaban benar! | Leda | ✅ |
+| `info-3` | Pasangkan rambu dengan artinya. | Leda | ✅ |
+| `info-4` | Balon-balon lepas! Tangkap balon dengan jawaban benar. | Leda | ✅ |
+| `info-5` | Pasangkan makanan khas dengan daerah asalnya. | Leda | ✅ |
+| `info-6` | Jeruk berjatuhan dari gerobak! Tangkap jeruk dengan jawaban benar. | Leda | ✅ |
+| `info-8` | Cocokkan hewan dengan tempat tinggalnya. Buka dua kartu sekaligus. | Leda | ✅ |
+| `info-9` | Daun teh berterbangan! Tangkap daun dengan jawaban benar. | Leda | ✅ |
+| `info-10` | Pasangkan tarian dengan daerah asalnya. | Leda | ✅ |
+| `mini-1` | Belum tepat. Coba sekali lagi! | Leda | ✅ |
+| `mini-2` | Pilih dulu kartu di sebelah kiri. | Leda | ✅ |
+| `mini-3` | Belum. Langkah mana yang lebih dulu? | Leda | ✅ |
+| `mini-4` | Uangnya pas. Terima kasih! | Leda | ✅ |
+| `mini-5` | Hebat! Semua tertangkap. | Leda | ✅ |
+| `mini-6` | Tarik! Tim kita menang! | Leda | ✅ |
+| `mini-7` | Susun menjadi kalimat yang benar | Leda | ✅ |
+| `mini-8` | Seret potongan gambar ke tempat yang cocok di bingkai! | Leda | ✅ |
+| `mini-9` | Belum cocok, coba tempat lain. | Leda | ✅ |
+| `mini-10` | Ketuk potongan di samping kotak kosong untuk menggesernya. | Leda | ✅ |
+| `mini-11` | Tekan lompat saat penanda ada di warna hijau! | Leda | ✅ |
+| `mini-12` | Lomba satu: tekan gigit saat kerupuk tepat di depan mulut! | Leda | ✅ |
+| `mini-14` | Ketuk langkah pertama. | Leda | ✅ |
+| `mini-15` | Pilih satu kartu di kiri, lalu pasangannya di kanan. | Leda | ✅ |
+| `mini-16` | Geser keranjang untuk menangkap jawaban yang benar! | Leda | ✅ |
+| `mini-17` | Cocokkan pasangan kartunya. Buka dua kartu sekaligus. | Leda | ✅ |
+| `labirin-3` | Pungut 3 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda | ✅ |
+| `labirin-4` | Pungut 4 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda | ✅ |
+| `labirin-5` | Pungut 5 sampah, lalu keluar lewat gerbang di pojok kanan bawah. | Leda | ✅ |
+| `juara-1` | Kamu juara 1! | Leda | ✅ |
+| `juara-2` | Kamu juara 2! | Leda | ✅ |
+| `juara-3` | Kamu juara 3! | Leda | ✅ |
+| `fakta-1` | Sampah plastik butuh ratusan tahun untuk terurai. Ayo pakai botol minum sendiri! | Leda | ✅ |
+| `fakta-2` | Kaleng bisa didaur ulang menjadi barang baru. | Leda | ✅ |
+| `fakta-3` | Bawa tas belanja kain supaya sampah plastik berkurang. | Leda | ✅ |
+| `fakta-4` | Sampah organik seperti kulit pisang bisa dijadikan kompos untuk tanaman. | Leda | ✅ |
+| `fakta-5` | Kertas bekas bisa didaur ulang. Pakai kedua sisi kertas, ya! | Leda | ✅ |
+| `fakta-6` | Sedotan plastik sering mencemari sungai dan laut. | Leda | ✅ |
+| `umpan-benar` | Benar! | Leda | ✅ |
+| `umpan-pilihannya` | Pilihannya: | Leda | ✅ |
+| `umpan-benar-hebat-kamu-tidak-m` | Benar! Hebat, kamu tidak menyerah. | Leda | ✅ |
+| `umpan-ups-bukan-itu` | Ups, bukan itu. | Leda | ✅ |
+| `umpan-lumayan` | Lumayan | Leda | ✅ |
+| `umpan-ups-tersandung` | Ups, tersandung! | Leda | ✅ |
 
 ## Prioritas 3
 

@@ -102,11 +102,11 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | P02 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
 | P03 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
 | P04 | Aoede (Tokoh perempuan) | tokoh | P1 | 3 | belum |
-| N02 | Leda (Narator) | narator | P2 | 20 | belum |
-| N03 | Leda (Narator) | narator | P2 | 8 | belum |
-| N04 | Leda (Narator) | instruksi | P2 | 20 | belum |
-| N05 | Leda (Narator) | instruksi | P2 | 20 | belum |
-| N06 | Leda (Narator) | instruksi | P2 | 3 | belum |
+| N02 | Leda (Narator) | narator | P2 | 20 | ✅ selesai |
+| N03 | Leda (Narator) | narator | P2 | 8 | ✅ selesai |
+| N04 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
+| N05 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
+| N06 | Leda (Narator) | instruksi | P2 | 3 | ✅ selesai |
 | N07 | Leda (Narator) | soal | P3 | 20 | belum |
 | N08 | Leda (Narator) | soal | P3 | 20 | belum |
 | N09 | Leda (Narator) | soal | P3 | 20 | belum |
@@ -527,159 +527,159 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### N02 (voice: Leda, gaya: narator)
 
 1. Kamu mendapat lencana Pemburu Koin  
-   <sub>lencana-pemburu-koin</sub>
+   <sub>lencana-pemburu-koin ✅</sub>
 2. Kamu mendapat lencana Bintang Sempurna  
-   <sub>lencana-bintang-sempurna</sub>
+   <sub>lencana-bintang-sempurna ✅</sub>
 3. Kamu mendapat lencana Sayang Hewan  
-   <sub>lencana-sayang-hewan</sub>
+   <sub>lencana-sayang-hewan ✅</sub>
 4. Kamu mendapat lencana Pesepeda Cilik  
-   <sub>lencana-pesepeda-cilik</sub>
+   <sub>lencana-pesepeda-cilik ✅</sub>
 5. Kamu mendapat lencana Pintar Membaca  
-   <sub>lencana-pintar-membaca</sub>
+   <sub>lencana-pintar-membaca ✅</sub>
 6. Kamu mendapat lencana Pemburu Huruf  
-   <sub>lencana-pemburu-huruf</sub>
+   <sub>lencana-pemburu-huruf ✅</sub>
 7. Kamu mendapat lencana Juara Petualang  
-   <sub>lencana-juara-petualang</sub>
+   <sub>lencana-juara-petualang ✅</sub>
 8. Kring kring! Ayo bonceng, kita bersepeda!  
-   <sub>sistem-1</sub>
+   <sub>sistem-1 ✅</sub>
 9. Selesaikan minimal tiga pos di level sebelumnya dulu, ya!  
-   <sub>sistem-2</sub>
+   <sub>sistem-2 ✅</sub>
 10. Upacara penaikan bendera Merah Putih. Hormat, grak!  
-   <sub>sistem-4</sub>
+   <sub>sistem-4 ✅</sub>
 11. Selamat! Kamu resmi menjadi Petualang Cilik Indonesia!  
-   <sub>sistem-5</sub>
+   <sub>sistem-5 ✅</sub>
 12. Selamat datang di Lemari Gaya! Pilih baju, topi, atau tas yang kamu suka.  
-   <sub>sistem-6</sub>
+   <sub>sistem-6 ✅</sub>
 13. Narasi menyala  
-   <sub>sistem-7</sub>
+   <sub>sistem-7 ✅</sub>
 14. Aku Kaka El! Ayo bertualang!  
-   <sub>pilih-el</sub>
+   <sub>pilih-el ✅</sub>
 15. Aku Kio! Ayo kita pergi!  
-   <sub>pilih-kio</sub>
+   <sub>pilih-kio ✅</sub>
 16. Kerbau senang makan rumput.  
-   <sub>makan-kerbau</sub>
+   <sub>makan-kerbau ✅</sub>
 17. Ayam senang makan jagung.  
-   <sub>makan-ayam</sub>
+   <sub>makan-ayam ✅</sub>
 18. Rusa senang makan wortel.  
-   <sub>makan-rusa</sub>
+   <sub>makan-rusa ✅</sub>
 19. Kambing senang makan daun.  
-   <sub>makan-kambing</sub>
+   <sub>makan-kambing ✅</sub>
 20. Kucing senang makan ikan.  
-   <sub>makan-kucing</sub>
+   <sub>makan-kucing ✅</sub>
 
 ### N03 (voice: Leda, gaya: narator)
 
 1. Gajah senang makan pisang.  
-   <sub>makan-gajah</sub>
+   <sub>makan-gajah ✅</sub>
 2. Jerapah senang makan daun akasia.  
-   <sub>makan-jerapah</sub>
+   <sub>makan-jerapah ✅</sub>
 3. Kelinci senang makan wortel.  
-   <sub>makan-kelinci</sub>
+   <sub>makan-kelinci ✅</sub>
 4. Kuda senang makan wortel.  
-   <sub>makan-kuda</sub>
+   <sub>makan-kuda ✅</sub>
 5. Burung merpati senang makan biji-bijian.  
-   <sub>makan-burung-merpati</sub>
+   <sub>makan-burung-merpati ✅</sub>
 6. Nyam nyam!  
-   <sub>makan-nyam-nyam</sub>
+   <sub>makan-nyam-nyam ✅</sub>
 7. Enak sekali!  
-   <sub>makan-enak-sekali</sub>
+   <sub>makan-enak-sekali ✅</sub>
 8. Terima kasih!  
-   <sub>makan-terima-kasih</sub>
+   <sub>makan-terima-kasih ✅</sub>
 
 ### N04 (voice: Leda, gaya: instruksi)
 
 1. Pasangkan hewan dengan makanannya.  
-   <sub>info-1</sub>
+   <sub>info-1 ✅</sub>
 2. Geser keranjang dan tangkap ikan yang membawa jawaban benar!  
-   <sub>info-2</sub>
+   <sub>info-2 ✅</sub>
 3. Pasangkan rambu dengan artinya.  
-   <sub>info-3</sub>
+   <sub>info-3 ✅</sub>
 4. Balon-balon lepas! Tangkap balon dengan jawaban benar.  
-   <sub>info-4</sub>
+   <sub>info-4 ✅</sub>
 5. Pasangkan makanan khas dengan daerah asalnya.  
-   <sub>info-5</sub>
+   <sub>info-5 ✅</sub>
 6. Jeruk berjatuhan dari gerobak! Tangkap jeruk dengan jawaban benar.  
-   <sub>info-6</sub>
+   <sub>info-6 ✅</sub>
 7. Cocokkan hewan dengan tempat tinggalnya. Buka dua kartu sekaligus.  
-   <sub>info-8</sub>
+   <sub>info-8 ✅</sub>
 8. Daun teh berterbangan! Tangkap daun dengan jawaban benar.  
-   <sub>info-9</sub>
+   <sub>info-9 ✅</sub>
 9. Pasangkan tarian dengan daerah asalnya.  
-   <sub>info-10</sub>
+   <sub>info-10 ✅</sub>
 10. Belum tepat. Coba sekali lagi!  
-   <sub>mini-1</sub>
+   <sub>mini-1 ✅</sub>
 11. Pilih dulu kartu di sebelah kiri.  
-   <sub>mini-2</sub>
+   <sub>mini-2 ✅</sub>
 12. Belum. Langkah mana yang lebih dulu?  
-   <sub>mini-3</sub>
+   <sub>mini-3 ✅</sub>
 13. Uangnya pas. Terima kasih!  
-   <sub>mini-4</sub>
+   <sub>mini-4 ✅</sub>
 14. Hebat! Semua tertangkap.  
-   <sub>mini-5</sub>
+   <sub>mini-5 ✅</sub>
 15. Tarik! Tim kita menang!  
-   <sub>mini-6</sub>
+   <sub>mini-6 ✅</sub>
 16. Susun menjadi kalimat yang benar  
-   <sub>mini-7</sub>
+   <sub>mini-7 ✅</sub>
 17. Seret potongan gambar ke tempat yang cocok di bingkai!  
-   <sub>mini-8</sub>
+   <sub>mini-8 ✅</sub>
 18. Belum cocok, coba tempat lain.  
-   <sub>mini-9</sub>
+   <sub>mini-9 ✅</sub>
 19. Ketuk potongan di samping kotak kosong untuk menggesernya.  
-   <sub>mini-10</sub>
+   <sub>mini-10 ✅</sub>
 20. Tekan lompat saat penanda ada di warna hijau!  
-   <sub>mini-11</sub>
+   <sub>mini-11 ✅</sub>
 
 ### N05 (voice: Leda, gaya: instruksi)
 
 1. Lomba satu: tekan gigit saat kerupuk tepat di depan mulut!  
-   <sub>mini-12</sub>
+   <sub>mini-12 ✅</sub>
 2. Ketuk langkah pertama.  
-   <sub>mini-14</sub>
+   <sub>mini-14 ✅</sub>
 3. Pilih satu kartu di kiri, lalu pasangannya di kanan.  
-   <sub>mini-15</sub>
+   <sub>mini-15 ✅</sub>
 4. Geser keranjang untuk menangkap jawaban yang benar!  
-   <sub>mini-16</sub>
+   <sub>mini-16 ✅</sub>
 5. Cocokkan pasangan kartunya. Buka dua kartu sekaligus.  
-   <sub>mini-17</sub>
+   <sub>mini-17 ✅</sub>
 6. Pungut 3 sampah, lalu keluar lewat gerbang di pojok kanan bawah.  
-   <sub>labirin-3</sub>
+   <sub>labirin-3 ✅</sub>
 7. Pungut 4 sampah, lalu keluar lewat gerbang di pojok kanan bawah.  
-   <sub>labirin-4</sub>
+   <sub>labirin-4 ✅</sub>
 8. Pungut 5 sampah, lalu keluar lewat gerbang di pojok kanan bawah.  
-   <sub>labirin-5</sub>
+   <sub>labirin-5 ✅</sub>
 9. Kamu juara 1!  
-   <sub>juara-1</sub>
+   <sub>juara-1 ✅</sub>
 10. Kamu juara 2!  
-   <sub>juara-2</sub>
+   <sub>juara-2 ✅</sub>
 11. Kamu juara 3!  
-   <sub>juara-3</sub>
+   <sub>juara-3 ✅</sub>
 12. Sampah plastik butuh ratusan tahun untuk terurai. Ayo pakai botol minum sendiri!  
-   <sub>fakta-1</sub>
+   <sub>fakta-1 ✅</sub>
 13. Kaleng bisa didaur ulang menjadi barang baru.  
-   <sub>fakta-2</sub>
+   <sub>fakta-2 ✅</sub>
 14. Bawa tas belanja kain supaya sampah plastik berkurang.  
-   <sub>fakta-3</sub>
+   <sub>fakta-3 ✅</sub>
 15. Sampah organik seperti kulit pisang bisa dijadikan kompos untuk tanaman.  
-   <sub>fakta-4</sub>
+   <sub>fakta-4 ✅</sub>
 16. Kertas bekas bisa didaur ulang. Pakai kedua sisi kertas, ya!  
-   <sub>fakta-5</sub>
+   <sub>fakta-5 ✅</sub>
 17. Sedotan plastik sering mencemari sungai dan laut.  
-   <sub>fakta-6</sub>
+   <sub>fakta-6 ✅</sub>
 18. Benar!  
-   <sub>umpan-benar</sub>
+   <sub>umpan-benar ✅</sub>
 19. Pilihannya:  
-   <sub>umpan-pilihannya</sub>
+   <sub>umpan-pilihannya ✅</sub>
 20. Benar! Hebat, kamu tidak menyerah.  
-   <sub>umpan-benar-hebat-kamu-tidak-m</sub>
+   <sub>umpan-benar-hebat-kamu-tidak-m ✅</sub>
 
 ### N06 (voice: Leda, gaya: instruksi)
 
 1. Ups, bukan itu.  
-   <sub>umpan-ups-bukan-itu</sub>
+   <sub>umpan-ups-bukan-itu ✅</sub>
 2. Lumayan  
-   <sub>umpan-lumayan</sub>
+   <sub>umpan-lumayan ✅</sub>
 3. Ups, tersandung!  
-   <sub>umpan-ups-tersandung</sub>
+   <sub>umpan-ups-tersandung ✅</sub>
 
 ### N07 (voice: Leda, gaya: soal)
 
