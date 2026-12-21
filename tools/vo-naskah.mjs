@@ -4,7 +4,7 @@ const ROOT = new URL('..', import.meta.url).pathname, R = ROOT + 'js/';
 const { LEVELS, TAMAN } = await import(R + 'levels.js');
 const Q = await import(R + 'questions.js');
 const { BANK, URUT } = await import(R + 'bank.js');
-const mis = fs.readFileSync(R + 'missions.js', 'utf8'), main = fs.readFileSync(R + 'main.js', 'utf8'), fauna = fs.readFileSync(R + 'fauna.js', 'utf8'), hur = fs.readFileSync(R + 'huruf.js', 'utf8');
+const mis = fs.readFileSync(R + 'missions.js', 'utf8'), main = fs.readFileSync(R + 'main.js', 'utf8') + fs.readFileSync(R + 'aktivitas.js', 'utf8'), fauna = fs.readFileSync(R + 'fauna.js', 'utf8'), hur = fs.readFileSync(R + 'huruf.js', 'utf8');
 // ambil data huruf.js tanpa menjalankan audio
 const H = await import('data:text/javascript,' + encodeURIComponent(hur.replace(/^import .*$/gm, '').replace(/export const HURUF_MISSIONS[^\n]*/, '') + '\nexport { KALIMAT, NAMA };'));
 const noEmo = s => s.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();

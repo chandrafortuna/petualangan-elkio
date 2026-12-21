@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210359';
+import * as P from './props.js?v=202612210418';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -524,6 +524,33 @@ const BUILD = {
       circle(cx, cz, 1.4);
       for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + 0.3; const lg = mesh(cyl(0.3, 0.3, 1.8, 10), mat('#7a5232'), cx + Math.cos(a) * 3.4, 0.3, cz + Math.sin(a) * 3.4); lg.rotation.set(0, -a, Math.PI / 2); root.add(lg); circle(cx + Math.cos(a) * 3.4, cz + Math.sin(a) * 3.4, 0.7); }
     }
+    // sanggar musik: pianika yang bisa dimainkan pemain
+    for (const [cx, cz, ry] of [[6, 4, Math.PI], [-6, 2, Math.PI], [26, 26, Math.PI], [-26, 22, Math.PI]]) {
+      if (!isFree(cx, cz, 3.4)) continue;
+      const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; root.add(g);
+      const tk = tex('tikar', 128, 128, (c, w, h) => { c.fillStyle = '#d9b46a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#a77a3a'; c.lineWidth = 3; for (let i = 0; i < w; i += 8) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke(); } c.strokeStyle = '#c0392b'; c.lineWidth = 8; c.strokeRect(6, 6, w - 12, h - 12); });
+      const tikar = mesh(new THREE.PlaneGeometry(6, 4.4), new THREE.MeshStandardMaterial({ map: tk, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4 }), 0, 0.03, 0, false); tikar.rotation.x = -Math.PI / 2; tikar.receiveShadow = true; g.add(tikar);
+      // papan latar
+      g.add(mesh(box(5.4, 2.2, 0.15), mat('#8a5a32'), 0, 1.6, -2.4)); for (const x of [-2.6, 2.6]) g.add(mesh(cyl(0.09, 0.1, 2.7, 6), mat('#6b4226'), x, 1.35, -2.4));
+      const bs = K.textPlane('SANGGAR MUSIK', { w: 4.2, h: 0.8, bg: '#6b4226', border: '#f2c14e', font: 'bold 54px "Baloo 2", sans-serif' }); bs.position.set(0, 2.25, -2.3); g.add(bs);
+      const nt = K.textPlane('♪ Ayo main pianika! ♫', { w: 3.6, h: 0.55, bg: '#fff6dd', fg: '#6b4226', border: '#f2c14e', font: 'bold 44px "Baloo 2", sans-serif' }); nt.position.set(0, 1.4, -2.3); g.add(nt);
+      // meja kecil + pianika
+      g.add(mesh(box(1.5, 0.08, 0.7), mat('#a0703f'), 0, 0.8, -0.6)); for (const [a, b] of [[-0.65, -0.9], [0.65, -0.9], [-0.65, -0.3], [0.65, -0.3]]) g.add(mesh(cyl(0.04, 0.04, 0.8, 5), mat('#6b4226'), a, 0.4, b));
+      const keysTex = tex('pianikaKeys', 256, 32, (c, w, h) => { c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#555'; c.lineWidth = 1.5; for (let i = 0; i <= 17; i++) { const x = i * w / 17; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.fillStyle = '#111'; for (let i = 0; i < 17; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) c.fillRect((i + 0.65) * w / 17, 0, w / 17 * 0.7, h * 0.6); });
+      const body = mesh(box(1.2, 0.1, 0.32), [mat('#e63b2e'), mat('#e63b2e'), new THREE.MeshStandardMaterial({ map: keysTex, roughness: 0.5 }), mat('#e63b2e'), mat('#e63b2e'), mat('#e63b2e')], 0, 0.9, -0.55); g.add(body);
+      const tube = mesh(new THREE.TorusGeometry(0.22, 0.02, 6, 16, Math.PI), mat('#f5f5f5'), -0.72, 0.98, -0.55); tube.rotation.set(0, Math.PI / 2, Math.PI / 2); g.add(tube);
+      // tiang partitur
+      g.add(mesh(cyl(0.025, 0.03, 1.2, 5), mat('#333333'), 1.3, 0.6, -0.9)); const sh = mesh(box(0.6, 0.45, 0.03), mat('#fffbe6'), 1.3, 1.25, -0.88); sh.rotation.x = -0.35; g.add(sh);
+      // kayu duduk penonton
+      for (const x of [-2, 2]) { const lg = mesh(cyl(0.25, 0.25, 1.2, 8), mat('#7a5232'), x, 0.25, 1.6); lg.rotation.z = Math.PI / 2; g.add(lg); }
+      const toW = (lx, lz) => [cx + lx * Math.cos(ry) + lz * Math.sin(ry), cz - lx * Math.sin(ry) + lz * Math.cos(ry)];
+      const [mx, mz] = toW(0, -0.6); circle(mx, mz, 0.9); const [px, pz] = toW(1.3, -0.9); circle(px, pz, 0.25);
+      for (const x of [-2, 2]) { const [lx, lz] = toW(x, 1.6); circle(lx, lz, 0.6); }
+      const [sx0, sz0] = toW(0, -2.4); circle(sx0, sz0, 0.4); const [a1, b1] = toW(-2.6, -2.4), [a2, b2] = toW(2.6, -2.4); K.wall ? K.wall(a1, b1, a2, b2) : (circle(a1, b1, 0.3), circle(a2, b2, 0.3));
+      const [ax, az] = toW(0, 0.6);
+      K.addAct({ type: 'pianika', x: ax, z: az, r: 2, label: '🎹 Main pianika', face: Math.atan2(mx - ax, mz - az) });
+      break;
+    }
     // tiang bendera merah putih & bendera pramuka
     K.addFlagPole(7, -11, 7);
     { const t = tex('tunas', 128, 86, (g, w, h) => { g.fillStyle = '#8a7a4a'; g.fillRect(0, 0, w, h); g.fillStyle = '#f2d27a'; g.beginPath(); g.ellipse(64, 46, 16, 22, 0, 0, 7); g.fill(); g.fillStyle = '#3f7d3a'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(64 + s * 10, 22, 6, 16, s * 0.6, 0, 7); g.fill(); } }, '');
@@ -749,8 +776,12 @@ const BUILD = {
     H.pave(-26, -14, -33, -22, 'basket', (g, w, h) => { g.fillStyle = '#e8743b'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12); g.beginPath(); g.arc(w / 2, h - 6, 70, Math.PI, 0); g.stroke(); }, 12, 0.02);
     const hoop = P.makeProp(add => { add(cyl(0.1, 0.12, 3.2, 8), mat('#3a3f45'), [0, 1.6, 0]); add(box(1.6, 1.1, 0.08), mat('#ffffff'), [0, 3.3, 0.25]); add(new THREE.TorusGeometry(0.28, 0.03, 6, 16), mat('#e63b2e'), [0, 3, 0.6], [Math.PI / 2, 0, 0]); });
     put(hoop, -20, -33.4, 0, 1, 0.3);
-    const ball = mesh(new THREE.SphereGeometry(0.24, 14, 10), mat('#d9652b'), -20, 0.24, -27); root.add(ball);
-    updaters.push((dt, t) => { const k = (t * 0.6) % 1; ball.position.set(-20 + Math.sin(t * 0.7) * 3, 0.24 + Math.abs(Math.sin(t * 5)) * 1.1, -26 + Math.cos(t * 0.5) * 2); });
+    const ballTex = tex('bola', 128, 64, (g, w, h) => { g.fillStyle = '#e0712f'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2a1a10'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); for (const x of [w / 4, w * 3 / 4]) { g.moveTo(x, 0); g.lineTo(x, h); } g.stroke(); });
+    const ball = mesh(new THREE.SphereGeometry(0.24, 16, 12), new THREE.MeshStandardMaterial({ map: ballTex, roughness: 0.7 }), -20, 0.24, -26); root.add(ball);
+    // jaring ring (kerucut terbuka) supaya terlihat bola masuk
+    const net = mesh(new THREE.CylinderGeometry(0.28, 0.18, 0.45, 12, 1, true), new THREE.MeshStandardMaterial({ color: '#ffffff', wireframe: true }), -20, 2.78, -32.8, false); root.add(net);
+    // lapangan basket bisa dimainkan: lempar bola ke ring
+    K.addAct({ type: 'basket', x: -20, z: -27, x0: -25.5, x1: -14.5, z0: -31.5, z1: -22.5, label: '🏀 Main basket', hoop: new THREE.Vector3(-20, 3, -32.8), ball, net, rest: new THREE.Vector3(-20, 0.24, -26), board: -33.15 });
     // ---------- pancuran air anak (kanan haluan) ----------
     H.pave(14, 25, -32, -22, 'splash', (g, w, h) => { g.fillStyle = '#8fd8f7'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(30 + (i % 3) * 98, 30 + Math.floor(i / 3) * 98, 14, 0, 6.3); g.fill(); } }, 11, 0.02);
     const jets = [];

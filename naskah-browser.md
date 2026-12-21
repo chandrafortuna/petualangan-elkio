@@ -9,7 +9,7 @@ Ada **4 pengisi suara**. Setiap batch hanya memakai satu suara dan satu gaya:
 | L01, L02, … | Tokoh laki-laki | **Puck** | Pak, Kakek, Mbah, Kak (laki-laki) |
 | P01, P02, … | Tokoh perempuan | **Aoede** | Bu, Nenek, Kak (perempuan) selain Bu Guru |
 
-Total **60 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
+Total **61 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
 Urutan yang disarankan ada di tabel "Ringkasan batch": mulai dari prioritas 1.
 
 ## Cara pakai (untuk Papap)
@@ -108,6 +108,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | N05 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
 | N06 | Leda (Narator) | instruksi | P2 | 3 | ✅ selesai |
 | N27 | Leda (Narator) | narator | P2 | 3 | belum |
+| N28 | Leda (Narator) | narator | P2 | 2 | belum |
 | N07 | Leda (Narator) | soal | P3 | 20 | belum |
 | N08 | Leda (Narator) | soal | P3 | 20 | belum |
 | N09 | Leda (Narator) | soal | P3 | 20 | belum |
@@ -690,6 +691,13 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>sistem-9</sub>
 3. Ayo naik, aku dorong gerobaknya!  
    <sub>sistem-10</sub>
+
+### N28 (voice: Leda, gaya: narator)
+
+1. Hebat! Lagunya merdu sekali!  
+   <sub>sistem-12</sub>
+2. Hebat! Kamu jago main basket!  
+   <sub>sistem-13</sub>
 
 ### N07 (voice: Leda, gaya: soal)
 

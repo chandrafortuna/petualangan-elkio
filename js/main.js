@@ -1,12 +1,13 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612210359';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210359';
-import { buildWorld } from './world.js?v=202612210359';
-import { LEVELS, TAMAN } from './levels.js?v=202612210359';
+import { buildCharacter, HEROES } from './character.js?v=202612210418';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210418';
+import { buildWorld } from './world.js?v=202612210418';
+import { LEVELS, TAMAN } from './levels.js?v=202612210418';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612210359';
-import { nama } from './huruf.js?v=202612210359';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice } from './audio.js?v=202612210359';
+import { runMission, Ctx } from './missions.js?v=202612210418';
+import { nama } from './huruf.js?v=202612210418';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210418';
+import { playPianika, playBasket } from './aktivitas.js?v=202612210418';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -203,6 +204,16 @@ function doAction() {
   else if (a.type === 'bike') getOn(a.bike);
   else if (a.type === 'off') getOff();
   else if (a.type === 'hunt') startHunt();
+  else if (a.type === 'act') startAct(a.act);
+}
+// aktivitas bebas: pianika, basket
+async function startAct(act) {
+  mode = 'busy'; keys.clear(); player.speed = 0; $('btn-talk').classList.remove('show'); arrow.visible = false;
+  clearTimeout(hintTimer); $('hint').classList.remove('show'); stopSpeak();
+  const api = { THREE, act, player, hero, buddy, cam, camera, diff: save.diff, sfx, speak, noteOn, confetti, setCine: f => { cine = f; } };
+  if (act.type === 'pianika') await playPianika(api); else if (act.type === 'basket') await playBasket(api);
+  cine = null; stopSpeak(); cam.dist = Math.max(cam.dist, 6);
+  if (mode === 'busy') mode = 'play';
 }
 function getOn(b) {
   const yaw0 = b.root.rotation.y, x0 = b.x, z0 = b.z;
@@ -386,9 +397,10 @@ function updatePlay(dt) {
   const E = isTouch ? '' : ' (E)';
   if (nearPost) { nearAct = { type: 'post', post: nearPost }; tb.textContent = `Bicara dengan ${nearPost.npc.opts.name}${E}`; }
   else {
-    let bp = null, bd = 1e9;
+    let bp = null, bd = 1e9, ac = null;
     for (const p of world.pets || []) { const d = Math.hypot(p.x - player.pos.x, p.z - player.pos.z); if (d < p.info.r * p.root.scale.x + 0.6 && d < bd) { bd = d; bp = p; } }
     if (bp) { nearAct = { type: 'pet', pet: bp }; tb.textContent = `${bp.info.food} Beri makan ${bp.info.name}${E}`; }
+    else if (!riding && (ac = (world.acts || []).find(a => a.x0 != null ? player.pos.x > a.x0 && player.pos.x < a.x1 && player.pos.z > a.z0 && player.pos.z < a.z1 : Math.hypot(a.x - player.pos.x, a.z - player.pos.z) < a.r))) { nearAct = { type: 'act', act: ac }; tb.textContent = `${ac.label}${E}`; }
     else if (riding) { nearAct = { type: 'off' }; tb.textContent = `${riding.V.off}${E}`; }
     else if (huntReady()) { nearAct = { type: 'hunt' }; tb.textContent = `🎈 Susun huruf${E}`; }
     else {

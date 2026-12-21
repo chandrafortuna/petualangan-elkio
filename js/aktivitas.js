@@ -1,0 +1,173 @@
+// Aktivitas bebas di dalam level: main pianika (perkemahan) dan lempar bola basket (kapal pesiar).
+// Dipanggil dari main.js dengan api = { THREE, act, player, hero, buddy, cam, camera, diff, sfx, speak, noteOn, confetti, setCine, save, persist }.
+
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+// ---------------- PIANIKA ----------------
+// tuts putih G3..E5 (13 tuts), angka not: titik bawah = oktaf rendah, titik atas = oktaf tinggi
+const WHITE = [
+  ['5', -1, 'sol', 196.0], ['6', -1, 'la', 220.0], ['7', -1, 'si', 246.94],
+  ['1', 0, 'do', 261.63], ['2', 0, 're', 293.66], ['3', 0, 'mi', 329.63], ['4', 0, 'fa', 349.23], ['5', 0, 'sol', 392.0], ['6', 0, 'la', 440.0], ['7', 0, 'si', 493.88],
+  ['1', 1, 'do', 523.25], ['2', 1, 're', 587.33], ['3', 1, 'mi', 659.25],
+];
+// tuts hitam: [di antara tuts putih i dan i+1, frekuensi]
+const BLACK = [[0, 207.65], [1, 233.08], [3, 277.18], [4, 311.13], [6, 369.99], [7, 415.3], [8, 466.16], [10, 554.37], [11, 622.25]];
+const angka = i => WHITE[i][0] + (WHITE[i][1] < 0 ? '\u0323' : WHITE[i][1] > 0 ? '\u0307' : '');
+// lagu: indeks tuts putih, -1 = jeda baris
+const n = s => s.split(' ').map(t => t === '|' ? -1 : ({ '5.': 0, '6.': 1, '7.': 2, '1': 3, '2': 4, '3': 5, '4': 6, '5': 7, '6': 8, '7': 9, "1'": 10, "2'": 11, "3'": 12 })[t]);
+const SONGS = [
+  { name: 'Tangga Nada', notes: n("1 2 3 4 5 6 7 1' | 1' 7 6 5 4 3 2 1") },
+  { name: 'Bintang Kelap-Kelip', notes: n('1 1 5 5 6 6 5 | 4 4 3 3 2 2 1 | 5 5 4 4 3 3 2 | 5 5 4 4 3 3 2 | 1 1 5 5 6 6 5 | 4 4 3 3 2 2 1') },
+  { name: 'Lagu Gembira', notes: n('3 3 4 5 5 4 3 2 | 1 1 2 3 3 2 2 | 3 3 4 5 5 4 3 2 | 1 1 2 3 2 1 1') },
+  { name: 'Selamat Ulang Tahun', notes: n('5. 5. 6. 5. 1 7. | 5. 5. 6. 5. 2 1 | 5. 5. 5 3 1 7. 6. | 4 4 3 1 2 1') },
+];
+const KEYMAP = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight', 'Backslash'];
+
+export function playPianika(api) {
+  const { act, player, hero, buddy, cam, sfx, speak, noteOn, confetti } = api;
+  player.yaw = act.face; hero.root.rotation.y = act.face; cam.yaw = act.face; cam.pitch = 0.62; cam.dist = 4.6;
+  const ov = el('div', 'act-panel pianika');
+  ov.innerHTML = `<div class="act-top"><b>🎹 Pianika</b><span class="act-msg">Tekan tuts untuk bermain. Pilih lagu supaya ada petunjuk tuts kuning.</span><button class="btn act-close">Selesai</button></div>
+    <div class="pk-songs"><button class="chip on" data-s="-1">Main Bebas</button>${SONGS.map((s, i) => `<button class="chip" data-s="${i}">${s.name}</button>`).join('')}</div>
+    <div class="pk-score"></div><div class="pk-keys"></div>`;
+  document.body.appendChild(ov); document.body.classList.add('acting');
+  const msg = ov.querySelector('.act-msg'), scoreEl = ov.querySelector('.pk-score'), kb = ov.querySelector('.pk-keys');
+  const wk = WHITE.map((w, i) => { const k = el('div', 'pk-w', `<b>${angka(i)}</b><small>${w[2]}</small>`); k.dataset.i = i; kb.appendChild(k); return k; });
+  BLACK.forEach(([i, f]) => { const k = el('div', 'pk-b'); k.style.left = `calc(8px + (100% - 16px) * ${((i + 1) - 0.3) / WHITE.length})`; k.style.width = `calc((100% - 16px) * ${0.6 / WHITE.length})`; k.dataset.f = f; kb.appendChild(k); });
+  let song = -1, pos = 0, done = false;
+  const renderScore = () => {
+    if (song < 0) { scoreEl.innerHTML = ''; wk.forEach(k => k.classList.remove('next')); return; }
+    const S = SONGS[song].notes; let html = '', j = 0;
+    S.forEach((x, idx) => { if (x < 0) { html += '<span class="bar">|</span>'; return; } html += `<span class="${idx < pos ? 'ok' : idx === pos ? 'cur' : ''}">${angka(x)}</span>`; j++; });
+    scoreEl.innerHTML = html;
+    wk.forEach(k => k.classList.toggle('next', +k.dataset.i === S[pos]));
+  };
+  const skipBars = () => { const S = SONGS[song].notes; while (S[pos] === -1) pos++; };
+  ov.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    sfx('click'); ov.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    song = +b.dataset.s; pos = 0;
+    msg.textContent = song < 0 ? 'Main bebas! Coba buat lagumu sendiri.' : `Lagu "${SONGS[song].name}". Tekan tuts yang berwarna kuning.`;
+    renderScore();
+  });
+  let cheerT = 0;
+  const played = i => {
+    if (Math.random() < 0.15 && cheerT <= 0) { hero.cheer(0.6); cheerT = 1; }
+    if (song < 0) return;
+    const S = SONGS[song].notes;
+    if (i !== S[pos]) return;
+    pos++; skipBars();
+    if (pos >= S.length) {
+      const nm = SONGS[song].name; song = -1; pos = 0;
+      ov.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.s === '-1'));
+      msg.textContent = `Hebat! Kamu selesai memainkan "${nm}". Pilih lagu lain atau main bebas.`;
+      setTimeout(() => { sfx('star'); hero.cheer(2); buddy.cheer(2); confetti(50); }, 350);
+      speak('Hebat! Lagunya merdu sekali!');
+    }
+    renderScore();
+  };
+  // tuts: tekan = bunyi, lepas = berhenti (bisa beberapa jari sekaligus)
+  const held = new Map();
+  const press = (key, f, i, id) => { if (held.has(id)) return; key.classList.add('down'); held.set(id, { key, off: noteOn(f) }); if (i != null) played(i); };
+  const release = id => { const h = held.get(id); if (!h) return; h.off(); h.key.classList.remove('down'); held.delete(id); };
+  kb.addEventListener('pointerdown', e => {
+    const k = e.target.closest('.pk-w,.pk-b'); if (!k) return; e.preventDefault();
+    if (k.classList.contains('pk-w')) press(k, WHITE[+k.dataset.i][3], +k.dataset.i, e.pointerId); else press(k, +k.dataset.f, null, e.pointerId);
+  });
+  const up = e => release(e.pointerId);
+  kb.addEventListener('pointerup', up); kb.addEventListener('pointercancel', up); kb.addEventListener('pointerleave', up);
+  const kd = e => { const i = KEYMAP.indexOf(e.code); if (i >= 0 && !e.repeat) { e.preventDefault(); press(wk[i], WHITE[i][3], i, e.code); } if (e.code === 'Escape') close(); };
+  const ku = e => release(e.code);
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  let close;
+  const finished = new Promise(r => { close = () => { if (done) return; done = true; sfx('click'); [...held.keys()].forEach(release); removeEventListener('keydown', kd); removeEventListener('keyup', ku); ov.remove(); document.body.classList.remove('acting'); r(); }; });
+  ov.querySelector('.act-close').onclick = close;
+  const tick = setInterval(() => { cheerT -= 0.25; }, 250);
+  return finished.then(() => clearInterval(tick));
+}
+
+// ---------------- BASKET ----------------
+const SPOTS = [[0, 5], [-3.2, 4.6], [3.2, 4.6], [0, 6.8], [-4.4, 3], [4.4, 3]]; // posisi lempar relatif terhadap ring (dx, jarak ke depan)
+export function playBasket(api) {
+  const { THREE, act, player, hero, buddy, sfx, speak, confetti, setCine, diff } = api;
+  const { hoop, ball, net, rest } = act;
+  const ZONE = { mudah: 0.17, sedang: 0.12, sulit: 0.08 }[diff] || 0.12, SPEED = { mudah: 2.0, sedang: 2.6, sulit: 3.2 }[diff] || 2.6;
+  const ov = el('div', 'act-panel basket');
+  ov.innerHTML = `<div class="act-top"><b>🏀 Basket</b><span class="act-msg">Tekan Lempar saat jarum ada di hijau!</span><button class="btn act-close">Selesai</button></div>
+    <div class="bk-row"><div class="bk-score">Masuk <b class="bk-in">0</b> · Lempar <b class="bk-n">0</b></div>
+    <div class="bk-meter"><div class="bk-zone"></div><div class="bk-needle"></div></div>
+    <button class="btn big bk-throw">🏀 Lempar!</button></div>`;
+  document.body.appendChild(ov); document.body.classList.add('acting');
+  const msg = ov.querySelector('.act-msg'), needle = ov.querySelector('.bk-needle'), zone = ov.querySelector('.bk-zone'), btn = ov.querySelector('.bk-throw');
+  const IDEAL = 0.62;
+  zone.style.left = (IDEAL - ZONE) * 100 + '%'; zone.style.width = ZONE * 200 + '%';
+  let spot = 0, made = 0, tries = 0, streak = 0, state = 'aim', t = 0, power = 0, fly = null, done = false, netT = 0;
+  const hand = new THREE.Vector3(), tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+  const sc = hero.root.scale.x;
+  // pemain pindah ke titik lempar, menghadap ring
+  const goSpot = () => {
+    const [dx, dz] = SPOTS[spot % SPOTS.length];
+    player.pos.set(hoop.x + dx, player.pos.y, hoop.z + dz); player.yaw = Math.atan2(hoop.x - player.pos.x, hoop.z - player.pos.z);
+    hero.root.position.copy(player.pos); hero.root.rotation.y = player.yaw;
+    buddy.root.position.set(player.pos.x + Math.cos(player.yaw) * 1.6 + Math.sin(player.yaw) * -0.8, player.pos.y, player.pos.z - Math.sin(player.yaw) * 1.6 + Math.cos(player.yaw) * -0.8);
+    buddy.root.rotation.y = player.yaw;
+  };
+  const handPos = () => hand.set(player.pos.x + Math.sin(player.yaw) * 0.42, player.pos.y + 1.15 * sc, player.pos.z + Math.cos(player.yaw) * 0.42);
+  goSpot(); handPos(); ball.position.copy(hand);
+  camPos.set(player.pos.x - Math.sin(player.yaw) * 4.2, player.pos.y + 2.6, player.pos.z - Math.cos(player.yaw) * 4.2);
+  setCine(dt => {
+    t += dt;
+    const want = tmp.set(player.pos.x - Math.sin(player.yaw) * 4.2 + Math.cos(player.yaw) * 1.2, player.pos.y + 2.6, player.pos.z - Math.cos(player.yaw) * 4.2 - Math.sin(player.yaw) * 1.2);
+    camPos.lerp(want, Math.min(1, dt * 3)); api.camera.position.copy(camPos);
+    camLook.set((player.pos.x + hoop.x) / 2, 2.2, (player.pos.z + hoop.z) / 2); api.camera.lookAt(camLook);
+    if (state === 'aim') {
+      power = (1 - Math.cos(t * SPEED)) / 2; needle.style.left = power * 100 + '%';
+      handPos(); ball.position.lerp(hand, Math.min(1, dt * 10)); ball.position.y += Math.sin(t * 9) * 0.004;
+    } else if (state === 'fly') {
+      fly.k += dt / fly.T; const k = Math.min(1, fly.k);
+      ball.position.lerpVectors(fly.a, fly.b, k); ball.position.y += fly.h * 4 * k * (1 - k);
+      ball.rotation.x -= dt * 8;
+      if (k >= 1) {
+        state = 'fall';
+        if (fly.ok) { fly.v = new THREE.Vector3(0, -2.5, 0); netT = 0.5; scored(); }
+        else { // memantul dari ring / papan
+          const u = tmp.set(fly.b.x - fly.a.x, 0, fly.b.z - fly.a.z).normalize();
+          fly.v = new THREE.Vector3(-u.x * 2.2 + (Math.random() - 0.5) * 2.5, 1.8, -u.z * 2.2 + (Math.random() - 0.5) * 1.5); sfx('click'); missed(fly.err);
+        }
+        fly.t = 0;
+      }
+    } else if (state === 'fall') {
+      fly.t += dt; fly.v.y -= 9.8 * dt; ball.position.addScaledVector(fly.v, dt); ball.rotation.x -= dt * 5;
+      if (ball.position.y < 0.24) { ball.position.y = 0.24; fly.v.y = Math.abs(fly.v.y) * 0.55; fly.v.x *= 0.8; fly.v.z *= 0.8; if (fly.v.y > 1) sfx('step'); }
+      if (fly.t > 1.5) { state = 'back'; fly.t = 0; }
+    } else if (state === 'back') {
+      handPos(); ball.position.lerp(hand, Math.min(1, dt * 4)); fly.t += dt;
+      if (fly.t > 0.7) { state = 'aim'; t = Math.random() * 3; btn.disabled = false; }
+    }
+    if (netT > 0) { netT -= dt; net.scale.set(1, 1 + Math.sin(netT * 30) * 0.25 * netT * 2, 1); } else net.scale.set(1, 1, 1);
+  });
+  const upd = () => { ov.querySelector('.bk-in').textContent = made; ov.querySelector('.bk-n').textContent = tries; };
+  const scored = () => {
+    made++; streak++; upd(); sfx('coin'); hero.cheer(1.5); buddy.cheer(1.5);
+    msg.textContent = streak >= 3 ? `Masuk ${streak} kali berturut-turut! Hebat!` : 'Masuk! 🏀 Pindah ke tempat lain, ya.';
+    if (streak === 3 || made === 10) { confetti(50); sfx('win'); }
+    if (made === 5) speak('Hebat! Kamu jago main basket!');
+    spot++; setTimeout(() => { if (!done && state !== 'fly') goSpot(); }, 1500);
+  };
+  const missed = err => { streak = 0; msg.textContent = err < 0 ? 'Kurang kuat! Tunggu jarum sampai ke hijau.' : 'Terlalu kuat! Lempar sedikit lebih cepat.'; };
+  const throwBall = () => {
+    if (state !== 'aim' || done) return;
+    state = 'fly'; btn.disabled = true; tries++; upd(); sfx('jump'); hero.cheer(0.5);
+    const err = power - IDEAL, ok = Math.abs(err) <= ZONE;
+    const a = ball.position.clone(), b = hoop.clone(); b.y += 0.05;
+    if (!ok) { const u = tmp.set(hoop.x - a.x, 0, hoop.z - a.z).normalize(); const off = Math.max(-1.4, Math.min(0.38, err * 2.4)); b.x += u.x * off; b.z += u.z * off; b.y += err > 0 ? 0.35 : -0.05; }
+    const d = Math.hypot(b.x - a.x, b.z - a.z);
+    fly = { a, b, ok, err, k: 0, T: 0.7 + d * 0.045, h: 1.3 + d * 0.12 };
+  };
+  btn.onclick = throwBall;
+  const kd = e => { if (e.code === 'Space' || e.code === 'KeyE' || e.code === 'Enter') { e.preventDefault(); throwBall(); } if (e.code === 'Escape') close(); };
+  addEventListener('keydown', kd);
+  let close;
+  const finished = new Promise(r => { close = () => { if (done) return; done = true; sfx('click'); removeEventListener('keydown', kd); ov.remove(); document.body.classList.remove('acting'); setCine(null); ball.position.copy(rest); net.scale.set(1, 1, 1); r({ made, tries }); }; });
+  ov.querySelector('.act-close').onclick = close;
+  return finished;
+}

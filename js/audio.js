@@ -1,5 +1,5 @@
 // Musik latar & efek suara sintetis (Web Audio) + narasi suara (file suara bila ada, selain itu speechSynthesis)
-import { VO } from './vo.js?v=202612210359';
+import { VO } from './vo.js?v=202612210418';
 let ctx = null, master = null, musicGain = null, sfxGain = null;
 let musicOn = true, voiceOn = true;
 let seqTimer = null, song = null, step = 0, nextTime = 0;
@@ -52,6 +52,20 @@ function tone(freq, t, dur, type = 'triangle', vol = 0.3, dest = sfxGain, slide 
   g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.02);
+}
+// nada pianika (alat musik tiup berlidah): ditahan selama tuts ditekan, kembalikan fungsi untuk melepas
+export function noteOn(freq) {
+  initAudio(); if (!ctx) return () => { };
+  const t = ctx.currentTime, g = ctx.createGain(), f = ctx.createBiquadFilter();
+  f.type = 'lowpass'; f.frequency.value = Math.min(5200, freq * 6); f.Q.value = 0.7;
+  const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+  o1.type = 'square'; o2.type = 'sawtooth'; o1.frequency.value = freq; o2.frequency.value = freq * 1.003;
+  lfo.frequency.value = 5.2; lg.gain.value = freq * 0.004; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+  const m2 = ctx.createGain(); m2.gain.value = 0.5; o2.connect(m2); m2.connect(f); o1.connect(f); f.connect(g); g.connect(sfxGain);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.04); g.gain.exponentialRampToValueAtTime(0.16, t + 0.25);
+  [o1, o2, lfo].forEach(o => o.start(t));
+  let off = false;
+  return () => { if (off) return; off = true; const e = ctx.currentTime; g.gain.cancelScheduledValues(e); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), e); g.gain.exponentialRampToValueAtTime(0.0001, e + 0.12); [o1, o2, lfo].forEach(o => o.stop(e + 0.15)); };
 }
 function noise(t, dur, vol = 0.2, dest = sfxGain, hp = 4000) {
   if (!ctx) return;

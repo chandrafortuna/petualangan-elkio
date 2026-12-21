@@ -294,3 +294,34 @@ body.touch #joy,body.touch .jump{display:block}
 .hhelp{font-size:18px}
 .hword{font:800 34px "Baloo 2",sans-serif;color:#17324d;margin:4px 0}
 #modal .hpic{text-align:center}
+
+/* ---------- aktivitas: pianika & basket ---------- */
+body.acting #joy,body.acting #btn-jump,body.acting #btn-talk{display:none!important}
+.act-panel{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));width:min(980px,calc(100% - 16px));background:rgba(255,250,240,.96);border-radius:22px;box-shadow:0 8px 0 rgba(23,50,77,.25),0 10px 30px rgba(0,0,0,.25);padding:10px 12px 12px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.act-top{display:flex;align-items:center;gap:10px}
+.act-top>b{font-size:22px;white-space:nowrap}
+.act-msg{flex:1;font-size:16px;line-height:1.15;font-weight:600}
+.act-close{min-height:42px;padding:6px 16px;font-size:16px}
+.pk-songs{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px;box-shadow:0 3px 0 #b9c7d4;min-height:36px}
+.chip.on{background:var(--sky);color:#fff;box-shadow:0 3px 0 #1f7fb5}
+.pk-score{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:20px;font-weight:800;min-height:0;justify-content:center}
+.pk-score:empty{display:none}
+.pk-score span{opacity:.45}.pk-score span.ok{opacity:1;color:#2fa36a}.pk-score span.cur{opacity:1;color:#fff;background:var(--red);border-radius:8px;padding:0 6px}
+.pk-score .bar{opacity:.3}
+.pk-keys{position:relative;display:flex;height:clamp(110px,26vh,190px);background:#c62828;border-radius:12px;padding:8px 8px 10px;touch-action:none}
+.pk-w{flex:1;background:linear-gradient(#fff,#f1f1f1);border:1px solid #999;border-radius:0 0 8px 8px;margin:0 1px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;cursor:pointer;transition:background .05s}
+.pk-w b{font-size:clamp(16px,3.2vw,26px);line-height:1}
+.pk-w small{font-size:12px;opacity:.6}
+.pk-w.next{background:linear-gradient(#fff3a6,#ffd23f);animation:pkPulse .7s ease-in-out infinite}
+.pk-w.down{background:#9fd8ff!important;transform:translateY(2px)}
+.pk-b{position:absolute;top:8px;height:58%;background:linear-gradient(#333,#111);border-radius:0 0 6px 6px;z-index:2;cursor:pointer}
+.pk-b.down{background:#3f6fa0}
+@keyframes pkPulse{50%{box-shadow:inset 0 -10px 0 #f2a900}}
+.bk-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bk-score{font-size:18px;font-weight:700;white-space:nowrap}
+.bk-score b{font-size:24px;color:var(--red)}
+.bk-meter{position:relative;flex:1;min-width:180px;height:30px;background:linear-gradient(90deg,#9fd8ff,#ffd23f 50%,#ff8a3d);border-radius:999px;border:3px solid var(--ink);overflow:hidden}
+.bk-zone{position:absolute;top:0;bottom:0;background:#3cb44b;opacity:.9}
+.bk-needle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.bk-throw:disabled{opacity:.5}
