@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **122 dari 1029 kalimat**.
+Sudah bersuara: **230 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -117,8 +117,8 @@ Gaya: **Tokoh** (`tokoh`)
 | `L1-P1-1` | Halo, anak pintar! Panen tahun ini melimpah sekali. | Puck | ✅ |
 | `L1-P1-2` | Bantu Bapak menghitung hasil panen, ya. Jawab dengan teliti! | Puck | ✅ |
 | `L1-P1-win` | Wah, hitunganmu tepat semua. Terima kasih, Nak! | Puck | ✅ |
-| `L1-P2-1` | Selamat datang di sekolah kami! | Sulafat |  |
-| `L1-P2-2` | Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar! | Sulafat |  |
+| `L1-P2-1` | Selamat datang di sekolah kami! | Sulafat | ✅ |
+| `L1-P2-2` | Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar! | Sulafat | ✅ |
 | `L1-P2-win` | Hebat! Kamu pandai berbahasa Indonesia. | Sulafat |  |
 | `L1-P3-1` | Kakek punya gambar rumah adat, tapi potongannya teracak. | Puck | ✅ |
 | `L1-P3-2` | Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu. | Puck | ✅ |
@@ -126,51 +126,51 @@ Gaya: **Tokoh** (`tokoh`)
 | `L1-P4-1` | Halo! Aku mengurus sapi, kambing, dan ayam di desa ini. | Puck | ✅ |
 | `L1-P4-2` | Seberapa banyak yang kamu tahu tentang hewan ternak dan sawah? | Puck | ✅ |
 | `L1-P4-win` | Pintar! Kamu cocok jadi peternak cilik. | Puck | ✅ |
-| `L1-P5-1` | Nak, Ibu sedang mengajari cara menanam padi. | Aoede |  |
-| `L1-P5-2` | Susun langkah-langkahnya dari yang pertama sampai terakhir, ya. | Aoede |  |
-| `L1-P5-win` | Betul semua! Sekarang kamu tahu dari mana nasi berasal. | Aoede |  |
+| `L1-P5-1` | Nak, Ibu sedang mengajari cara menanam padi. | Aoede | ✅ |
+| `L1-P5-2` | Susun langkah-langkahnya dari yang pertama sampai terakhir, ya. | Aoede | ✅ |
+| `L1-P5-win` | Betul semua! Sekarang kamu tahu dari mana nasi berasal. | Aoede | ✅ |
 | `L2-P1-1` | Halo, penjelajah cilik! Aku penjaga hutan ini. | Puck | ✅ |
 | `L2-P1-2` | Di hutan banyak hewan dan tumbuhan. Seberapa banyak yang kamu tahu? | Puck | ✅ |
 | `L2-P1-win` | Luar biasa! Kamu pantas jadi ranger cilik. | Puck | ✅ |
 | `L2-P2-1` | Ada sungai kecil di belakang Bapak. Batu-batunya licin! | Puck | ✅ |
 | `L2-P2-2` | Setiap batu punya soal hitungan. Jawab benar supaya bisa melompat ke batu berikutnya. | Puck | ✅ |
 | `L2-P2-win` | Hap! Kamu berhasil menyeberang tanpa basah. Keren! | Puck | ✅ |
-| `L2-P3-1` | Ada orang yang membuang sampah di labirin hutan. Sedih sekali. | Aoede |  |
-| `L2-P3-2` | Masuk ke labirin, pungut semua sampahnya, lalu cari jalan keluar! | Aoede |  |
-| `L2-P3-win` | Hutan jadi bersih lagi. Terima kasih, pahlawan lingkungan! | Aoede |  |
-| `L2-P4-1` | Aku sedang meneliti makanan satwa hutan. | Aoede |  |
-| `L2-P4-2` | Bantu aku memasangkan setiap hewan dengan makanan kesukaannya. | Aoede |  |
-| `L2-P4-win` | Tepat sekali! Catatan penelitianku jadi lengkap. | Aoede |  |
+| `L2-P3-1` | Ada orang yang membuang sampah di labirin hutan. Sedih sekali. | Aoede | ✅ |
+| `L2-P3-2` | Masuk ke labirin, pungut semua sampahnya, lalu cari jalan keluar! | Aoede | ✅ |
+| `L2-P3-win` | Hutan jadi bersih lagi. Terima kasih, pahlawan lingkungan! | Aoede | ✅ |
+| `L2-P4-1` | Aku sedang meneliti makanan satwa hutan. | Aoede | ✅ |
+| `L2-P4-2` | Bantu aku memasangkan setiap hewan dengan makanan kesukaannya. | Aoede | ✅ |
+| `L2-P4-win` | Tepat sekali! Catatan penelitianku jadi lengkap. | Aoede | ✅ |
 | `L2-P5-1` | Hutan adalah rumah bagi banyak makhluk hidup. | Puck | ✅ |
 | `L2-P5-2` | Jawab kuis tentang cara menjaga lingkungan, ya! | Puck | ✅ |
 | `L2-P5-win` | Hebat! Kamu sahabat bumi sejati. | Puck | ✅ |
 | `L3-P1-1` | Bapak menemukan pesan rahasia di dalam botol! | Puck | ✅ |
 | `L3-P1-2` | Pesannya ditulis dengan kode. Bantu Bapak memecahkannya, ya. | Puck | ✅ |
 | `L3-P1-win` | Pesannya terbaca! Kamu detektif yang hebat. | Puck | ✅ |
-| `L3-P2-1` | Selamat datang di Pondok Sejarah Pantai! | Aoede |  |
-| `L3-P2-2` | Cocokkan kartu nama pahlawan dengan jasanya. Ingat-ingat letak kartunya! | Aoede |  |
-| `L3-P2-win` | Kamu kenal para pahlawan kita. Hebat! | Aoede |  |
+| `L3-P2-1` | Selamat datang di Pondok Sejarah Pantai! | Aoede | ✅ |
+| `L3-P2-2` | Cocokkan kartu nama pahlawan dengan jasanya. Ingat-ingat letak kartunya! | Aoede | ✅ |
+| `L3-P2-win` | Kamu kenal para pahlawan kita. Hebat! | Aoede | ✅ |
 | `L3-P3-1` | Salam Pramuka! Siap untuk kuis kebangsaan? | Puck | ✅ |
 | `L3-P3-2` | Jawab pertanyaan tentang Pancasila dan provinsi di Indonesia. | Puck | ✅ |
 | `L3-P3-win` | Salam Pramuka! Kamu warga negara yang cerdas. | Puck | ✅ |
 | `L3-P4-1` | Aku baru saja menyelam di terumbu karang! | Puck | ✅ |
 | `L3-P4-2` | Di bawah laut ada banyak keajaiban. Coba jawab kuisku! | Puck | ✅ |
 | `L3-P4-win` | Keren! Kamu tahu banyak tentang laut. | Puck | ✅ |
-| `L3-P5-1` | Ikan-ikan Ibu melompat dari keranjang! | Aoede |  |
-| `L3-P5-2` | Tangkap ikan yang membawa jawaban benar, ya. | Aoede |  |
-| `L3-P5-win` | Terima kasih! Ikannya kembali semua. | Aoede |  |
+| `L3-P5-1` | Ikan-ikan Ibu melompat dari keranjang! | Aoede | ✅ |
+| `L3-P5-2` | Tangkap ikan yang membawa jawaban benar, ya. | Aoede | ✅ |
+| `L3-P5-win` | Terima kasih! Ikannya kembali semua. | Aoede | ✅ |
 | `L4-P1-1` | Ayo ikut lomba balap karung! | Puck | ✅ |
 | `L4-P1-2` | Tekan LOMPAT saat penanda berada di warna hijau supaya lompatanmu jauh. | Puck | ✅ |
 | `L4-P1-win` | Juara! Lompatanmu mantap sekali! | Puck | ✅ |
-| `L4-P2-1` | Ada dua lomba sekaligus: makan kerupuk dan bawa kelereng! | Aoede |  |
-| `L4-P2-2` | Gigit kerupuknya saat tepat di depan mulut. Lalu jaga kelereng supaya tidak jatuh dari sendok. | Aoede |  |
-| `L4-P2-win` | Wah, cepat dan seimbang. Kamu hebat! | Aoede |  |
+| `L4-P2-1` | Ada dua lomba sekaligus: makan kerupuk dan bawa kelereng! | Aoede | ✅ |
+| `L4-P2-2` | Gigit kerupuknya saat tepat di depan mulut. Lalu jaga kelereng supaya tidak jatuh dari sendok. | Aoede | ✅ |
+| `L4-P2-win` | Wah, cepat dan seimbang. Kamu hebat! | Aoede | ✅ |
 | `L4-P3-1` | Ini lomba puncak: panjat pinang! | Puck | ✅ |
 | `L4-P3-2` | Setiap jawaban benar tentang kemerdekaan membuatmu naik lebih tinggi. Ambil hadiahnya di puncak! | Puck | ✅ |
 | `L4-P3-win` | Kamu sampai di puncak! Merdeka! | Puck | ✅ |
-| `L4-P4-1` | Halo! Aku pelatih paduan suara untuk upacara. | Aoede |  |
-| `L4-P4-2` | Apa kamu hafal lagu nasional dan lambang negara kita? | Aoede |  |
-| `L4-P4-win` | Suaramu pasti merdu. Kamu hafal semuanya! | Aoede |  |
+| `L4-P4-1` | Halo! Aku pelatih paduan suara untuk upacara. | Aoede | ✅ |
+| `L4-P4-2` | Apa kamu hafal lagu nasional dan lambang negara kita? | Aoede | ✅ |
+| `L4-P4-win` | Suaramu pasti merdu. Kamu hafal semuanya! | Aoede | ✅ |
 | `L4-P5-1` | Lomba tarik tambang, ayo bergabung dengan tim kita! | Puck | ✅ |
 | `L4-P5-2` | Setiap jawaban benar membuat tim kita menarik tali lebih kuat. | Puck | ✅ |
 | `L4-P5-win` | Tim kita menang! Kompak sekali! | Puck | ✅ |
@@ -178,91 +178,91 @@ Gaya: **Tokoh** (`tokoh`)
 | `L5-P1-2` | Ayo kenali arti rambu-rambu di jalan supaya kita selalu aman. | Puck | ✅ |
 | `L5-P1-win` | Bagus! Kamu pengguna jalan yang tertib. | Puck | ✅ |
 | `L5-P2-1` | Halo! Aku mengantar surat ke seluruh kota. | Puck | ✅ |
-| `L5-P2-2` | Di kota ada banyak pekerjaan dan tempat umum. Kamu tahu apa saja? | Puck |  |
-| `L5-P2-win` | Pintar! Suratmu akan Bapak antar dengan cepat. | Puck |  |
-| `L5-P3-1` | Menyeberang jalan dan bersepeda ada aturannya, lho. | Aoede |  |
-| `L5-P3-2` | Susun langkah-langkahnya dengan urutan yang benar. | Aoede |  |
-| `L5-P3-win` | Tepat! Selalu ingat langkah-langkah itu, ya. | Aoede |  |
-| `L5-P4-1` | Ssst, ini perpustakaan kota. | Aoede |  |
-| `L5-P4-2` | Jawab kuis Bahasa Indonesia, nanti kamu boleh meminjam buku! | Aoede |  |
-| `L5-P4-win` | Hebat! Kamu pasti rajin membaca. | Aoede |  |
-| `L5-P5-1` | Wah, balon-balon dari toko terbang ke mana-mana! | Puck |  |
-| `L5-P5-2` | Tangkap balon yang membawa jawaban benar, ya. | Puck |  |
-| `L5-P5-win` | Terima kasih sudah membantu! Kamu cekatan sekali. | Puck |  |
-| `L6-P1-1` | Halo, Bapak masinis kereta api! | Puck |  |
-| `L6-P1-2` | Kereta harus berangkat tepat waktu. Bantu Bapak membaca jam, ya. | Puck |  |
-| `L6-P1-win` | Tepat waktu! Kereta siap berangkat. | Puck |  |
-| `L6-P2-1` | Selamat datang di loket tiket! | Aoede |  |
-| `L6-P2-2` | Sebelum membeli tiket, jawab dulu kuis tentang alat transportasi. | Aoede |  |
-| `L6-P2-win` | Ini tiketmu. Selamat jalan! | Aoede |  |
-| `L6-P3-1` | Label koper-koper ini memakai kode rahasia! | Puck |  |
-| `L6-P3-2` | Bantu Bapak memecahkan kodenya supaya koper tidak tertukar. | Puck |  |
-| `L6-P3-win` | Semua koper sampai ke pemiliknya. Terima kasih! | Puck |  |
-| `L6-P4-1` | Naik kereta harus tertib dan antre. | Puck |  |
-| `L6-P4-2` | Coba susun langkah-langkahnya dengan benar. | Puck |  |
-| `L6-P4-win` | Penumpang yang tertib membuat perjalanan nyaman! | Puck |  |
-| `L6-P5-1` | Ibu mau ke kota lain, tapi bingung membaca peta. | Aoede |  |
-| `L6-P5-2` | Bisa bantu Ibu menjawab soal tentang peta dan arah? | Aoede |  |
-| `L6-P5-win` | Terima kasih! Sekarang Ibu tidak akan tersesat. | Aoede |  |
-| `L7-P1-1` | Ayo, Nak, sayurnya segar-segar! | Aoede |  |
-| `L7-P1-2` | Kalau mau belanja, bayar dengan uang pas, ya. | Aoede |  |
-| `L7-P1-win` | Uangnya pas semua. Pembeli yang cerdas! | Aoede |  |
-| `L7-P2-1` | Buah dan sayur membuat tubuh sehat dan kuat! | Puck |  |
-| `L7-P2-2` | Coba jawab kuis tentang makanan bergizi. | Puck |  |
-| `L7-P2-win` | Hebat! Jangan lupa makan buah setiap hari, ya. | Puck |  |
-| `L7-P3-1` | Di pasar, semua barang ditimbang dulu. | Aoede |  |
-| `L7-P3-2` | Bantu Ibu menghitung berat dan ukuran barang, ya. | Aoede |  |
-| `L7-P3-win` | Timbanganmu tepat sekali! | Aoede |  |
-| `L7-P4-1` | Selamat datang di warung masakan nusantara! | Puck |  |
-| `L7-P4-2` | Tiap daerah punya makanan khas. Pasangkan makanan dengan asalnya! | Puck |  |
-| `L7-P4-win` | Wah, kamu pecinta kuliner nusantara! | Puck |  |
-| `L7-P5-1` | Aduh, gerobak jeruk terguling! | Puck |  |
-| `L7-P5-2` | Tangkap jeruk yang membawa jawaban benar, ya. | Puck |  |
-| `L7-P5-win` | Jeruknya terselamatkan. Terima kasih! | Puck |  |
-| `L8-P1-1` | Halo! Aku pawang yang memberi makan satwa di sini. | Puck |  |
-| `L8-P1-2` | Bantu aku menyiapkan makanan yang tepat untuk setiap hewan. | Puck |  |
-| `L8-P1-win` | Semua satwa kenyang. Terima kasih! | Puck |  |
-| `L8-P2-1` | Aku dokter hewan di kebun binatang ini. | Aoede |  |
-| `L8-P2-2` | Untuk merawat hewan, kita harus mengenal mereka. Ayo jawab kuisku! | Aoede |  |
-| `L8-P2-win` | Kamu cocok jadi dokter hewan! | Aoede |  |
-| `L8-P3-1` | Hewan tumbuh melalui beberapa tahap. | Puck |  |
-| `L8-P3-2` | Susun tahap-tahap daur hidupnya dari awal, ya. | Puck |  |
-| `L8-P3-win` | Benar semua! Kamu paham daur hidup hewan. | Puck |  |
-| `L8-P4-1` | Indonesia punya banyak satwa khas yang langka. | Aoede |  |
-| `L8-P4-2` | Seberapa kenal kamu dengan satwa nusantara? | Aoede |  |
-| `L8-P4-win` | Hebat! Ayo kita lindungi satwa Indonesia. | Aoede |  |
-| `L8-P5-1` | Setiap hewan punya rumah atau habitat yang berbeda. | Puck |  |
-| `L8-P5-2` | Cocokkan kartu hewan dengan habitatnya, ya. | Puck |  |
-| `L8-P5-win` | Ingatanmu tajam seperti mata elang! | Puck |  |
-| `L9-P1-1` | Salam Pramuka! Kakak pembina perkemahan ini. | Aoede |  |
-| `L9-P1-2` | Apa kamu siap menjawab kuis tentang pramuka? | Aoede |  |
-| `L9-P1-win` | Salam Pramuka! Kamu pramuka teladan. | Aoede |  |
-| `L9-P2-1` | Ibu memetik pucuk daun teh setiap pagi. | Aoede |  |
-| `L9-P2-2` | Angin bertiup kencang! Tangkap daun yang jawabannya benar. | Aoede |  |
-| `L9-P2-win` | Keranjang teh Ibu penuh. Terima kasih! | Aoede |  |
-| `L9-P3-1` | Sebentar lagi malam. Kita harus mendirikan tenda! | Puck |  |
-| `L9-P3-win` | Tenda berdiri kokoh. Kerja bagus! | Puck |  |
-| `L9-P4-1` | Aku baru turun dari puncak gunung! | Puck |  |
-| `L9-P4-2` | Banyak hal seru tentang bumi dan cuaca. Coba jawab kuisku. | Puck |  |
-| `L9-P4-win` | Kamu siap jadi pendaki gunung! | Puck |  |
-| `L9-P5-1` | Regu kami menemukan pesan bersandi di pohon! | Aoede |  |
-| `L9-P5-2` | Pecahkan sandinya supaya kita tahu jalan menuju pos berikutnya. | Aoede |  |
-| `L9-P5-win` | Sandi terpecahkan! Kamu penjelajah hebat. | Aoede |  |
-| `L10-P1-1` | Selamat datang, cucuku. Mbah menjaga candi ini sejak muda. | Puck |  |
-| `L10-P1-2` | Mbah punya gambar rumah adat yang teracak. Bisakah kamu menyusunnya? | Puck |  |
-| `L10-P1-win` | Pintar! Rumah adat juga warisan budaya kita. | Puck |  |
-| `L10-P2-1` | Halo! Aku pemandu wisata candi. | Aoede |  |
-| `L10-P2-2` | Candi menyimpan banyak cerita sejarah. Ayo uji pengetahuanmu! | Aoede |  |
-| `L10-P2-win` | Kamu tahu banyak tentang sejarah. Hebat! | Aoede |  |
-| `L10-P3-1` | Aku penari tradisional. Malam ini ada pentas tari! | Aoede |  |
-| `L10-P3-2` | Bantu aku memasangkan tarian dengan daerah asalnya. | Aoede |  |
-| `L10-P3-win` | Indah sekali! Tarian kita beragam dan memesona. | Aoede |  |
-| `L10-P4-1` | Ini kain batik tulis buatan Ibu. | Aoede |  |
-| `L10-P4-2` | Susun urutan membatik, lalu urutan kerajaan di nusantara. | Aoede |  |
-| `L10-P4-win` | Rapi sekali! Kamu pecinta budaya Indonesia. | Aoede |  |
-| `L10-P5-1` | Ini ujian terakhirmu, Penjelajah Nusantara! | Puck |  |
-| `L10-P5-2` | Cocokkan kartu-kartu pahlawan dan jasanya. Semangat! | Puck |  |
-| `L10-P5-win` | Selamat! Kamu sudah menjelajahi seluruh nusantara! | Puck |  |
+| `L5-P2-2` | Di kota ada banyak pekerjaan dan tempat umum. Kamu tahu apa saja? | Puck | ✅ |
+| `L5-P2-win` | Pintar! Suratmu akan Bapak antar dengan cepat. | Puck | ✅ |
+| `L5-P3-1` | Menyeberang jalan dan bersepeda ada aturannya, lho. | Aoede | ✅ |
+| `L5-P3-2` | Susun langkah-langkahnya dengan urutan yang benar. | Aoede | ✅ |
+| `L5-P3-win` | Tepat! Selalu ingat langkah-langkah itu, ya. | Aoede | ✅ |
+| `L5-P4-1` | Ssst, ini perpustakaan kota. | Aoede | ✅ |
+| `L5-P4-2` | Jawab kuis Bahasa Indonesia, nanti kamu boleh meminjam buku! | Aoede | ✅ |
+| `L5-P4-win` | Hebat! Kamu pasti rajin membaca. | Aoede | ✅ |
+| `L5-P5-1` | Wah, balon-balon dari toko terbang ke mana-mana! | Puck | ✅ |
+| `L5-P5-2` | Tangkap balon yang membawa jawaban benar, ya. | Puck | ✅ |
+| `L5-P5-win` | Terima kasih sudah membantu! Kamu cekatan sekali. | Puck | ✅ |
+| `L6-P1-1` | Halo, Bapak masinis kereta api! | Puck | ✅ |
+| `L6-P1-2` | Kereta harus berangkat tepat waktu. Bantu Bapak membaca jam, ya. | Puck | ✅ |
+| `L6-P1-win` | Tepat waktu! Kereta siap berangkat. | Puck | ✅ |
+| `L6-P2-1` | Selamat datang di loket tiket! | Aoede | ✅ |
+| `L6-P2-2` | Sebelum membeli tiket, jawab dulu kuis tentang alat transportasi. | Aoede | ✅ |
+| `L6-P2-win` | Ini tiketmu. Selamat jalan! | Aoede | ✅ |
+| `L6-P3-1` | Label koper-koper ini memakai kode rahasia! | Puck | ✅ |
+| `L6-P3-2` | Bantu Bapak memecahkan kodenya supaya koper tidak tertukar. | Puck | ✅ |
+| `L6-P3-win` | Semua koper sampai ke pemiliknya. Terima kasih! | Puck | ✅ |
+| `L6-P4-1` | Naik kereta harus tertib dan antre. | Puck | ✅ |
+| `L6-P4-2` | Coba susun langkah-langkahnya dengan benar. | Puck | ✅ |
+| `L6-P4-win` | Penumpang yang tertib membuat perjalanan nyaman! | Puck | ✅ |
+| `L6-P5-1` | Ibu mau ke kota lain, tapi bingung membaca peta. | Aoede | ✅ |
+| `L6-P5-2` | Bisa bantu Ibu menjawab soal tentang peta dan arah? | Aoede | ✅ |
+| `L6-P5-win` | Terima kasih! Sekarang Ibu tidak akan tersesat. | Aoede | ✅ |
+| `L7-P1-1` | Ayo, Nak, sayurnya segar-segar! | Aoede | ✅ |
+| `L7-P1-2` | Kalau mau belanja, bayar dengan uang pas, ya. | Aoede | ✅ |
+| `L7-P1-win` | Uangnya pas semua. Pembeli yang cerdas! | Aoede | ✅ |
+| `L7-P2-1` | Buah dan sayur membuat tubuh sehat dan kuat! | Puck | ✅ |
+| `L7-P2-2` | Coba jawab kuis tentang makanan bergizi. | Puck | ✅ |
+| `L7-P2-win` | Hebat! Jangan lupa makan buah setiap hari, ya. | Puck | ✅ |
+| `L7-P3-1` | Di pasar, semua barang ditimbang dulu. | Aoede | ✅ |
+| `L7-P3-2` | Bantu Ibu menghitung berat dan ukuran barang, ya. | Aoede | ✅ |
+| `L7-P3-win` | Timbanganmu tepat sekali! | Aoede | ✅ |
+| `L7-P4-1` | Selamat datang di warung masakan nusantara! | Puck | ✅ |
+| `L7-P4-2` | Tiap daerah punya makanan khas. Pasangkan makanan dengan asalnya! | Puck | ✅ |
+| `L7-P4-win` | Wah, kamu pecinta kuliner nusantara! | Puck | ✅ |
+| `L7-P5-1` | Aduh, gerobak jeruk terguling! | Puck | ✅ |
+| `L7-P5-2` | Tangkap jeruk yang membawa jawaban benar, ya. | Puck | ✅ |
+| `L7-P5-win` | Jeruknya terselamatkan. Terima kasih! | Puck | ✅ |
+| `L8-P1-1` | Halo! Aku pawang yang memberi makan satwa di sini. | Puck | ✅ |
+| `L8-P1-2` | Bantu aku menyiapkan makanan yang tepat untuk setiap hewan. | Puck | ✅ |
+| `L8-P1-win` | Semua satwa kenyang. Terima kasih! | Puck | ✅ |
+| `L8-P2-1` | Aku dokter hewan di kebun binatang ini. | Aoede | ✅ |
+| `L8-P2-2` | Untuk merawat hewan, kita harus mengenal mereka. Ayo jawab kuisku! | Aoede | ✅ |
+| `L8-P2-win` | Kamu cocok jadi dokter hewan! | Aoede | ✅ |
+| `L8-P3-1` | Hewan tumbuh melalui beberapa tahap. | Puck | ✅ |
+| `L8-P3-2` | Susun tahap-tahap daur hidupnya dari awal, ya. | Puck | ✅ |
+| `L8-P3-win` | Benar semua! Kamu paham daur hidup hewan. | Puck | ✅ |
+| `L8-P4-1` | Indonesia punya banyak satwa khas yang langka. | Aoede | ✅ |
+| `L8-P4-2` | Seberapa kenal kamu dengan satwa nusantara? | Aoede | ✅ |
+| `L8-P4-win` | Hebat! Ayo kita lindungi satwa Indonesia. | Aoede | ✅ |
+| `L8-P5-1` | Setiap hewan punya rumah atau habitat yang berbeda. | Puck | ✅ |
+| `L8-P5-2` | Cocokkan kartu hewan dengan habitatnya, ya. | Puck | ✅ |
+| `L8-P5-win` | Ingatanmu tajam seperti mata elang! | Puck | ✅ |
+| `L9-P1-1` | Salam Pramuka! Kakak pembina perkemahan ini. | Aoede | ✅ |
+| `L9-P1-2` | Apa kamu siap menjawab kuis tentang pramuka? | Aoede | ✅ |
+| `L9-P1-win` | Salam Pramuka! Kamu pramuka teladan. | Aoede | ✅ |
+| `L9-P2-1` | Ibu memetik pucuk daun teh setiap pagi. | Aoede | ✅ |
+| `L9-P2-2` | Angin bertiup kencang! Tangkap daun yang jawabannya benar. | Aoede | ✅ |
+| `L9-P2-win` | Keranjang teh Ibu penuh. Terima kasih! | Aoede | ✅ |
+| `L9-P3-1` | Sebentar lagi malam. Kita harus mendirikan tenda! | Puck | ✅ |
+| `L9-P3-win` | Tenda berdiri kokoh. Kerja bagus! | Puck | ✅ |
+| `L9-P4-1` | Aku baru turun dari puncak gunung! | Puck | ✅ |
+| `L9-P4-2` | Banyak hal seru tentang bumi dan cuaca. Coba jawab kuisku. | Puck | ✅ |
+| `L9-P4-win` | Kamu siap jadi pendaki gunung! | Puck | ✅ |
+| `L9-P5-1` | Regu kami menemukan pesan bersandi di pohon! | Aoede | ✅ |
+| `L9-P5-2` | Pecahkan sandinya supaya kita tahu jalan menuju pos berikutnya. | Aoede | ✅ |
+| `L9-P5-win` | Sandi terpecahkan! Kamu penjelajah hebat. | Aoede | ✅ |
+| `L10-P1-1` | Selamat datang, cucuku. Mbah menjaga candi ini sejak muda. | Puck | ✅ |
+| `L10-P1-2` | Mbah punya gambar rumah adat yang teracak. Bisakah kamu menyusunnya? | Puck | ✅ |
+| `L10-P1-win` | Pintar! Rumah adat juga warisan budaya kita. | Puck | ✅ |
+| `L10-P2-1` | Halo! Aku pemandu wisata candi. | Aoede | ✅ |
+| `L10-P2-2` | Candi menyimpan banyak cerita sejarah. Ayo uji pengetahuanmu! | Aoede | ✅ |
+| `L10-P2-win` | Kamu tahu banyak tentang sejarah. Hebat! | Aoede | ✅ |
+| `L10-P3-1` | Aku penari tradisional. Malam ini ada pentas tari! | Aoede | ✅ |
+| `L10-P3-2` | Bantu aku memasangkan tarian dengan daerah asalnya. | Aoede | ✅ |
+| `L10-P3-win` | Indah sekali! Tarian kita beragam dan memesona. | Aoede | ✅ |
+| `L10-P4-1` | Ini kain batik tulis buatan Ibu. | Aoede | ✅ |
+| `L10-P4-2` | Susun urutan membatik, lalu urutan kerajaan di nusantara. | Aoede | ✅ |
+| `L10-P4-win` | Rapi sekali! Kamu pecinta budaya Indonesia. | Aoede | ✅ |
+| `L10-P5-1` | Ini ujian terakhirmu, Penjelajah Nusantara! | Puck | ✅ |
+| `L10-P5-2` | Cocokkan kartu-kartu pahlawan dan jasanya. Semangat! | Puck | ✅ |
+| `L10-P5-win` | Selamat! Kamu sudah menjelajahi seluruh nusantara! | Puck | ✅ |
 
 ## Prioritas 2
 

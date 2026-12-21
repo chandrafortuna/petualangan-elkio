@@ -92,16 +92,16 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | Batch | Voice | Gaya | Prioritas | Jumlah | Status |
 |---|---|---|---|---|---|
 | N01 | Leda (Narator) | narator | P1 | 20 | 1/20 |
-| G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | belum |
+| G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | 2/3 |
 | L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
-| L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
-| L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | belum |
-| L05 | Puck (Tokoh laki-laki) | tokoh | P1 | 3 | belum |
-| P01 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
-| P02 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
-| P03 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | belum |
-| P04 | Aoede (Tokoh perempuan) | tokoh | P1 | 3 | belum |
+| L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
+| L04 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
+| L05 | Puck (Tokoh laki-laki) | tokoh | P1 | 3 | ✅ selesai |
+| P01 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | ✅ selesai |
+| P02 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | ✅ selesai |
+| P03 | Aoede (Tokoh perempuan) | tokoh | P1 | 20 | ✅ selesai |
+| P04 | Aoede (Tokoh perempuan) | tokoh | P1 | 3 | ✅ selesai |
 | N02 | Leda (Narator) | narator | P2 | 20 | ✅ selesai |
 | N03 | Leda (Narator) | narator | P2 | 8 | ✅ selesai |
 | N04 | Leda (Narator) | instruksi | P2 | 20 | ✅ selesai |
@@ -199,9 +199,9 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### G01 (voice: Sulafat, gaya: tokoh)
 
 1. Selamat datang di sekolah kami!  
-   <sub>L1-P2-1</sub>
+   <sub>L1-P2-1 ✅</sub>
 2. Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar!  
-   <sub>L1-P2-2</sub>
+   <sub>L1-P2-2 ✅</sub>
 3. Hebat! Kamu pandai berbahasa Indonesia.  
    <sub>L1-P2-win</sub>
 
@@ -294,235 +294,235 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 ### L03 (voice: Puck, gaya: tokoh)
 
 1. Di kota ada banyak pekerjaan dan tempat umum. Kamu tahu apa saja?  
-   <sub>L5-P2-2</sub>
+   <sub>L5-P2-2 ✅</sub>
 2. Pintar! Suratmu akan Bapak antar dengan cepat.  
-   <sub>L5-P2-win</sub>
+   <sub>L5-P2-win ✅</sub>
 3. Wah, balon-balon dari toko terbang ke mana-mana!  
-   <sub>L5-P5-1</sub>
+   <sub>L5-P5-1 ✅</sub>
 4. Tangkap balon yang membawa jawaban benar, ya.  
-   <sub>L5-P5-2</sub>
+   <sub>L5-P5-2 ✅</sub>
 5. Terima kasih sudah membantu! Kamu cekatan sekali.  
-   <sub>L5-P5-win</sub>
+   <sub>L5-P5-win ✅</sub>
 6. Halo, Bapak masinis kereta api!  
-   <sub>L6-P1-1</sub>
+   <sub>L6-P1-1 ✅</sub>
 7. Kereta harus berangkat tepat waktu. Bantu Bapak membaca jam, ya.  
-   <sub>L6-P1-2</sub>
+   <sub>L6-P1-2 ✅</sub>
 8. Tepat waktu! Kereta siap berangkat.  
-   <sub>L6-P1-win</sub>
+   <sub>L6-P1-win ✅</sub>
 9. Label koper-koper ini memakai kode rahasia!  
-   <sub>L6-P3-1</sub>
+   <sub>L6-P3-1 ✅</sub>
 10. Bantu Bapak memecahkan kodenya supaya koper tidak tertukar.  
-   <sub>L6-P3-2</sub>
+   <sub>L6-P3-2 ✅</sub>
 11. Semua koper sampai ke pemiliknya. Terima kasih!  
-   <sub>L6-P3-win</sub>
+   <sub>L6-P3-win ✅</sub>
 12. Naik kereta harus tertib dan antre.  
-   <sub>L6-P4-1</sub>
+   <sub>L6-P4-1 ✅</sub>
 13. Coba susun langkah-langkahnya dengan benar.  
-   <sub>L6-P4-2</sub>
+   <sub>L6-P4-2 ✅</sub>
 14. Penumpang yang tertib membuat perjalanan nyaman!  
-   <sub>L6-P4-win</sub>
+   <sub>L6-P4-win ✅</sub>
 15. Buah dan sayur membuat tubuh sehat dan kuat!  
-   <sub>L7-P2-1</sub>
+   <sub>L7-P2-1 ✅</sub>
 16. Coba jawab kuis tentang makanan bergizi.  
-   <sub>L7-P2-2</sub>
+   <sub>L7-P2-2 ✅</sub>
 17. Hebat! Jangan lupa makan buah setiap hari, ya.  
-   <sub>L7-P2-win</sub>
+   <sub>L7-P2-win ✅</sub>
 18. Selamat datang di warung masakan nusantara!  
-   <sub>L7-P4-1</sub>
+   <sub>L7-P4-1 ✅</sub>
 19. Tiap daerah punya makanan khas. Pasangkan makanan dengan asalnya!  
-   <sub>L7-P4-2</sub>
+   <sub>L7-P4-2 ✅</sub>
 20. Wah, kamu pecinta kuliner nusantara!  
-   <sub>L7-P4-win</sub>
+   <sub>L7-P4-win ✅</sub>
 
 ### L04 (voice: Puck, gaya: tokoh)
 
 1. Aduh, gerobak jeruk terguling!  
-   <sub>L7-P5-1</sub>
+   <sub>L7-P5-1 ✅</sub>
 2. Tangkap jeruk yang membawa jawaban benar, ya.  
-   <sub>L7-P5-2</sub>
+   <sub>L7-P5-2 ✅</sub>
 3. Jeruknya terselamatkan. Terima kasih!  
-   <sub>L7-P5-win</sub>
+   <sub>L7-P5-win ✅</sub>
 4. Halo! Aku pawang yang memberi makan satwa di sini.  
-   <sub>L8-P1-1</sub>
+   <sub>L8-P1-1 ✅</sub>
 5. Bantu aku menyiapkan makanan yang tepat untuk setiap hewan.  
-   <sub>L8-P1-2</sub>
+   <sub>L8-P1-2 ✅</sub>
 6. Semua satwa kenyang. Terima kasih!  
-   <sub>L8-P1-win</sub>
+   <sub>L8-P1-win ✅</sub>
 7. Hewan tumbuh melalui beberapa tahap.  
-   <sub>L8-P3-1</sub>
+   <sub>L8-P3-1 ✅</sub>
 8. Susun tahap-tahap daur hidupnya dari awal, ya.  
-   <sub>L8-P3-2</sub>
+   <sub>L8-P3-2 ✅</sub>
 9. Benar semua! Kamu paham daur hidup hewan.  
-   <sub>L8-P3-win</sub>
+   <sub>L8-P3-win ✅</sub>
 10. Setiap hewan punya rumah atau habitat yang berbeda.  
-   <sub>L8-P5-1</sub>
+   <sub>L8-P5-1 ✅</sub>
 11. Cocokkan kartu hewan dengan habitatnya, ya.  
-   <sub>L8-P5-2</sub>
+   <sub>L8-P5-2 ✅</sub>
 12. Ingatanmu tajam seperti mata elang!  
-   <sub>L8-P5-win</sub>
+   <sub>L8-P5-win ✅</sub>
 13. Sebentar lagi malam. Kita harus mendirikan tenda!  
-   <sub>L9-P3-1</sub>
+   <sub>L9-P3-1 ✅</sub>
 14. Tenda berdiri kokoh. Kerja bagus!  
-   <sub>L9-P3-win</sub>
+   <sub>L9-P3-win ✅</sub>
 15. Aku baru turun dari puncak gunung!  
-   <sub>L9-P4-1</sub>
+   <sub>L9-P4-1 ✅</sub>
 16. Banyak hal seru tentang bumi dan cuaca. Coba jawab kuisku.  
-   <sub>L9-P4-2</sub>
+   <sub>L9-P4-2 ✅</sub>
 17. Kamu siap jadi pendaki gunung!  
-   <sub>L9-P4-win</sub>
+   <sub>L9-P4-win ✅</sub>
 18. Selamat datang, cucuku. Mbah menjaga candi ini sejak muda.  
-   <sub>L10-P1-1</sub>
+   <sub>L10-P1-1 ✅</sub>
 19. Mbah punya gambar rumah adat yang teracak. Bisakah kamu menyusunnya?  
-   <sub>L10-P1-2</sub>
+   <sub>L10-P1-2 ✅</sub>
 20. Pintar! Rumah adat juga warisan budaya kita.  
-   <sub>L10-P1-win</sub>
+   <sub>L10-P1-win ✅</sub>
 
 ### L05 (voice: Puck, gaya: tokoh)
 
 1. Ini ujian terakhirmu, Penjelajah Nusantara!  
-   <sub>L10-P5-1</sub>
+   <sub>L10-P5-1 ✅</sub>
 2. Cocokkan kartu-kartu pahlawan dan jasanya. Semangat!  
-   <sub>L10-P5-2</sub>
+   <sub>L10-P5-2 ✅</sub>
 3. Selamat! Kamu sudah menjelajahi seluruh nusantara!  
-   <sub>L10-P5-win</sub>
+   <sub>L10-P5-win ✅</sub>
 
 ### P01 (voice: Aoede, gaya: tokoh)
 
 1. Nak, Ibu sedang mengajari cara menanam padi.  
-   <sub>L1-P5-1</sub>
+   <sub>L1-P5-1 ✅</sub>
 2. Susun langkah-langkahnya dari yang pertama sampai terakhir, ya.  
-   <sub>L1-P5-2</sub>
+   <sub>L1-P5-2 ✅</sub>
 3. Betul semua! Sekarang kamu tahu dari mana nasi berasal.  
-   <sub>L1-P5-win</sub>
+   <sub>L1-P5-win ✅</sub>
 4. Ada orang yang membuang sampah di labirin hutan. Sedih sekali.  
-   <sub>L2-P3-1</sub>
+   <sub>L2-P3-1 ✅</sub>
 5. Masuk ke labirin, pungut semua sampahnya, lalu cari jalan keluar!  
-   <sub>L2-P3-2</sub>
+   <sub>L2-P3-2 ✅</sub>
 6. Hutan jadi bersih lagi. Terima kasih, pahlawan lingkungan!  
-   <sub>L2-P3-win</sub>
+   <sub>L2-P3-win ✅</sub>
 7. Aku sedang meneliti makanan satwa hutan.  
-   <sub>L2-P4-1</sub>
+   <sub>L2-P4-1 ✅</sub>
 8. Bantu aku memasangkan setiap hewan dengan makanan kesukaannya.  
-   <sub>L2-P4-2</sub>
+   <sub>L2-P4-2 ✅</sub>
 9. Tepat sekali! Catatan penelitianku jadi lengkap.  
-   <sub>L2-P4-win</sub>
+   <sub>L2-P4-win ✅</sub>
 10. Selamat datang di Pondok Sejarah Pantai!  
-   <sub>L3-P2-1</sub>
+   <sub>L3-P2-1 ✅</sub>
 11. Cocokkan kartu nama pahlawan dengan jasanya. Ingat-ingat letak kartunya!  
-   <sub>L3-P2-2</sub>
+   <sub>L3-P2-2 ✅</sub>
 12. Kamu kenal para pahlawan kita. Hebat!  
-   <sub>L3-P2-win</sub>
+   <sub>L3-P2-win ✅</sub>
 13. Ikan-ikan Ibu melompat dari keranjang!  
-   <sub>L3-P5-1</sub>
+   <sub>L3-P5-1 ✅</sub>
 14. Tangkap ikan yang membawa jawaban benar, ya.  
-   <sub>L3-P5-2</sub>
+   <sub>L3-P5-2 ✅</sub>
 15. Terima kasih! Ikannya kembali semua.  
-   <sub>L3-P5-win</sub>
+   <sub>L3-P5-win ✅</sub>
 16. Ada dua lomba sekaligus: makan kerupuk dan bawa kelereng!  
-   <sub>L4-P2-1</sub>
+   <sub>L4-P2-1 ✅</sub>
 17. Gigit kerupuknya saat tepat di depan mulut. Lalu jaga kelereng supaya tidak jatuh dari sendok.  
-   <sub>L4-P2-2</sub>
+   <sub>L4-P2-2 ✅</sub>
 18. Wah, cepat dan seimbang. Kamu hebat!  
-   <sub>L4-P2-win</sub>
+   <sub>L4-P2-win ✅</sub>
 19. Halo! Aku pelatih paduan suara untuk upacara.  
-   <sub>L4-P4-1</sub>
+   <sub>L4-P4-1 ✅</sub>
 20. Apa kamu hafal lagu nasional dan lambang negara kita?  
-   <sub>L4-P4-2</sub>
+   <sub>L4-P4-2 ✅</sub>
 
 ### P02 (voice: Aoede, gaya: tokoh)
 
 1. Suaramu pasti merdu. Kamu hafal semuanya!  
-   <sub>L4-P4-win</sub>
+   <sub>L4-P4-win ✅</sub>
 2. Menyeberang jalan dan bersepeda ada aturannya, lho.  
-   <sub>L5-P3-1</sub>
+   <sub>L5-P3-1 ✅</sub>
 3. Susun langkah-langkahnya dengan urutan yang benar.  
-   <sub>L5-P3-2</sub>
+   <sub>L5-P3-2 ✅</sub>
 4. Tepat! Selalu ingat langkah-langkah itu, ya.  
-   <sub>L5-P3-win</sub>
+   <sub>L5-P3-win ✅</sub>
 5. Ssst, ini perpustakaan kota.  
-   <sub>L5-P4-1</sub>
+   <sub>L5-P4-1 ✅</sub>
 6. Jawab kuis Bahasa Indonesia, nanti kamu boleh meminjam buku!  
-   <sub>L5-P4-2</sub>
+   <sub>L5-P4-2 ✅</sub>
 7. Hebat! Kamu pasti rajin membaca.  
-   <sub>L5-P4-win</sub>
+   <sub>L5-P4-win ✅</sub>
 8. Selamat datang di loket tiket!  
-   <sub>L6-P2-1</sub>
+   <sub>L6-P2-1 ✅</sub>
 9. Sebelum membeli tiket, jawab dulu kuis tentang alat transportasi.  
-   <sub>L6-P2-2</sub>
+   <sub>L6-P2-2 ✅</sub>
 10. Ini tiketmu. Selamat jalan!  
-   <sub>L6-P2-win</sub>
+   <sub>L6-P2-win ✅</sub>
 11. Ibu mau ke kota lain, tapi bingung membaca peta.  
-   <sub>L6-P5-1</sub>
+   <sub>L6-P5-1 ✅</sub>
 12. Bisa bantu Ibu menjawab soal tentang peta dan arah?  
-   <sub>L6-P5-2</sub>
+   <sub>L6-P5-2 ✅</sub>
 13. Terima kasih! Sekarang Ibu tidak akan tersesat.  
-   <sub>L6-P5-win</sub>
+   <sub>L6-P5-win ✅</sub>
 14. Ayo, Nak, sayurnya segar-segar!  
-   <sub>L7-P1-1</sub>
+   <sub>L7-P1-1 ✅</sub>
 15. Kalau mau belanja, bayar dengan uang pas, ya.  
-   <sub>L7-P1-2</sub>
+   <sub>L7-P1-2 ✅</sub>
 16. Uangnya pas semua. Pembeli yang cerdas!  
-   <sub>L7-P1-win</sub>
+   <sub>L7-P1-win ✅</sub>
 17. Di pasar, semua barang ditimbang dulu.  
-   <sub>L7-P3-1</sub>
+   <sub>L7-P3-1 ✅</sub>
 18. Bantu Ibu menghitung berat dan ukuran barang, ya.  
-   <sub>L7-P3-2</sub>
+   <sub>L7-P3-2 ✅</sub>
 19. Timbanganmu tepat sekali!  
-   <sub>L7-P3-win</sub>
+   <sub>L7-P3-win ✅</sub>
 20. Aku dokter hewan di kebun binatang ini.  
-   <sub>L8-P2-1</sub>
+   <sub>L8-P2-1 ✅</sub>
 
 ### P03 (voice: Aoede, gaya: tokoh)
 
 1. Untuk merawat hewan, kita harus mengenal mereka. Ayo jawab kuisku!  
-   <sub>L8-P2-2</sub>
+   <sub>L8-P2-2 ✅</sub>
 2. Kamu cocok jadi dokter hewan!  
-   <sub>L8-P2-win</sub>
+   <sub>L8-P2-win ✅</sub>
 3. Indonesia punya banyak satwa khas yang langka.  
-   <sub>L8-P4-1</sub>
+   <sub>L8-P4-1 ✅</sub>
 4. Seberapa kenal kamu dengan satwa nusantara?  
-   <sub>L8-P4-2</sub>
+   <sub>L8-P4-2 ✅</sub>
 5. Hebat! Ayo kita lindungi satwa Indonesia.  
-   <sub>L8-P4-win</sub>
+   <sub>L8-P4-win ✅</sub>
 6. Salam Pramuka! Kakak pembina perkemahan ini.  
-   <sub>L9-P1-1</sub>
+   <sub>L9-P1-1 ✅</sub>
 7. Apa kamu siap menjawab kuis tentang pramuka?  
-   <sub>L9-P1-2</sub>
+   <sub>L9-P1-2 ✅</sub>
 8. Salam Pramuka! Kamu pramuka teladan.  
-   <sub>L9-P1-win</sub>
+   <sub>L9-P1-win ✅</sub>
 9. Ibu memetik pucuk daun teh setiap pagi.  
-   <sub>L9-P2-1</sub>
+   <sub>L9-P2-1 ✅</sub>
 10. Angin bertiup kencang! Tangkap daun yang jawabannya benar.  
-   <sub>L9-P2-2</sub>
+   <sub>L9-P2-2 ✅</sub>
 11. Keranjang teh Ibu penuh. Terima kasih!  
-   <sub>L9-P2-win</sub>
+   <sub>L9-P2-win ✅</sub>
 12. Regu kami menemukan pesan bersandi di pohon!  
-   <sub>L9-P5-1</sub>
+   <sub>L9-P5-1 ✅</sub>
 13. Pecahkan sandinya supaya kita tahu jalan menuju pos berikutnya.  
-   <sub>L9-P5-2</sub>
+   <sub>L9-P5-2 ✅</sub>
 14. Sandi terpecahkan! Kamu penjelajah hebat.  
-   <sub>L9-P5-win</sub>
+   <sub>L9-P5-win ✅</sub>
 15. Halo! Aku pemandu wisata candi.  
-   <sub>L10-P2-1</sub>
+   <sub>L10-P2-1 ✅</sub>
 16. Candi menyimpan banyak cerita sejarah. Ayo uji pengetahuanmu!  
-   <sub>L10-P2-2</sub>
+   <sub>L10-P2-2 ✅</sub>
 17. Kamu tahu banyak tentang sejarah. Hebat!  
-   <sub>L10-P2-win</sub>
+   <sub>L10-P2-win ✅</sub>
 18. Aku penari tradisional. Malam ini ada pentas tari!  
-   <sub>L10-P3-1</sub>
+   <sub>L10-P3-1 ✅</sub>
 19. Bantu aku memasangkan tarian dengan daerah asalnya.  
-   <sub>L10-P3-2</sub>
+   <sub>L10-P3-2 ✅</sub>
 20. Indah sekali! Tarian kita beragam dan memesona.  
-   <sub>L10-P3-win</sub>
+   <sub>L10-P3-win ✅</sub>
 
 ### P04 (voice: Aoede, gaya: tokoh)
 
 1. Ini kain batik tulis buatan Ibu.  
-   <sub>L10-P4-1</sub>
+   <sub>L10-P4-1 ✅</sub>
 2. Susun urutan membatik, lalu urutan kerajaan di nusantara.  
-   <sub>L10-P4-2</sub>
+   <sub>L10-P4-2 ✅</sub>
 3. Rapi sekali! Kamu pecinta budaya Indonesia.  
-   <sub>L10-P4-win</sub>
+   <sub>L10-P4-win ✅</sub>
 
 ### N02 (voice: Leda, gaya: narator)
 

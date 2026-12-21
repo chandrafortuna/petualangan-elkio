@@ -1,9 +1,9 @@
 // Pembangun dunia 3D per level: tanah, langit, bangunan, pohon, air, pos misi, koin.
 import * as THREE from 'three';
-import { mat, buildCharacter, NPCS } from './character.js?v=202612210153';
-import * as P from './props.js?v=202612210153';
-import { buildTheme } from './world2.js?v=202612210153';
-import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612210153';
+import { mat, buildCharacter, NPCS } from './character.js?v=202612210157';
+import * as P from './props.js?v=202612210157';
+import { buildTheme } from './world2.js?v=202612210157';
+import { makePet, makeBike, MODELS, propGroup } from './fauna.js?v=202612210157';
 
 export function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
