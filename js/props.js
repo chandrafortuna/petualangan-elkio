@@ -2,7 +2,7 @@
 // Setiap jenis benda digabung jadi satu geometri per material, lalu dipasang berulang dengan InstancedMesh
 // supaya tetap ringan di HP.
 import * as THREE from 'three';
-import { mat } from './character.js?v=202612210440';
+import { mat } from './character.js?v=202612210450';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const KEEP = ['position', 'normal', 'uv'];

@@ -258,3 +258,100 @@ function playToko(api, shop) {
   ov.querySelector('.act-close').onclick = close;
   return finished;
 }
+
+// ---------------- MASINIS: mengemudikan kereta ke stasiun ----------------
+export function playMasinis(api) {
+  const { THREE, act, hero, buddy, sfx, speak, noteOn, confetti, setCine, camera, diff, save, persist } = api;
+  const train = act.train, Z = train.position.z, Y = train.position.y;
+  const VMAX = 15, ACC = 1.7, BRAKE = 4.2, LIMIT = 30 / 3.6;
+  const ov = el('div', 'act-panel masinis');
+  ov.innerHTML = `<div class="act-top"><b>🚆 Masinis</b><span class="act-msg"></span><button class="btn act-close">Selesai</button></div>
+    <div class="ms-row">
+      <div class="ms-gauge"><div class="ms-speed"><b>0</b> km/jam</div><div class="ms-bar"><div class="ms-fill"></div><div class="ms-lim" title="Batas 30 km/jam"></div></div><div class="ms-dist"></div></div>
+      <div class="ms-sig"><i class="red"></i><i class="green"></i></div>
+      <button class="btn ms-horn">📯 Klakson</button>
+      <button class="btn green ms-go">⏩ Maju</button>
+      <button class="btn red ms-brake">🛑 Rem</button>
+      <button class="btn ghost ms-cam" title="Ganti kamera">👁️</button>
+    </div>
+    <div class="ms-result"></div>`;
+  document.body.appendChild(ov); document.body.classList.add('acting');
+  const $ = s => ov.querySelector(s);
+  const msg = $('.act-msg'), spEl = $('.ms-speed b'), fill = $('.ms-fill'), dist = $('.ms-dist'), sig = $('.ms-sig'), horn = $('.ms-horn'), go = $('.ms-go'), brk = $('.ms-brake'), res = $('.ms-result');
+  $('.ms-lim').style.left = (30 / (VMAX * 3.6)) * 100 + '%';
+  let x, v, honked, moving, done, over, warnedLimit, warnedNear, phase, view = 0, clack = 0, gas = false, rem = false;
+  const say = (t, voice) => { msg.textContent = t; if (voice) speak(voice); };
+  const reset = () => {
+    x = act.startX; v = 0; honked = false; moving = false; done = false; over = false; warnedLimit = false; warnedNear = false; phase = 'horn';
+    train.position.set(x, Y, Z); res.innerHTML = ''; res.classList.remove('show'); sig.classList.remove('go'); horn.classList.add('pulse');
+    say('Kamu jadi masinis! Sebelum berangkat, bunyikan klakson dulu: tuut tuut!');
+  };
+  act.driving = true; hero.root.visible = false; buddy.root.visible = false;
+  reset(); speak('Ayo jadi masinis! Bunyikan klakson dulu.');
+  const toot = () => {
+    if (done) return; sfx('click');
+    const a = noteOn(311.1), b = noteOn(370); setTimeout(() => { a(); b(); }, 750);
+    horn.classList.remove('pulse');
+    if (phase === 'horn') { phase = 'drive'; honked = true; setTimeout(() => { if (phase !== 'drive') return; sig.classList.add('go'); say('Sinyal hijau! Tekan dan tahan tombol Maju untuk menjalankan kereta.'); go.classList.add('pulse'); }, 900); }
+  };
+  horn.onclick = toot;
+  const hold = (btn, set) => {
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); set(true); btn.classList.add('down'); });
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) btn.addEventListener(ev, () => { set(false); btn.classList.remove('down'); });
+  };
+  hold(go, b => { gas = b; if (b) go.classList.remove('pulse'); }); hold(brk, b => { rem = b; });
+  $('.ms-cam').onclick = () => { view = (view + 1) % 2; sfx('click'); };
+  const kd = e => {
+    if (['KeyW', 'ArrowUp', 'ArrowRight'].includes(e.code)) { gas = true; e.preventDefault(); }
+    else if (['KeyS', 'ArrowDown', 'ArrowLeft'].includes(e.code)) { rem = true; e.preventDefault(); }
+    else if ((e.code === 'Space' || e.code === 'KeyH') && !e.repeat) { e.preventDefault(); toot(); }
+    else if (e.code === 'KeyC' && !e.repeat) view = (view + 1) % 2;
+    else if (e.code === 'Escape') close();
+  };
+  const ku = e => { if (['KeyW', 'ArrowUp', 'ArrowRight'].includes(e.code)) gas = false; if (['KeyS', 'ArrowDown', 'ArrowLeft'].includes(e.code)) rem = false; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  const finish = () => {
+    done = true; phase = 'end'; gas = rem = false;
+    const err = x - act.stopX, a = Math.abs(err);
+    let stars = a < 2 ? 3 : a < 5 ? 2 : 1;
+    if (over && diff !== 'mudah') stars = Math.max(1, stars - 1);
+    const how = a < 0.5 ? 'pas sekali di tanda STOP' : err < 0 ? `${a.toFixed(1)} meter sebelum tanda STOP` : `${a.toFixed(1)} meter lewat dari tanda STOP`;
+    const best = (save.masinis || 0) < stars; if (best) { save.masinis = stars; persist(); }
+    res.innerHTML = `<div class="ms-stars">${'⭐'.repeat(stars)}${'<span class="dim">⭐</span>'.repeat(3 - stars)}</div><p>Kereta berhenti ${how}.${over ? ' Tadi kereta terlalu cepat di dekat stasiun.' : ''} Penumpang turun dengan selamat!</p><button class="btn ms-again">Ulangi</button>`;
+    res.classList.add('show'); $('.ms-again').onclick = () => { sfx('click'); reset(); };
+    say(stars === 3 ? 'Hebat! Kamu masinis yang hebat!' : 'Kereta sudah berhenti. Coba lagi supaya lebih pas!');
+    sfx(stars === 3 ? 'win' : 'star'); if (stars === 3) confetti(60);
+    if (stars === 3) speak('Hebat! Kereta berhenti tepat di peron.');
+  };
+  const cp = new THREE.Vector3(), cl = new THREE.Vector3();
+  setCine(dt => {
+    if (phase === 'drive' && !done) {
+      if (gas && honked) v = Math.min(VMAX, v + ACC * dt);
+      if (rem) v = Math.max(0, v - BRAKE * dt);
+      if (!gas && !rem) v = Math.max(0, v - 0.25 * dt);
+      if (x > act.endX) { v = Math.max(0, v - 9 * dt); }
+      x += v * dt; if (v > 0.1) moving = true;
+      clack += v * dt; if (clack > 6.5) { clack = 0; if (v > 2) sfx('step'); }
+      const toStop = act.stopX - x;
+      if (x > act.limitX && v > LIMIT + 0.4 && !over) { over = true; say('Terlalu cepat! Di dekat stasiun batasnya 30 km/jam. Rem sedikit, ya.'); sfx('bad'); }
+      else if (x > act.limitX - 25 && !warnedLimit && !over) { warnedLimit = true; say('Lihat rambu 30. Dekat stasiun, kereta harus pelan-pelan.'); }
+      else if (toStop < 35 && !warnedNear && !over) { warnedNear = true; say('Siap-siap mengerem. Berhenti tepat di tanda STOP merah, ya!'); }
+      if (moving && v === 0) {
+        if (x > act.stopX - 8) finish();
+        else say(`Kereta berhenti, tapi masih ${Math.round(toStop)} meter lagi ke tanda STOP. Maju pelan-pelan.`), moving = false;
+      }
+      train.position.x = x;
+    }
+    const kmh = Math.round(v * 3.6);
+    spEl.textContent = kmh; fill.style.width = (v / VMAX) * 100 + '%'; fill.classList.toggle('fast', x > act.limitX && v > LIMIT + 0.4);
+    const d = act.stopX - x; dist.textContent = d > 0.4 ? `Jarak ke STOP: ${Math.round(d)} m` : d > -0.4 ? 'Tepat di STOP!' : `Lewat ${Math.abs(d).toFixed(1)} m`;
+    // kamera: dari kabin masinis, atau dari samping luar
+    if (view === 0) { cp.set(x + 3.2, Y + 5.3, Z); cl.set(x + 34, Y + 1.6, Z); camera.position.copy(cp); camera.lookAt(cl); }
+    else { cp.set(x - 17, Y + 8.5, Z - 3); cl.set(x + 8, Y + 1.5, Z); camera.position.lerp(cp, Math.min(1, dt * 4)); camera.lookAt(cl); }
+  });
+  let close;
+  const finished = new Promise(r => { close = () => { sfx('click'); removeEventListener('keydown', kd); removeEventListener('keyup', ku); ov.remove(); document.body.classList.remove('acting'); setCine(null);
+    hero.root.visible = true; buddy.root.visible = true; act.driving = false; train.position.x = act.stopX; act.release(); r(); }; });
+  $('.act-close').onclick = close;
+  return finished;
+}

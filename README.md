@@ -17,7 +17,7 @@ Lalu buka http://localhost:8000. Untuk hosting, unggah seluruh folder ke Netlify
 - `js/character.js`: model 3D prosedural Kaka El, Kio dan NPC, beserta animasinya
 - `js/world.js`: pembangun dunia 3D tiap level (desa, hutan & sungai, pantai, lomba 17-an di dek kapal pesiar), sepeda dan hewan yang bisa diberi makan
 - `js/world2.js`: kapal pesiar level 4 (dek, kolam & seluncuran, taman bermain, lapangan basket, pancuran air) dan suasana level 5-10 (kota, stasiun kereta, pasar, kebun binatang, perkemahan, candi)
-- `js/aktivitas.js`: permainan bebas di dalam level: belanja pakai koin di Kopdes desa dan di setiap lapak pasar (keranjang dengan penjumlahan harga), pianika di Sanggar Musik perkemahan (main bebas atau ikuti lagu dengan not angka) dan lempar bola basket di lapangan kapal pesiar
+- `js/aktivitas.js`: permainan bebas di dalam level: belanja pakai koin di Kopdes desa dan di setiap lapak pasar (keranjang dengan penjumlahan harga), simulasi masinis di stasiun (klakson, maju, rem, berhenti tepat di tanda STOP), pianika di Sanggar Musik perkemahan (main bebas atau ikuti lagu dengan not angka) dan lempar bola basket di lapangan kapal pesiar
 - `js/fauna.js`: model hewan (rusa, kambing, gajah, jerapah, harimau, dll) dan kendaraan yang bisa dinaiki: sepeda, motor, becak (teman dibonceng atau duduk di depan), dan gerobak dorong (teman duduk di atasnya)
 - `js/levels.js`: data 10 level × 5 pos, NPC, dialog. Level berikutnya terbuka setelah 3 pos selesai. **Ubah teks dan dialog di sini.**
 - `js/questions.js`: bank soal per mapel dan tingkat, lengkap dengan penjelasan "kenapa" (`why`). **Tambah atau ubah soal di sini.**

@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612210440';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210440';
-import { buildWorld } from './world.js?v=202612210440';
-import { LEVELS, TAMAN } from './levels.js?v=202612210440';
+import { buildCharacter, HEROES } from './character.js?v=202612210450';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210450';
+import { buildWorld } from './world.js?v=202612210450';
+import { LEVELS, TAMAN } from './levels.js?v=202612210450';
 const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612210440';
-import { nama } from './huruf.js?v=202612210440';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210440';
-import { playPianika, playBasket, playKopdes, playPasar } from './aktivitas.js?v=202612210440';
+import { runMission, Ctx } from './missions.js?v=202612210450';
+import { nama } from './huruf.js?v=202612210450';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210450';
+import { playPianika, playBasket, playKopdes, playPasar, playMasinis } from './aktivitas.js?v=202612210450';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -219,7 +219,7 @@ async function startAct(act) {
   mode = 'busy'; keys.clear(); player.speed = 0; $('btn-talk').classList.remove('show'); arrow.visible = false;
   clearTimeout(hintTimer); $('hint').classList.remove('show'); stopSpeak();
   const api = { THREE, act, player, hero, buddy, cam, camera, diff: save.diff, sfx, speak, noteOn, confetti, setCine: f => { cine = f; }, save, persist, balance };
-  if (act.type === 'pianika') await playPianika(api); else if (act.type === 'basket') await playBasket(api); else if (act.type === 'kopdes') await playKopdes(api); else if (act.type === 'toko') await playPasar(api);
+  if (act.type === 'pianika') await playPianika(api); else if (act.type === 'basket') await playBasket(api); else if (act.type === 'kopdes') await playKopdes(api); else if (act.type === 'toko') await playPasar(api); else if (act.type === 'masinis') await playMasinis(api);
   cine = null; stopSpeak(); cam.dist = Math.max(cam.dist, 6);
   if (mode === 'busy') mode = 'play';
 }

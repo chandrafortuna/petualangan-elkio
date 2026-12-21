@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210440';
+import * as P from './props.js?v=202612210450';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -280,7 +280,15 @@ const BUILD = {
     [loco, ...coaches].forEach((c, i) => { c.position.x = -i * 13.4; train.add(c); });
     train.position.set(-180, 0.42, -14.5);
     let st = 0, stT = 0, v = 0;
+    // simulasi masinis: pemain mengemudikan kereta ini dari luar kota sampai berhenti di peron
+    const masinis = K.addAct({ type: 'masinis', x: 26, z: -9.6, r: 2.2, label: '🚆 Jadi Masinis', face: -Math.PI / 2, train, stopX: 18, startX: -105, limitX: -30, endX: 36, driving: false, release: () => { st = 1; stT = 0; } });
+    { const bd = K.textPlane('AYO JADI\nMASINIS!', { w: 1.6, h: 1.1, bg: '#1f3b8a', border: '#ffd23f', font: 'bold 46px "Baloo 2", sans-serif' }); bd.position.set(28.2, PH + 1.7, -9.6); bd.rotation.y = -Math.PI / 2; root.add(bd); root.add(mesh(cyl(0.06, 0.06, 1.9, 6), mat('#3a3f45'), 28.25, PH + 0.95, -9.6)); circle(28.25, -9.6, 0.25); }
+    // papan STOP (tempat kepala kereta berhenti) dan rambu batas kecepatan, menghadap kereta yang datang
+    { const sp = K.textPlane('STOP', { w: 1.1, h: 0.8, bg: '#e63b2e', border: '#ffffff', font: 'bold 90px "Baloo 2", sans-serif' }); sp.position.set(24.4, 2.6, -12.4); sp.rotation.y = -Math.PI / 2; root.add(sp); root.add(mesh(cyl(0.05, 0.05, 2.3, 6), mat('#9aa1a8'), 24.45, 1.15, -12.4)); }
+    { const lt = tex('batas30', 128, 128, (g, w, h) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 60, 0, 7); g.fill(); g.strokeStyle = '#e63b2e'; g.lineWidth = 14; g.stroke(); g.fillStyle = '#17324d'; g.font = 'bold 56px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('30', 64, 68); });
+      const ls = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshStandardMaterial({ map: lt, side: THREE.DoubleSide })); ls.position.set(-30 + 6.4, 2.7, -12.5); ls.rotation.y = -Math.PI / 2; root.add(ls); root.add(mesh(cyl(0.05, 0.05, 2.3, 6), mat('#9aa1a8'), -30 + 6.45, 1.15, -12.5)); }
     updaters.push((dt) => {
+      if (masinis.driving) return;
       stT += dt;
       if (st === 0) { v = 14; train.position.x += v * dt; const left = 18 - train.position.x; if (left < 40) { v = Math.max(1.2, left * 0.35); } if (train.position.x >= 18) { train.position.x = 18; st = 1; stT = 0; } }
       else if (st === 1) { if (stT > 9) { st = 2; stT = 0; v = 0; } }
