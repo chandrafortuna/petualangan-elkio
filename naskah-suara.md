@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **230 dari 1029 kalimat**.
+Sudah bersuara: **231 dari 1029 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -119,7 +119,7 @@ Gaya: **Tokoh** (`tokoh`)
 | `L1-P1-win` | Wah, hitunganmu tepat semua. Terima kasih, Nak! | Puck | ✅ |
 | `L1-P2-1` | Selamat datang di sekolah kami! | Sulafat | ✅ |
 | `L1-P2-2` | Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar! | Sulafat | ✅ |
-| `L1-P2-win` | Hebat! Kamu pandai berbahasa Indonesia. | Sulafat |  |
+| `L1-P2-win` | Hebat! Kamu pandai berbahasa Indonesia. | Sulafat | ✅ |
 | `L1-P3-1` | Kakek punya gambar rumah adat, tapi potongannya teracak. | Puck | ✅ |
 | `L1-P3-2` | Geser potongan gambarnya sampai lengkap, lalu tebak asal rumah adat itu. | Puck | ✅ |
 | `L1-P3-win` | Bagus sekali! Kita harus bangga pada budaya Indonesia. | Puck | ✅ |

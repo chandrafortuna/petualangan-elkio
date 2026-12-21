@@ -92,7 +92,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | Batch | Voice | Gaya | Prioritas | Jumlah | Status |
 |---|---|---|---|---|---|
 | N01 | Leda (Narator) | narator | P1 | 20 | 1/20 |
-| G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | 2/3 |
+| G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | ✅ selesai |
 | L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L03 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
@@ -203,7 +203,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 2. Huruf-huruf ini tercampur aduk. Ayo susun menjadi kata atau kalimat yang benar!  
    <sub>L1-P2-2 ✅</sub>
 3. Hebat! Kamu pandai berbahasa Indonesia.  
-   <sub>L1-P2-win</sub>
+   <sub>L1-P2-win ✅</sub>
 
 ### L01 (voice: Puck, gaya: tokoh)
 
