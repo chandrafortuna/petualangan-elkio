@@ -1,7 +1,7 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210433';
+import * as P from './props.js?v=202612210440';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -413,6 +413,7 @@ const BUILD = {
           if (isFree(x, z, 1.9)) {
             const type = list[k++];
             put(stallCache[type] ||= stallProp(type), x, z, ry, 1, 0); rect(x - 1.65, x + 1.65, z - 1.25, z + 1.25);
+            { const nm = LAPAK[type].label.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); K.addAct({ type: 'toko', shop: type, name: nm, x, z: z + 2.05 * Math.cos(ry), r: 1.45, label: `🛍️ Beli ${nm}`, face: ry + Math.PI }); }
             if (sn++ % 3 === 0) { const c = Math.cos(ry); K.addPerson(SELLERS[(sn / 3 | 0) % SELLERS.length], x + ((sn / 3 | 0) % 2 ? 0.6 : -0.6), z - 0.65 * c, ry); }
           }
           x += side * 3.35;

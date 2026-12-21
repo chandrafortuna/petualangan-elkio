@@ -9,7 +9,7 @@ Ada **4 pengisi suara**. Setiap batch hanya memakai satu suara dan satu gaya:
 | L01, L02, … | Tokoh laki-laki | **Puck** | Pak, Kakek, Mbah, Kak (laki-laki) |
 | P01, P02, … | Tokoh perempuan | **Aoede** | Bu, Nenek, Kak (perempuan) selain Bu Guru |
 
-Total **62 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
+Total **63 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
 Urutan yang disarankan ada di tabel "Ringkasan batch": mulai dari prioritas 1.
 
 ## Cara pakai (untuk Papap)
@@ -110,6 +110,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | N27 | Leda (Narator) | narator | P2 | 3 | belum |
 | N28 | Leda (Narator) | narator | P2 | 2 | belum |
 | N29 | Leda (Narator) | narator | P2 | 1 | belum |
+| N30 | Leda (Narator) | narator | P2 | 1 | belum |
 | N07 | Leda (Narator) | soal | P3 | 20 | belum |
 | N08 | Leda (Narator) | soal | P3 | 20 | belum |
 | N09 | Leda (Narator) | soal | P3 | 20 | belum |
@@ -704,6 +705,11 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 
 1. Terima kasih sudah belanja di Kopdes!  
    <sub>sistem-15</sub>
+
+### N30 (voice: Leda, gaya: narator)
+
+1. Terima kasih, ayo belanja lagi di pasar!  
+   <sub>sistem-17</sub>
 
 ### N07 (voice: Leda, gaya: soal)
 

@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **231 dari 1035 kalimat**.
+Sudah bersuara: **231 dari 1036 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -68,7 +68,7 @@ Perintah ini memotong diam di awal dan akhir, menyamakan volume, mengubah ke mp3
 ## 5. Urutan kerja yang disarankan
 
 1. **Prioritas 1** (160 kalimat, 8.437 karakter): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
-2. **Prioritas 2** (96 kalimat, 4.157 karakter): narasi sistem, instruksi mini game, dan umpan balik.
+2. **Prioritas 2** (97 kalimat, 4.197 karakter): narasi sistem, instruksi mini game, dan umpan balik.
 3. **Prioritas 3** (392 kalimat, 16.768 karakter): pertanyaan soal.
 4. **Prioritas 4** (387 kalimat, 5.683 karakter): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
 
@@ -310,6 +310,7 @@ Gaya: **Narator** (`narator`)
 | `sistem-12` | Hebat! Lagunya merdu sekali! | Leda |  |
 | `sistem-13` | Hebat! Kamu jago main basket! | Leda |  |
 | `sistem-15` | Terima kasih sudah belanja di Kopdes! | Leda |  |
+| `sistem-17` | Terima kasih, ayo belanja lagi di pasar! | Leda |  |
 | `pilih-el` | Aku Kaka El! Ayo bertualang! | Leda | ✅ |
 | `pilih-kio` | Aku Kio! Ayo kita pergi! | Leda | ✅ |
 | `makan-kerbau` | Kerbau senang makan rumput. | Leda | ✅ |

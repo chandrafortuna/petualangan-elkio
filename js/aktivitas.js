@@ -186,19 +186,44 @@ const BARANG = [
   { id: 'pensil', ico: '✏️', name: 'Pensil', price: 1, info: 'Pensil untuk menulis dan menggambar.' },
   { id: 'pupuk', ico: '🌱', name: 'Pupuk', price: 3, info: 'Pupuk membuat padi di sawah tumbuh subur.' },
 ];
+// barang dagangan lapak pasar (per jenis lapak)
+const it = (id, ico, name, price, info) => ({ id, ico, name, price, info });
+export const DAGANGAN = {
+  sayur: [it('sawi', '🥬', 'Sawi', 1, 'Sayur hijau membuat badan sehat.'), it('wortel', '🥕', 'Wortel', 1, 'Wortel baik untuk mata.'), it('tomat', '🍅', 'Tomat', 1, 'Tomat bisa dibuat sambal atau jus.'), it('jagung', '🌽', 'Jagung', 2, 'Jagung enak direbus atau dibakar.'), it('timun', '🥒', 'Timun', 1, 'Timun segar untuk lalapan.'), it('terong', '🍆', 'Terong', 1, 'Terong enak dibuat balado.')],
+  buah: [it('pisang', '🍌', 'Pisang', 2, 'Pisang memberi tenaga untuk bermain.'), it('jeruk', '🍊', 'Jeruk', 1, 'Jeruk banyak vitamin C.'), it('mangga', '🥭', 'Mangga', 2, 'Mangga manis dan harum.'), it('semangka', '🍉', 'Semangka', 3, 'Semangka banyak airnya, segar sekali.'), it('nanas', '🍍', 'Nanas', 2, 'Nanas rasanya manis dan asam.'), it('apel', '🍎', 'Apel', 2, 'Apel renyah dan manis.')],
+  ikan: [it('kembung', '🐟', 'Ikan Kembung', 3, 'Ikan laut kaya protein.'), it('nila', '🐠', 'Ikan Nila', 3, 'Ikan nila hidup di kolam air tawar.'), it('udang', '🦐', 'Udang', 4, 'Udang berubah merah saat dimasak.'), it('cumi', '🦑', 'Cumi-cumi', 4, 'Cumi-cumi punya banyak tentakel.')],
+  daging: [it('ayam', '🍗', 'Daging Ayam', 4, 'Daging ayam enak digoreng atau dibuat sup.'), it('sapi', '🥩', 'Daging Sapi', 4, 'Daging sapi bisa dibuat rendang.')],
+  bumbu: [it('bawangputih', '🧄', 'Bawang Putih', 1, 'Bawang putih membuat masakan harum.'), it('bawangmerah', '🧅', 'Bawang Merah', 1, 'Bawang merah dipakai di banyak masakan.'), it('cabai', '🌶️', 'Cabai', 1, 'Cabai rasanya pedas!'), it('jahe', '🫚', 'Jahe', 1, 'Jahe membuat badan terasa hangat.')],
+  sembako: [it('beras', '🍚', 'Beras', 3, 'Beras dimasak menjadi nasi.'), it('gula', '🍬', 'Gula', 2, 'Gula membuat teh menjadi manis.'), it('minyak', '🛢️', 'Minyak Goreng', 2, 'Minyak goreng untuk menggoreng tempe dan tahu.'), it('garam', '🧂', 'Garam', 1, 'Garam membuat masakan terasa gurih.')],
+  telur: [it('telur', '🥚', 'Telur Ayam', 2, 'Telur membuat badan kuat.'), it('telurbebek', '🪺', 'Telur Bebek', 2, 'Telur bebek bisa dibuat telur asin.')],
+  kue: [it('klepon', '🍡', 'Klepon', 1, 'Klepon berisi gula merah yang lumer.'), it('lapis', '🍰', 'Kue Lapis', 1, 'Kue lapis warnanya berlapis-lapis.'), it('puding', '🍮', 'Puding', 1, 'Puding lembut dan manis.'), it('donat', '🍩', 'Donat', 1, 'Donat bentuknya bulat berlubang.')],
+  kain: [it('kaos', '👕', 'Kaos', 4, 'Kaos nyaman dipakai bermain.'), it('selendang', '🧣', 'Selendang', 3, 'Selendang dipakai untuk menari.'), it('topi', '🧢', 'Topi', 2, 'Topi melindungi kepala dari panas.')],
+  gerabah: [it('kendi', '🏺', 'Kendi', 3, 'Kendi dari tanah liat untuk menyimpan air.'), it('pot', '🪴', 'Pot Bunga', 2, 'Pot untuk menanam bunga.'), it('cobek', '🥣', 'Cobek', 2, 'Cobek untuk mengulek sambal.')],
+  bunga: [it('mawar', '🌹', 'Mawar', 1, 'Mawar merah harum sekali.'), it('matahari', '🌻', 'Bunga Matahari', 2, 'Bunga matahari menghadap ke arah matahari.'), it('melati', '🌼', 'Melati', 1, 'Melati adalah bunga nasional Indonesia.')],
+  mainan: [it('layangan', '🪁', 'Layang-layang', 2, 'Layang-layang terbang tinggi ditiup angin.'), it('yoyo', '🪀', 'Yoyo', 1, 'Yoyo naik turun di talinya.'), it('bola', '⚽', 'Bola', 3, 'Ayo main bola bersama teman!'), it('balon', '🎈', 'Balon', 1, 'Balon berisi udara.')],
+  tempe: [it('tempe', '🟫', 'Tempe', 1, 'Tempe dibuat dari kedelai.'), it('tahu', '⬜', 'Tahu', 1, 'Tahu juga dibuat dari kedelai.')],
+};
+const ICON = {}; for (const b of [...BARANG, ...Object.values(DAGANGAN).flat()]) ICON[b.id] ||= b.ico;
 export function playKopdes(api) {
+  return playToko(api, { title: '🛒 Kopdes', greet: 'Selamat datang di Koperasi Desa! Pilih barang, lalu bayar dengan koin.', items: BARANG, thanks: () => api.speak('Terima kasih sudah belanja di Kopdes!') });
+}
+export function playPasar(api) {
+  const { act } = api;
+  return playToko(api, { title: '🛍️ ' + act.name, greet: `Selamat datang di lapak ${act.name.toLowerCase()}! Mau beli apa?`, items: DAGANGAN[act.shop] || [], thanks: () => api.speak('Terima kasih, ayo belanja lagi di pasar!') });
+}
+function playToko(api, shop) {
   const { act, player, hero, buddy, cam, sfx, speak, confetti, save, persist, balance } = api;
   player.yaw = act.face; hero.root.rotation.y = act.face; cam.yaw = act.face; cam.pitch = 0.3; cam.dist = 5.5;
   save.belanja ||= {};
   const ov = el('div', 'act-panel kopdes');
-  ov.innerHTML = `<div class="act-top"><b>🛒 Kopdes</b><span class="act-msg">Selamat datang di Koperasi Desa! Pilih barang, lalu bayar dengan koin.</span><span class="kd-saldo pill"><span class="ico coin"></span><b></b></span><button class="btn act-close">Selesai</button></div>
-    <div class="kd-items">${BARANG.map(b => `<button class="kd-item" data-id="${b.id}"><span class="kd-ico">${b.ico}</span><span class="kd-nm">${b.name}</span><span class="kd-pr"><span class="ico coin"></span>${b.price}</span></button>`).join('')}</div>
+  ov.innerHTML = `<div class="act-top"><b>${shop.title}</b><span class="act-msg">${shop.greet}</span><span class="kd-saldo pill"><span class="ico coin"></span><b></b></span><button class="btn act-close">Selesai</button></div>
+    <div class="kd-items">${shop.items.map(b => `<button class="kd-item" data-id="${b.id}"><span class="kd-ico">${b.ico}</span><span class="kd-nm">${b.name}</span><span class="kd-pr"><span class="ico coin"></span>${b.price}</span></button>`).join('')}</div>
     <div class="kd-cart"><div class="kd-list"></div><div class="kd-sum"></div><button class="btn green kd-pay">Bayar</button></div>
     <div class="kd-bag"></div>`;
   document.body.appendChild(ov); document.body.classList.add('acting');
   const msg = ov.querySelector('.act-msg'), list = ov.querySelector('.kd-list'), sum = ov.querySelector('.kd-sum'), pay = ov.querySelector('.kd-pay'), bag = ov.querySelector('.kd-bag'), saldo = ov.querySelector('.kd-saldo b');
   const cart = [];
-  const find = id => BARANG.find(b => b.id === id);
+  const find = id => shop.items.find(b => b.id === id);
   const render = () => {
     const bal = balance(save), tot = cart.reduce((a, b) => a + b.price, 0);
     saldo.textContent = bal;
@@ -206,7 +231,7 @@ export function playKopdes(api) {
     sum.innerHTML = cart.length ? `${cart.map(b => b.price).join(' + ')} = <b>${tot}</b> koin` : '';
     pay.disabled = !cart.length;
     const own = Object.entries(save.belanja).filter(([, n]) => n > 0);
-    bag.innerHTML = own.length ? `<b>Tas belanjamu:</b> ${own.map(([id, n]) => `<span>${find(id)?.ico || ''}×${n}</span>`).join(' ')}` : '';
+    bag.innerHTML = own.length ? `<b>Tas belanjamu:</b> ${own.map(([id, n]) => `<span>${ICON[id] || ''}×${n}</span>`).join(' ')}` : '';
   };
   ov.querySelectorAll('.kd-item').forEach(btn => btn.onclick = () => {
     const b = find(btn.dataset.id);
@@ -223,7 +248,7 @@ export function playKopdes(api) {
     msg.textContent = `Terima kasih! Kamu membayar ${tot} koin. Sisa koinmu ${bal - tot}.`;
     cart.length = 0; render();
     sfx('coin'); setTimeout(() => sfx('star'), 200); hero.cheer(1.5); buddy.cheer(1.5); confetti(30);
-    speak('Terima kasih sudah belanja di Kopdes!');
+    shop.thanks();
   };
   render();
   let close;

@@ -1,7 +1,7 @@
 // Taman Huruf: mini game belajar membaca untuk anak TK (huruf, suku kata, kata, kalimat).
 // Semua petunjuk dibacakan, tombol besar, tanpa batas waktu, dan salah tidak dihukum (cukup "coba lagi").
-import { sfx, speak } from './audio.js?v=202612210433';
-import { shuffle, take, pick } from './questions.js?v=202612210433';
+import { sfx, speak } from './audio.js?v=202612210440';
+import { shuffle, take, pick } from './questions.js?v=202612210440';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SPK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
