@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612250417';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612250417';
-import { buildWorld } from './world.js?v=202612250417';
-import { LEVELS, TAMAN, MUTIARA } from './levels.js?v=202612250417';
+import { buildCharacter, HEROES } from './character.js?v=202612250436';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612250436';
+import { buildWorld } from './world.js?v=202612250436';
+import { LEVELS, TAMAN, MUTIARA } from './levels.js?v=202612250436';
 const ALL = [...LEVELS, TAMAN, MUTIARA]; // indeks 10 = Taman Huruf (side quest), 11 = Komplek Mutiara Asri (peta jelajah)
-import { runMission, Ctx } from './missions.js?v=202612250417';
-import { nama } from './huruf.js?v=202612250417';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612250417';
-import { playPianika, playBasket, playKopdes, playPasar, playMasinis } from './aktivitas.js?v=202612250417';
+import { runMission, Ctx } from './missions.js?v=202612250436';
+import { nama } from './huruf.js?v=202612250436';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612250436';
+import { playPianika, playBasket, playKopdes, playPasar, playMasinis } from './aktivitas.js?v=202612250436';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -281,7 +281,7 @@ function collide(p, r) {
       p[push[1]] = push[2];
     }
   }
-  const R = 54, d = Math.hypot(p.x, p.z); if (d > R) { p.x *= R / d; p.z *= R / d; }
+  const R = world.R || 54, d = Math.hypot(p.x, p.z); if (d > R) { p.x *= R / d; p.z *= R / d; }
 }
 
 const tmpV = new THREE.Vector3();
@@ -429,6 +429,28 @@ function updatePlay(dt) {
 }
 let stepAcc = 0;
 
+// rumah yang berada di antara kamera dan pemain dibuat tembus pandang (dipakai di peta komplek yang padat)
+const fadeMats = new Map();
+const fadedMat = m => { if (Array.isArray(m)) return m.map(fadedMat); let f = fadeMats.get(m); if (!f) { f = m.clone(); f.transparent = true; f.opacity = 0.22; f.depthWrite = false; fadeMats.set(m, f); } return f; };
+function setFaded(fd, on) {
+  if (!!fd.faded === on) return; fd.faded = on;
+  fd.g.traverse(o => { if (!o.isMesh) return; if (on) { o.userData.mat0 = o.material; o.material = fadedMat(o.material); o.castShadow = false; } else if (o.userData.mat0) { o.material = o.userData.mat0; o.castShadow = true; } });
+}
+function fadeOccluders() {
+  const th = world.fadeAngle || 0, c = Math.cos(th), s = Math.sin(th);
+  const loc = (x, z) => [x * c + z * s, -x * s + z * c];
+  const [cu, cv] = loc(camera.position.x, camera.position.z), [pu, pv] = loc(player.pos.x, player.pos.z);
+  for (const fd of world.fadeables) {
+    // uji ruas kamera→pemain terhadap kotak tapak rumah (sejajar sumbu lokal), metode slab
+    let t0 = 0, t1 = 1, hit = true;
+    for (const [a, d, lo, hi] of [[cu, pu - cu, fd.u - fd.hw, fd.u + fd.hw], [cv, pv - cv, fd.v - fd.hd, fd.v + fd.hd]]) {
+      if (Math.abs(d) < 1e-6) { if (a < lo || a > hi) { hit = false; break; } continue; }
+      let ta = (lo - a) / d, tb = (hi - a) / d; if (ta > tb) [ta, tb] = [tb, ta];
+      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) { hit = false; break; }
+    }
+    setFaded(fd, hit && t0 < 0.97);
+  }
+}
 function updateCamera(dt) {
   cam.target.lerp(tmpV.set(player.pos.x, player.pos.y * 0.5 + 1.25, player.pos.z), Math.min(1, dt * 8));
   const h = Math.cos(cam.pitch) * cam.dist;
@@ -436,6 +458,7 @@ function updateCamera(dt) {
   want.y = Math.max(0.6, want.y);
   cam.pos.lerp(want, Math.min(1, dt * 6));
   camera.position.copy(cam.pos); camera.lookAt(cam.target);
+  if (world.fadeables && world.fadeables.length) fadeOccluders();
   // bayangan mengikuti pemain
   sunL.position.set(player.pos.x + 20, 30, player.pos.z + 12); sunL.target.position.copy(player.pos);
 }
