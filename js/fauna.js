@@ -1,8 +1,8 @@
 // Hewan yang bisa diberi makan + sepeda yang bisa dinaiki.
 // Hewan dibuat dari bentuk sederhana (digabung per bahan), lalu dibungkus Group supaya bisa dianimasikan.
 import * as THREE from 'three';
-import { mat } from './character.js?v=202612210450';
-import * as P from './props.js?v=202612210450';
+import { mat } from './character.js?v=202612250417';
+import * as P from './props.js?v=202612250417';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 8) => new THREE.CylinderGeometry(rt, rb, h, s);

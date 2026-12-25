@@ -3,7 +3,7 @@
 Panduan ini berisi pengaturan, gaya suara, aturan nama file, dan daftar semua kalimat yang dibacakan di game, lengkap dengan kode (ID) file-nya.
 Game memutar file suara untuk kalimat yang sudah punya file. Kalimat yang belum punya file tetap dibacakan suara HP, jadi suara bisa dibuat **bertahap**.
 
-Sudah bersuara: **231 dari 1038 kalimat**.
+Sudah bersuara: **231 dari 1050 kalimat**.
 
 ## 1. Pengaturan (Google AI Studio → Generate speech)
 
@@ -67,10 +67,10 @@ Perintah ini memotong diam di awal dan akhir, menyamakan volume, mengubah ke mp3
 
 ## 5. Urutan kerja yang disarankan
 
-1. **Prioritas 1** (160 kalimat, 8.437 karakter): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
-2. **Prioritas 2** (99 kalimat, 4.275 karakter): narasi sistem, instruksi mini game, dan umpan balik.
+1. **Prioritas 1** (161 kalimat, 8.602 karakter): pembuka level dan dialog tokoh di 10 level. Ini yang paling sering didengar.
+2. **Prioritas 2** (100 kalimat, 4.341 karakter): narasi sistem, instruksi mini game, dan umpan balik.
 3. **Prioritas 3** (392 kalimat, 16.768 karakter): pertanyaan soal.
-4. **Prioritas 4** (387 kalimat, 5.683 karakter): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
+4. **Prioritas 4** (397 kalimat, 6.255 karakter): seluruh Taman Huruf (dialog, petunjuk TK, huruf, suku kata, kata). Dikerjakan paling akhir.
 
 Jawaban pilihan ganda, angka acak, harga, dan jam tidak dibuat suaranya. Bagian itu tetap dibacakan suara HP.
 
@@ -107,6 +107,7 @@ Gaya: **Narator** (`narator`)
 | `intro-L9` | Udara pegunungan sejuk sekali! Selamat datang di bumi perkemahan dan kebun teh. Ada lima pos menantimu. | Leda | ✅ |
 | `intro-L10` | Inilah level terakhir: kompleks candi peninggalan nenek moyang kita! Selesaikan lima pos untuk menjadi Penjelajah Nusantara. | Leda | ✅ |
 | `intro-taman` | Selamat datang di Taman Huruf! Di sini kita belajar membaca sambil bermain. Datangi lima teman yang membawa bendera, ya! | Leda | ✅ |
+| `intro-mutiara` | Selamat datang di Komplek Mutiara Asri! Ayo jalan-jalan keliling komplek, main ke lapangan, dan lihat sawah di belakang. Ada lima teman yang menunggu di pos bendera. | Leda |  |
 
 ### Dialog tokoh: 10 level
 
@@ -303,6 +304,7 @@ Gaya: **Narator** (`narator`)
 | `sistem-10` | Ayo naik, aku dorong gerobaknya! | Leda |  |
 | `sistem-1` | Kring kring! Ayo bonceng, kita bersepeda! | Leda | ✅ |
 | `sistem-2` | Selesaikan minimal tiga pos di level sebelumnya dulu, ya! | Leda | ✅ |
+| `sistem-21` | Hebat! Kamu sudah menyelesaikan semua pos di Komplek Mutiara Asri. | Leda |  |
 | `sistem-4` | Upacara penaikan bendera Merah Putih. Hormat, grak! | Leda | ✅ |
 | `sistem-5` | Selamat! Kamu resmi menjadi Petualang Cilik Indonesia! | Leda | ✅ |
 | `sistem-6` | Selamat datang di Lemari Gaya! Pilih baju, topi, atau tas yang kamu suka. | Leda | ✅ |
@@ -929,6 +931,16 @@ Gaya: **Tokoh** (`tokoh`)
 | `T-P5-1` | Cucuku yang pintar, Nenek punya kalimat yang berantakan. | Aoede |  |
 | `T-P5-2` | Lihat gambarnya, lalu susun kata-katanya menjadi kalimat yang benar. | Aoede |  |
 | `T-P5-win` | Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat! | Aoede |  |
+| `M-P1-1` | Selamat datang di Mutiara Asri! Bapak menjaga keamanan komplek. | Puck |  |
+| `M-P1-2` | Di jalan komplek juga banyak motor lewat. Susun langkah aman menyeberang dan bersepeda, ya. | Puck |  |
+| `M-P1-win` | Tepat! Hati-hati di jalan, ya. | Puck |  |
+| `M-P2-1` | Sayur, sayur! Ibu keliling komplek setiap pagi. | Aoede |  |
+| `M-P3-1` | Halo! Bapak ketua RT di komplek ini. | Puck |  |
+| `M-P3-2` | Warga yang baik tahu tentang Pancasila dan provinsi di Indonesia. Ayo jawab kuisnya! | Puck |  |
+| `M-P3-win` | Hebat! Kamu warga cilik yang cerdas. | Puck |  |
+| `M-P4-1` | Sore-sore enaknya main di lapangan. Ayo ikut lomba tarik tambang! | Puck |  |
+| `M-P5-1` | Halo, Nak! Ini sawah Bapak di belakang komplek. | Puck |  |
+| `M-P5-2` | Susun langkah-langkah menanam padi dari yang pertama sampai terakhir, ya. | Puck |  |
 
 ### Taman Huruf: petunjuk dan pujian
 

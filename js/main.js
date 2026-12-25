@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { buildCharacter, HEROES } from './character.js?v=202612210450';
-import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612210450';
-import { buildWorld } from './world.js?v=202612210450';
-import { LEVELS, TAMAN } from './levels.js?v=202612210450';
-const ALL = [...LEVELS, TAMAN]; // indeks 10 = Taman Huruf (side quest)
-import { runMission, Ctx } from './missions.js?v=202612210450';
-import { nama } from './huruf.js?v=202612210450';
-import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612210450';
-import { playPianika, playBasket, playKopdes, playPasar, playMasinis } from './aktivitas.js?v=202612210450';
+import { buildCharacter, HEROES } from './character.js?v=202612250417';
+import { SLOTS, ITEMS, item, DEFAULT_LOOK, lookOpts, baseSwatch, balance } from './wardrobe.js?v=202612250417';
+import { buildWorld } from './world.js?v=202612250417';
+import { LEVELS, TAMAN, MUTIARA } from './levels.js?v=202612250417';
+const ALL = [...LEVELS, TAMAN, MUTIARA]; // indeks 10 = Taman Huruf (side quest), 11 = Komplek Mutiara Asri (peta jelajah)
+import { runMission, Ctx } from './missions.js?v=202612250417';
+import { nama } from './huruf.js?v=202612250417';
+import { initAudio, playMusic, sfx, speak, stopSpeak, setMusic, isMusic, setVoice, isVoice, noteOn } from './audio.js?v=202612250417';
+import { playPianika, playBasket, playKopdes, playPasar, playMasinis } from './aktivitas.js?v=202612250417';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -41,7 +41,7 @@ const postsDone = id => ALL[id - 1].posts.filter(p => save.stars[id + '-' + p.n]
 const maxStars = id => ALL[id - 1].posts.length * 3;
 const MAX_ALL = LEVELS.reduce((a, l) => a + l.posts.length * 3, 0);
 // level terbuka bila level sebelumnya sudah selesai minimal 3 pos (atau level ini sudah pernah dimainkan)
-const unlocked = id => id === 1 || id === TAMAN.id || postsDone(id - 1) >= 3 || postsDone(id) > 0;
+const unlocked = id => id === 1 || id === TAMAN.id || id === MUTIARA.id || postsDone(id - 1) >= 3 || postsDone(id) > 0;
 
 const BADGES = [
   ...LEVELS.map(l => ({ id: 'L' + l.id, name: l.badge.name, desc: `Selesaikan semua pos di ${l.name}`, color: l.badge.color, mark: l.badge.mark })),
@@ -113,7 +113,7 @@ function loadWorld(i) {
   levelIdx = i; const L = ALL[i];
   world = buildWorld(L);
   scene.add(world.root);
-  const fogC = { desa: '#cdeeff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kapal: '#dcefff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2', taman: '#fde8f0' }[L.theme];
+  const fogC = { desa: '#cdeeff', mutiara: '#d6efff', hutan: '#d9f2e6', pantai: '#ffeec8', merdeka: '#e8f6ff', kapal: '#dcefff', kota: '#e6eef7', stasiun: '#eaf2fb', pasar: '#fff3dc', zoo: '#e2f3d8', kemah: '#dfeee6', candi: '#f6e2c2', taman: '#fde8f0' }[L.theme];
   scene.fog.color.set(fogC);
   // koin & bintang dari simpanan
   const got = save.coins[L.id] || [];
@@ -536,6 +536,10 @@ function renderMap() {
     const T = TAMAN, st = levelStars(T.id), done = levelDone(T.id), hot = save.hero === 'kio' && !done;
     return `<button class="node side ${done ? 'done' : ''} ${hot ? 'next' : ''}" data-l="${LEVELS.length}" style="left:10%;top:11%">
       <span class="disc">Aa</span><span class="lbl">${esc(T.short)}</span><span class="chip"><span class="ico star"></span>${st}/${maxStars(T.id)}</span></button>`;
+  })() + (() => {
+    const M = MUTIARA, st = levelStars(M.id), done = levelDone(M.id);
+    return `<button class="node side ${done ? 'done' : ''}" data-l="${LEVELS.length + 1}" style="left:90%;top:11%">
+      <span class="disc">🏠</span><span class="lbl">${esc(M.short)}</span><span class="chip"><span class="ico star"></span>${st}/${maxStars(M.id)}</span></button>`;
   })();
   board.querySelectorAll('.node').forEach(n => n.onclick = () => {
     const i = +n.dataset.l; sfx('click');
@@ -640,6 +644,13 @@ async function finishPost(post, stars) {
 }
 async function finishLevel() {
   const L = ALL[levelIdx];
+  if (L.id === MUTIARA.id) {
+    speak('Hebat! Kamu sudah menyelesaikan semua pos di Komplek Mutiara Asri.');
+    const v = await modal(`<h2>Mutiara Asri selesai!</h2>${starRow(levelStars(L.id), maxStars(L.id), 'bigstars small9')}
+      <p>Semua teman di komplek sudah kamu bantu. Main lagi kapan saja untuk jalan-jalan keliling komplek!</p>
+      <div class="ctrls"><button class="btn ghost" data-v="stay">Jalan-jalan lagi</button><button class="btn big" data-v="map">Ke peta</button></div>`);
+    if (v === 'map') openMap(); return;
+  }
   if (L.side) {
     const b = award('baca'); if (b) await showBadge(b);
     speak('Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!');

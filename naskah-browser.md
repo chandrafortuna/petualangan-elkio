@@ -9,7 +9,7 @@ Ada **4 pengisi suara**. Setiap batch hanya memakai satu suara dan satu gaya:
 | L01, L02, … | Tokoh laki-laki | **Puck** | Pak, Kakek, Mbah, Kak (laki-laki) |
 | P01, P02, … | Tokoh perempuan | **Aoede** | Bu, Nenek, Kak (perempuan) selain Bu Guru |
 
-Total **64 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
+Total **68 batch**, paling banyak 20 kalimat per batch. B01 (pembuka level, Leda) sudah selesai.
 Urutan yang disarankan ada di tabel "Ringkasan batch": mulai dari prioritas 1.
 
 ## Cara pakai (untuk Papap)
@@ -92,6 +92,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | Batch | Voice | Gaya | Prioritas | Jumlah | Status |
 |---|---|---|---|---|---|
 | N01 | Leda (Narator) | narator | P1 | 20 | 1/20 |
+| N32 | Leda (Narator) | narator | P1 | 1 | belum |
 | G01 | Sulafat (Bu Guru) | tokoh | P1 | 3 | ✅ selesai |
 | L01 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
 | L02 | Puck (Tokoh laki-laki) | tokoh | P1 | 20 | ✅ selesai |
@@ -112,6 +113,7 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | N29 | Leda (Narator) | narator | P2 | 1 | belum |
 | N30 | Leda (Narator) | narator | P2 | 1 | belum |
 | N31 | Leda (Narator) | narator | P2 | 2 | belum |
+| N33 | Leda (Narator) | narator | P2 | 1 | belum |
 | N07 | Leda (Narator) | soal | P3 | 20 | belum |
 | N08 | Leda (Narator) | soal | P3 | 20 | belum |
 | N09 | Leda (Narator) | soal | P3 | 20 | belum |
@@ -154,7 +156,9 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 | G21 | Sulafat (Bu Guru) | huruf | P4 | 20 | belum |
 | G22 | Sulafat (Bu Guru) | huruf | P4 | 6 | belum |
 | L06 | Puck (Tokoh laki-laki) | tokoh | P4 | 6 | belum |
+| L07 | Puck (Tokoh laki-laki) | tokoh | P4 | 9 | belum |
 | P05 | Aoede (Tokoh perempuan) | tokoh | P4 | 6 | belum |
+| P06 | Aoede (Tokoh perempuan) | tokoh | P4 | 1 | belum |
 
 ## Daftar kalimat per batch
 
@@ -200,6 +204,11 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>lencana-pramuka-teladan</sub>
 20. Kamu mendapat lencana Penjaga Warisan Budaya  
    <sub>lencana-penjaga-warisan-budaya</sub>
+
+### N32 (voice: Leda, gaya: narator)
+
+1. Selamat datang di Komplek Mutiara Asri! Ayo jalan-jalan keliling komplek, main ke lapangan, dan lihat sawah di belakang. Ada lima teman yang menunggu di pos bendera.  
+   <sub>intro-mutiara</sub>
 
 ### G01 (voice: Sulafat, gaya: tokoh)
 
@@ -718,6 +727,11 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>sistem-19</sub>
 2. Hebat! Kereta berhenti tepat di peron.  
    <sub>sistem-20</sub>
+
+### N33 (voice: Leda, gaya: narator)
+
+1. Hebat! Kamu sudah menyelesaikan semua pos di Komplek Mutiara Asri.  
+   <sub>sistem-21</sub>
 
 ### N07 (voice: Leda, gaya: soal)
 
@@ -2391,6 +2405,27 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
 6. Ajaib! Kamu sudah bisa membaca sendiri.  
    <sub>T-P4-win</sub>
 
+### L07 (voice: Puck, gaya: tokoh)
+
+1. Selamat datang di Mutiara Asri! Bapak menjaga keamanan komplek.  
+   <sub>M-P1-1</sub>
+2. Di jalan komplek juga banyak motor lewat. Susun langkah aman menyeberang dan bersepeda, ya.  
+   <sub>M-P1-2</sub>
+3. Tepat! Hati-hati di jalan, ya.  
+   <sub>M-P1-win</sub>
+4. Halo! Bapak ketua RT di komplek ini.  
+   <sub>M-P3-1</sub>
+5. Warga yang baik tahu tentang Pancasila dan provinsi di Indonesia. Ayo jawab kuisnya!  
+   <sub>M-P3-2</sub>
+6. Hebat! Kamu warga cilik yang cerdas.  
+   <sub>M-P3-win</sub>
+7. Sore-sore enaknya main di lapangan. Ayo ikut lomba tarik tambang!  
+   <sub>M-P4-1</sub>
+8. Halo, Nak! Ini sawah Bapak di belakang komplek.  
+   <sub>M-P5-1</sub>
+9. Susun langkah-langkah menanam padi dari yang pertama sampai terakhir, ya.  
+   <sub>M-P5-2</sub>
+
 ### P05 (voice: Aoede, gaya: tokoh)
 
 1. Hai! Kakak suka bercerita.  
@@ -2405,3 +2440,8 @@ Bacakan seperti guru SD yang sedang bertanya dengan sabar di kelas. Tekankan kat
    <sub>T-P5-2</sub>
 6. Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat!  
    <sub>T-P5-win</sub>
+
+### P06 (voice: Aoede, gaya: tokoh)
+
+1. Sayur, sayur! Ibu keliling komplek setiap pagi.  
+   <sub>M-P2-1</sub>

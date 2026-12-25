@@ -1,7 +1,7 @@
 // Susun daftar naskah suara ber-ID dari data game → tools/vo-naskah.json (dipakai tools/vo.mjs). Jalankan: node tools/vo-naskah.mjs
 import fs from 'fs';
 const ROOT = new URL('..', import.meta.url).pathname, R = ROOT + 'js/';
-const { LEVELS, TAMAN } = await import(R + 'levels.js');
+const { LEVELS, TAMAN, MUTIARA } = await import(R + 'levels.js');
 const Q = await import(R + 'questions.js');
 const { BANK, URUT } = await import(R + 'bank.js');
 const mis = fs.readFileSync(R + 'missions.js', 'utf8'), main = fs.readFileSync(R + 'main.js', 'utf8') + fs.readFileSync(R + 'aktivitas.js', 'utf8'), fauna = fs.readFileSync(R + 'fauna.js', 'utf8'), hur = fs.readFileSync(R + 'huruf.js', 'utf8');
@@ -23,11 +23,12 @@ const slug = s => key(s).replace(/ /g, '-');
 
 // ---- PRIORITAS 1 ----
 grp(1, 'Pembuka level', 'narator');
-LEVELS.forEach(L => add(`intro-L${L.id}`, L.intro)); add('intro-taman', TAMAN.intro);
+LEVELS.forEach(L => add(`intro-L${L.id}`, L.intro)); add('intro-taman', TAMAN.intro); add('intro-mutiara', MUTIARA.intro);
 grp(1, 'Dialog tokoh: 10 level', 'tokoh');
 for (const L of LEVELS) for (const p of L.posts) { who = p.npc; [].concat(p.say).forEach((s, i) => add(`L${L.id}-P${p.n}-${i + 1}`, s)); add(`L${L.id}-P${p.n}-win`, p.win); }
 grp(4, 'Taman Huruf: dialog tokoh', 'tokoh');
 for (const p of TAMAN.posts) { who = p.npc; p.say.forEach((s, i) => add(`T-P${p.n}-${i + 1}`, s)); add(`T-P${p.n}-win`, p.win); }
+for (const p of MUTIARA.posts) { who = p.npc; p.say.forEach((s, i) => add(`M-P${p.n}-${i + 1}`, s)); add(`M-P${p.n}-win`, p.win); }
 grp(4, 'Taman Huruf: petunjuk dan pujian', 'tk');
 for (const s of ['Baca katanya, lalu ketuk gambar yang cocok.', 'Lihat gambarnya.', 'Susun kata-katanya menjadi kalimat, mulai dari kata pertama.', 'Ayo susun kalimat berikutnya!', 'Ketuk tulisan yang bunyinya', 'Kamu menemukan semua balon huruf!', 'Ada balon huruf tersembunyi di sini!', 'Kumpulkan semuanya, lalu susun menjadi kata.', 'Hebat! Kamu sudah menyelesaikan semua pos di Taman Huruf. Kamu pintar membaca!', 'Huruf besar dan kecil', 'Huruf besar saja', 'Huruf kecil saja']) add('tk-' + slug(s).slice(0, 28), s);
 for (const s of ['Coba lagi, yuk!', 'Hampir!', 'Coba lagi, ya.', 'Belum, ayo coba yang lain.', 'Pintar!', 'Hebat!', 'Betul!', 'Keren!', 'Bagus sekali!']) add('puji-' + slug(s), s);

@@ -277,3 +277,27 @@ export const TAMAN = {
       win: 'Nenek bangga sekali padamu. Kamu sudah bisa membaca kalimat!' },
   ],
 };
+
+// Komplek Perumahan Mutiara Asri: peta nyata (radius ~100 m) dari OpenStreetMap, selalu terbuka untuk dijelajahi
+export const MUTIARA = {
+  id: 12, side: true, name: 'Komplek Mutiara Asri', short: 'Mutiara Asri', theme: 'mutiara', music: 'desa', color: '#1f5fa8',
+  intro: 'Selamat datang di Komplek Mutiara Asri! Ayo jalan-jalan keliling komplek, main ke lapangan, dan lihat sawah di belakang. Ada lima teman yang menunggu di pos bendera.',
+  spawn: [-12, 0, 2],
+  posts: [
+    { n: 1, npc: 'satpam', pos: [-6.5, 0, -21.5], mission: 'urut', urut: 'seberang', title: 'Aman di Jalan Komplek', subject: 'PKn',
+      say: ['Selamat datang di Mutiara Asri! Bapak menjaga keamanan komplek.', 'Di jalan komplek juga banyak motor lewat. Susun langkah aman menyeberang dan bersepeda, ya.'],
+      win: 'Tepat! Hati-hati di jalan, ya.' },
+    { n: 2, npc: 'busayur', pos: [11, 0, -12.2], mission: 'belanja', title: 'Belanja Sayur Keliling', subject: 'Matematika',
+      say: ['Sayur, sayur! Ibu keliling komplek setiap pagi.', 'Kalau mau belanja, bayar dengan uang pas, ya.'],
+      win: 'Uangnya pas semua. Pembeli yang cerdas!' },
+    { n: 3, npc: 'rt', pos: [17, 0, -27.4], mission: 'pkn', title: 'Kuis Warga Cerdas', subject: 'PKn',
+      say: ['Halo! Bapak ketua RT di komplek ini.', 'Warga yang baik tahu tentang Pancasila dan provinsi di Indonesia. Ayo jawab kuisnya!'],
+      win: 'Hebat! Kamu warga cilik yang cerdas.' },
+    { n: 4, npc: 'karang', pos: [27.5, 0, -35], mission: 'tambang', title: 'Tarik Tambang di Lapangan', subject: 'Matematika',
+      say: ['Sore-sore enaknya main di lapangan. Ayo ikut lomba tarik tambang!', 'Setiap jawaban benar membuat tim kita menarik tali lebih kuat.'],
+      win: 'Tim kita menang! Kompak sekali!' },
+    { n: 5, npc: 'tani', pos: [-2, 0, 24], mission: 'urut', urut: 'tanam', title: 'Sawah di Belakang Komplek', subject: 'IPA',
+      say: ['Halo, Nak! Ini sawah Bapak di belakang komplek.', 'Susun langkah-langkah menanam padi dari yang pertama sampai terakhir, ya.'],
+      win: 'Betul semua! Sekarang kamu tahu dari mana nasi berasal.' },
+  ],
+};

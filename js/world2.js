@@ -1,7 +1,8 @@
 // Tema level 5–10: kota, stasiun, pasar, kebun binatang, perkemahan gunung, candi.
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
-import * as P from './props.js?v=202612210450';
+import * as P from './props.js?v=202612250417';
+import { MA } from './mutiara-data.js?v=202612210450';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
@@ -582,6 +583,108 @@ const BUILD = {
     K.addPet('kambing', -16, 24, 1.2, { wander: 1 });
     K.addPerson('pramuka', -26, -3, 2.6); K.addPerson('warga5', -21, -4, -2.2); K.addPerson('warga1', -26, -9.4, 0.6);
     K.addBike(4, 23, 0.4, '#5a8f5a'); K.addBike(-8, -10, 1.4, '#e63b2e');
+  },
+
+  // ---------------- KOMPLEK MUTIARA ASRI (peta nyata dari OpenStreetMap, radius ~100 m) ----------------
+  mutiara(K) {
+    const { root, mesh, mat, circle, rand, isFree, updaters, wall } = K;
+    // jalan: beton untuk jalan komplek & kampung, tanah untuk jalan setapak
+    const roadMat = new THREE.MeshStandardMaterial({ color: '#9a9890', roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    const dirtMat = new THREE.MeshStandardMaterial({ color: '#b59a6a', roughness: 1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    const segs = [];
+    for (const r of MA.roads) {
+      const m = r.u ? dirtMat : roadMat;
+      for (let i = 0; i < r.p.length - 1; i++) {
+        const [ax, az] = r.p[i], [bx, bz] = r.p[i + 1];
+        if (Math.hypot(ax, az) > 70 && Math.hypot(bx, bz) > 70) continue;
+        const L = Math.hypot(bx - ax, bz - az); segs.push([ax, az, bx, bz, r.w]);
+        const g = new THREE.PlaneGeometry(r.w, L); g.rotateX(-Math.PI / 2);
+        const pl = new THREE.Mesh(g, m); pl.rotation.y = Math.atan2(bx - ax, bz - az); pl.position.set((ax + bx) / 2, 0.03, (az + bz) / 2); pl.receiveShadow = true; root.add(pl);
+        const dc = new THREE.Mesh(new THREE.CircleGeometry(r.w / 2, 14), m); dc.rotation.x = -Math.PI / 2; dc.position.set(bx, 0.031, bz); dc.receiveShadow = true; root.add(dc);
+        if (i === 0) { const d0 = dc.clone(); d0.position.set(ax, 0.031, az); root.add(d0); }
+      }
+    }
+    const segD = (x, z, [ax, az, bx, bz]) => { const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)); return Math.hypot(x - ax - t * dx, z - az - t * dz); };
+    const nearRoad = (x, z) => segs.reduce((m, s) => Math.min(m, segD(x, z, s) - s[4] / 2), 1e9);
+    // sawah
+    const sawahTex = tex('sawahMA', 256, 256, (g, w, h) => { g.fillStyle = '#7fc34a'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 16) { g.fillStyle = '#5ea838'; g.fillRect(0, y, w, 7); } g.fillStyle = 'rgba(120,180,220,.3)'; for (let y = 8; y < h; y += 16) g.fillRect(0, y, w, 3); }, [1, 1]);
+    sawahTex.wrapS = sawahTex.wrapT = THREE.RepeatWrapping;
+    const sawahMat = new THREE.MeshStandardMaterial({ map: sawahTex, roughness: 0.95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    for (const f of MA.farms) {
+      const sh = new THREE.Shape(f.map(([x, z]) => new THREE.Vector2(x, -z)));
+      const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2);
+      const uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) / 9, ps.getZ(i) / 9);
+      const m = new THREE.Mesh(g, sawahMat); m.position.y = 0.02; m.receiveShadow = true; root.add(m);
+      // galengan (pematang) di tepi sawah
+      for (let i = 0; i < f.length - 1; i++) { const [ax, az] = f[i], [bx, bz] = f[i + 1]; if (Math.hypot(ax, az) > 62) continue; const L = Math.hypot(bx - ax, bz - az); const e = mesh(box(0.35, 0.18, L), mat('#8a6a3f'), (ax + bx) / 2, 0.09, (az + bz) / 2, false); e.rotation.y = Math.atan2(bx - ax, bz - az); root.add(e); }
+    }
+    // rumah dari data bangunan: atap genteng (kampung) atau atap abu-abu (komplek)
+    const prism = new THREE.BufferGeometry(); // atap pelana satuan: bubungan sepanjang sumbu x
+    prism.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 1, 0, -0.5, 1, 0, -0.5, 0, 0.5, 0.5, 0, 0.5], 3));
+    prism.setIndex([0, 3, 2, 0, 2, 1, 4, 5, 2, 4, 2, 3, 0, 4, 3, 1, 2, 5, 0, 1, 5, 0, 5, 4]); prism.computeVertexNormals();
+    const facadeTex = (wallC, komplek) => tex('fasad' + wallC + komplek, 256, 128, (g, w, h) => {
+      g.fillStyle = wallC; g.fillRect(0, 0, w, h);
+      g.fillStyle = komplek ? '#6b4a2f' : '#8a5a32'; g.fillRect(w * 0.42, h * 0.3, w * 0.16, h * 0.7); g.fillStyle = '#d9b46a'; g.fillRect(w * 0.54, h * 0.62, 4, 8);
+      for (const x of [0.14, 0.7]) { g.fillStyle = '#3b4c5e'; g.fillRect(w * x, h * 0.32, w * 0.16, h * 0.36); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.strokeRect(w * x, h * 0.32, w * 0.16, h * 0.36); g.beginPath(); g.moveTo(w * (x + 0.08), h * 0.32); g.lineTo(w * (x + 0.08), h * 0.68); g.stroke(); }
+      g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, h - 8, w, 8);
+    });
+    const WALLK = ['#f3ead8', '#f7f4ec', '#efe3c8', '#e8eef2'], WALLV = ['#f6e7c8', '#e9f1d8', '#f8dcc8', '#f3e3c3', '#e6e1f3', '#fbe5b6', '#dfeee9'];
+    const sideMats = new Map(), roofMats = new Map();
+    const sideMat = c => sideMats.get(c) || (sideMats.set(c, mat(c, { roughness: 0.9 })), sideMats.get(c));
+    for (const [x, z, w, d, ry, k, rc] of MA.blds) {
+      const komplek = k === 'm', bw = Math.max(1.6, w), bd = Math.max(1.6, d);
+      const hgt = komplek ? 2.3 : 2.1 + rand() * 0.5;
+      const wallC = komplek ? WALLK[(rand() * WALLK.length) | 0] : WALLV[(rand() * WALLV.length) | 0];
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; root.add(g);
+      // sisi depan = sisi yang paling dekat ke jalan
+      const c = Math.cos(ry), s = Math.sin(ry);
+      const faces = [[bw / 2, 0, 0], [-bw / 2, 0, 1], [0, bd / 2, 4], [0, -bd / 2, 5]].map(([ox, oz, idx]) => ({ idx, d: nearRoad(x + ox * c + oz * s, z - ox * s + oz * c) }));
+      const front = faces.sort((a, b) => a.d - b.d)[0].idx;
+      const fm = new THREE.MeshStandardMaterial({ map: facadeTex(wallC, komplek), roughness: 0.9 }), sm = sideMat(wallC);
+      const mats = [sm, sm, sm, sm, sm, sm]; mats[front] = fm;
+      g.add(mesh(box(bw, hgt, bd), mats, 0, hgt / 2, 0));
+      g.add(mesh(box(bw + 0.3, 0.25, bd + 0.3), mat('#9b8a78'), 0, 0.12, 0));
+      const col = new THREE.Color(rc); if (k === 't') col.offsetHSL(0, 0.18, 0.04); else if (k === 'm') col.set(['#7d8289', '#6f747b', '#8a8f96', '#767b82'][(rand() * 4) | 0]); else col.set('#ececec');
+      const key = col.getHexString(); if (!roofMats.has(key)) roofMats.set(key, new THREE.MeshStandardMaterial({ color: col, roughness: komplek ? 0.55 : 0.8, metalness: komplek ? 0.25 : 0, flatShading: true, side: THREE.DoubleSide }));
+      const rf = new THREE.Mesh(prism, roofMats.get(key)); const along = bw >= bd;
+      rf.scale.set((along ? bw : bd) + 0.5, komplek ? 1.0 : 1.3, (along ? bd : bw) + 0.6); if (!along) rf.rotation.y = Math.PI / 2;
+      rf.position.y = hgt; rf.castShadow = true; g.add(rf);
+      // tabrakan: garis di sumbu panjang dengan tebal setengah sisi pendek
+      const L = Math.max(bw, bd), r = Math.min(bw, bd) / 2 + 0.05, ux = along ? c : s, uz = along ? -s : c, h2 = Math.max(0, L / 2 - r);
+      if (h2 > 0.05) wall(x - ux * h2, z - uz * h2, x + ux * h2, z + uz * h2, r); else circle(x, z, r);
+      // teras: pot bunga / motor di depan beberapa rumah komplek
+      if (komplek && rand() < 0.18) { const fo = { 0: [bw / 2 + 0.9, 0], 1: [-bw / 2 - 0.9, 0], 4: [0, bd / 2 + 0.9], 5: [0, -bd / 2 - 0.9] }[front]; const px = x + fo[0] * c + fo[1] * s, pz = z - fo[0] * s + fo[1] * c; if (nearRoad(px, pz) > 0.3) K.put(P.gentong(), px, pz, rand() * 6, 0.7, 0.4); }
+    }
+    // lapangan (dua lapangan biru di utara komplek, dari citra satelit)
+    { const q = MA.court, cx = q.reduce((a, p) => a + p[0], 0) / 4, cz = q.reduce((a, p) => a + p[1], 0) / 4;
+      const ry = -Math.atan2(q[2][1] - q[3][1], q[2][0] - q[3][0]), W = Math.hypot(q[2][0] - q[3][0], q[2][1] - q[3][1]), D = Math.hypot(q[1][0] - q[2][0], q[1][1] - q[2][1]);
+      const t = tex('lapMA', 512, 320, (g, w, h) => { g.fillStyle = '#9aa3a0'; g.fillRect(0, 0, w, h); for (const x0 of [16, w / 2 + 8]) { g.fillStyle = '#3e5fb3'; g.fillRect(x0, 20, w / 2 - 24, h - 40); g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.strokeRect(x0 + 10, 30, w / 2 - 44, h - 60); g.beginPath(); g.moveTo(x0 + (w / 2 - 24) / 2, 30); g.lineTo(x0 + (w / 2 - 24) / 2, h - 30); g.stroke(); g.beginPath(); g.arc(x0 + (w / 2 - 24) / 2, h / 2, 22, 0, 7); g.stroke(); } });
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); pl.rotation.set(-Math.PI / 2, 0, ry); pl.position.set(cx, 0.04, cz); pl.receiveShadow = true; root.add(pl);
+      // pagar kawat keliling lapangan dan gawang mini
+      const fm = new THREE.MeshStandardMaterial({ color: '#3a7d44', transparent: true, opacity: 0.35, side: THREE.DoubleSide }), pm = mat('#5b6470');
+      for (let i = 0; i < 4; i++) { const [ax, az] = q[i], [bx, bz] = q[(i + 1) % 4]; const L = Math.hypot(bx - ax, bz - az); const f = new THREE.Mesh(new THREE.PlaneGeometry(L, 1.8), fm); f.position.set((ax + bx) / 2, 0.9, (az + bz) / 2); f.rotation.y = -Math.atan2(bz - az, bx - ax); root.add(f); root.add(mesh(cyl(0.05, 0.05, 1.9, 6), pm, ax, 0.95, az)); if (i !== 2) wall(ax, az, bx, bz, 0.15); }
+      const sg = K.textPlane('LAPANGAN\nMUTIARA ASRI', { w: 2.4, h: 1.1, bg: '#3e5fb3', border: '#ffffff', font: 'bold 46px "Baloo 2", sans-serif' }); sg.position.set((q[2][0] + q[3][0]) / 2, 2.4, (q[2][1] + q[3][1]) / 2 + 0.2); sg.rotation.y = ry; root.add(sg); }
+    // papan nama komplek di pertemuan jalan masuk (barat laut)
+    { const g = new THREE.Group(); g.position.set(-8.6, 0, -15.2); g.rotation.y = 0.9; root.add(g);
+      for (const x of [-1.9, 1.9]) g.add(mesh(box(0.45, 2.8, 0.45), mat('#c9a46a'), x, 1.4, 0));
+      const s = K.textPlane('PERUMAHAN\nMUTIARA ASRI', { w: 3.6, h: 1.5, bg: '#1f5fa8', border: '#f2c14e', font: 'bold 52px "Baloo 2", sans-serif' }); s.position.set(0, 2.1, 0.25); g.add(s);
+      const s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.25; g.add(s2);
+      const c = Math.cos(0.9), sn = Math.sin(0.9); for (const x of [-1.9, 1.9]) circle(-8.6 + x * c, -15.2 - x * sn, 0.35); }
+    // tiang listrik di jalan komplek
+    K.poleChain([[-2.6, -31.2], [8.3, -27.9], [19.2, -24.6], [29.2, -21.8], [27.6, -11.6]]); K.poleChain([[-13.4, -0.6], [-16.6, 6.6], [-2.4, 11.2], [12.2, 16]]);
+    // pohon, semak, bunga di halaman yang kosong (tidak di jalan, tidak di dalam rumah)
+    const freeYard = (x, z, r) => isFree(x, z, r) && nearRoad(x, z) > r + 0.4;
+    let n = 0; for (let i = 0; i < 400 && n < 46; i++) { const a = rand() * 6.28, dd = 6 + rand() * 50, x = Math.cos(a) * dd, z = Math.sin(a) * dd; if (!freeYard(x, z, 1.4)) continue; n++; const k = rand(); if (k < 0.3) K.addPalm(x, z, 0.75 + rand() * 0.2); else if (k < 0.75) K.addRoundTree(x, z, 0.7 + rand() * 0.3); else K.put(P.banana(), x, z, rand() * 6, 0.85, 0.4); }
+    for (let i = 0, m = 0; i < 300 && m < 30; i++) { const a = rand() * 6.28, dd = 4 + rand() * 50, x = Math.cos(a) * dd, z = Math.sin(a) * dd; if (!freeYard(x, z, 0.6)) continue; m++; K.addBush(x, z, 0.4 + rand() * 0.35); }
+    K.addFlowers(16, -12, 2.5, 14); K.addFlowers(4, 3, 2.5, 14); K.addGrass(380);
+    // warga, kendaraan, dan hewan
+    K.addVehicle('motor', -1.5, -12.5, 1.25, { color: '#c62828' }); K.addVehicle('motor', 15.8, 3.6, -1.9, { color: '#1f4e8c' }); K.addVehicle('motor', 21.5, -25.6, 1.3, { color: '#2fa36a' });
+    K.addGerobak(6.5, 1.9, 1.28, { signText: 'BAKSO', signBg: '#c62828', color: '#f2b632' });
+    K.addBike(-11.5, 4.5, 0.4, '#e63b2e'); K.addBike(27.2, -14, 2.9, '#2e86c1');
+    K.addPet('ayam', -20, 2, 0, { wander: 2 }); K.addPet('ayam', -22, 4, 1, { wander: 2 }); K.addPet('kucing', 3, -6, 0.5, { wander: 1.2 }); K.addPet('kucing', 18, 9.5, 2, { wander: 1.2 });
+    K.addPet('kerbau', -10, 30, 1.2, { wander: 1 });
+    K.addPerson('warga2', 24.5, 5.8, -1.9); K.addPerson('warga4', -1, -14, 1.3); K.addPerson('warga1', 14, -27, 0.3);
+    K.walkers([['warga3', -3.2, -15.6, 28, -8.2], ['warga5', -9.2, -2.6, 23, 6.8]]);
   },
 
   // ---------------- TAMAN HURUF (side quest membaca) ----------------
