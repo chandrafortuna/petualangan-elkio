@@ -2,7 +2,7 @@
 // Dipanggil dari buildWorld dengan "kit" berisi helper bersama (put, rect, circle, isFree, dll).
 import * as THREE from 'three';
 import * as P from './props.js?v=202612250417';
-import { MA } from './mutiara-data.js?v=202612210450';
+import { MA } from './mutiara-data.js?v=202612250417';
 
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const cyl = (rt, rb, h, s = 10) => new THREE.CylinderGeometry(rt, rb, h, s);
